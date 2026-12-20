@@ -14,11 +14,21 @@ HTML/CSS/JS, no build. Spanish UI. Created 2026-12-20 (plan in `../kopi-docs/mej
   has `semana` (tasks per ISO weekday `"1"`…`"7"`, or `"*"`), optional `dias` (specific dates that replace the
   week) and optional `progresion` (`cadaSemanas`, `incremento`, `maximo`: minutes × 1 + incremento × (nivel − 1)).
   `trainers` gives name, url (relative, same origin) and colour. `examen` drives the countdown.
-  First plan: AIF-C01 on 2027-01-11 (sprint → simulacros week → exam day) then "Constancia" from 2027-01-12.
-- `assets/plan.js` (window.PersonalPlan): today, the week, streak, progress per Trainer and the phases. Task types
-  and how each is auto-detected are documented at its top. `?fecha=AAAA-MM-DD` shows another day.
+  First plan: AIF-C01 on 2027-01-11, then "Constancia" from 2027-01-12. A phase can also have `libres` (date →
+  reason: rest day, no tasks) and tasks with `"bloque": "aif"` (counted as exam study time).
+- **The AIF-C01 phases (`aif-ruta`, `aif-simulacros`) are GENERATED** by `scripts/plan_aif.py` (dry run; `--escribir`
+  rewrites them): it walks AI Trainer's AIF-C01 guided route (24 fichas + the 50 AWS Trainer services of `"aws"` in
+  `../ai-trainer/data/rutas.json`) and puts every step on a date, exactly 2 h (`MINUTOS_DIA`) of AIF-C01 per study
+  day, a domain practice when a domain's fichas are done, repaso/simulacro to fill a day, then the simulacro days;
+  free days (`LIBRES`: 24, 25, 30, 31 Dec and 1 Jan, user's decision 2026-12-20) have nothing; English, Italian
+  and gym are added outside the 2 h. Never edit those phases by hand: change the script and rerun it (also after
+  the route changes). Task types `ai-ficha` / `aws-servicio` carry the step `id`.
+- `assets/plan.js` (window.PersonalPlan): calendar with **day / week / month views** navigable back and forward
+  (`?vista=dia|semana|mes&fecha=AAAA-MM-DD`; the `data-ir` links change the URL with `history.pushState`, no reload;
+  "Hoy" and "Examen" jump there), the AIF-C01 syllabus by date (`#temario`), streak, progress per Trainer and the
+  phases. Task types and how each is auto-detected are documented at its top.
 - It **reads sibling sites' data files** (same origin): `../ai-trainer/data/{rutas,nodos,certificaciones}.json`
-  and `../{english,italian}-trainer/data/lecciones.json`. If those change shape, update `plan.js`. Serve the parent
+  `../{english,italian}-trainer/data/lecciones.json` and `../aws-trainer/data/servicios.json`. If those change shape, update `plan.js`. Serve the parent
   folder to test (`python -m http.server 8765` in `kopi/`, open `/personal-trainer/`).
 - Styles: `styles.css` = the base of English/Italian Trainer (up to the "Tema" block, copied) + its own theme.
 
@@ -28,7 +38,7 @@ Same rules as every study site (policy "Progreso solo con cuenta Kopi" in `../ko
 `assets/cuenta.js` and `assets/pagina-cuenta.js` are **identical in every study site**, never edit them here only.
 `assets/config.js` declares `KOPI_SITIO`: site `personal-trainer`, own key `personal.hechas` (manual ticks,
 `{ "AAAA-MM-DD": { "<task id>": true } }`, last 120 days) and **`ajenas`** (read-only) for the other sites'
-progress: `tech-spider` (`leidas`, `progreso`), `aws-cert-study` (`simulacros`), `english-trainer`,
+progress: `tech-spider` (`leidas`, `progreso`), `aws-cert-study` (`simulacros`, `progreso`), `english-trainer`,
 `italian-trainer` (`progreso`) and `gym-trainer` (`sesiones`). Without a session the plan can be read, but nothing
 can be ticked. Needs `personal-trainer` in `STUDY_SITES` of the three `kopi-study` Lambdas and its `cuenta.html`
 in the Cognito App Client `kopi-study-client` callback/logout URLs

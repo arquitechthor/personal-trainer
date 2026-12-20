@@ -236,3 +236,45 @@ h1 .acento { color: var(--acento); }
 .fases h3 { margin-bottom: 4px; font-size: 16.5px; }
 .fase-fechas { font-weight: 400; color: var(--texto-tenue); font-size: 14px; }
 .fase-actual h3 { color: var(--acento-fuerte); }
+
+/* ---------- Calendario navegable (día, semana, mes) y temario por fechas ---------- */
+.navegador { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; margin: 0 0 16px; }
+.vistas, .pasos-fecha { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.titulo-vista { margin: 0 6px; font-size: 17px; min-width: 12ch; text-align: center; }
+.titulo-vista::first-letter, .temario th[scope="row"] a::first-letter { text-transform: uppercase; }
+.temario th[scope="row"] a { display: inline-block; }
+.grupo-tit { font-size: 15px; margin: 18px 0 8px; color: var(--texto-suave); }
+.dia-libre-aviso { background: var(--superficie-alt); border: 1px dashed var(--borde-fuerte); border-radius: var(--radio-grande); padding: 18px; }
+.dia-hoy { outline: 2px solid var(--acento); }
+.dia-libre { background: var(--superficie-alt); }
+.dia-examen { border-color: var(--acento); box-shadow: inset 0 0 0 2px var(--acento); }
+.dia-motivo { margin: 4px 0 0; font-weight: 700; color: var(--texto-suave); }
+.dia-aif { margin: 4px 0 0; font-weight: 700; color: var(--acento-fuerte); }
+.dia ul li.item-aif, .mes-dia ul li.item-aif { color: var(--texto); }
+.item-mas { border-left: 0 !important; color: var(--texto-tenue) !important; }
+.mes-rejilla { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.mes-cab { text-align: center; font-size: 12.5px; font-weight: 700; color: var(--texto-tenue); text-transform: capitalize; padding: 4px 0; }
+.mes-dia { background: var(--superficie); border: 1px solid var(--borde); border-radius: 8px; padding: 6px; min-height: 92px; font-size: 11.5px; min-width: 0; }
+.mes-dia ul { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 2px; }
+.mes-dia ul li { border-left: 3px solid var(--c); padding-left: 4px; color: var(--texto-suave); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mes-num { font-weight: 800; color: var(--titulos); text-decoration: none; font-size: 13.5px; }
+.mes-fuera { opacity: .45; }
+.mes-dia.dia-actual { outline: 2px solid var(--titulos); }
+@media (max-width: 760px) {
+  .mes-dia { min-height: 64px; padding: 4px; }
+  .mes-dia ul, .mes-dia .dia-motivo { display: none; }
+  .mes-dia .dia-aif { font-size: 10.5px; }
+  .navegador { flex-direction: column; align-items: stretch; }
+  .pasos-fecha { justify-content: center; }
+}
+.tabla-scroll { overflow-x: auto; }
+.temario { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--superficie); border-radius: var(--radio); }
+.temario th, .temario td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--borde); }
+.temario thead th { font-size: 13px; color: var(--texto-tenue); }
+.temario th[scope="row"] { white-space: nowrap; }
+.temario .num { text-align: right; white-space: nowrap; }
+.paso-temario { display: inline-block; margin: 2px 6px 2px 0; padding-left: 6px; border-left: 3px solid var(--c); }
+.paso-hecho { color: var(--ok); }
+.fila-libre td, .fila-libre th { color: var(--texto-tenue); background: var(--superficie-alt); }
+.fila-examen th, .fila-examen td { background: var(--aviso-fondo); }
+.fila-completo th { box-shadow: inset 3px 0 0 var(--ok); }

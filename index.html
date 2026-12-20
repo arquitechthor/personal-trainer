@@ -20,8 +20,8 @@
     </a>
     <div class="nav-links">
       <a href="index.html" aria-current="page">Inicio</a>
-      <a href="index.html#hoy-seccion">Hoy</a>
-      <a href="index.html#semana-seccion">Semana</a>
+      <a href="index.html#calendario-seccion">Calendario</a>
+      <a href="index.html#temario-seccion">Temario AIF-C01</a>
       <a href="index.html#progreso-seccion">Progreso</a>
       <a href="cuenta.html">Cuenta</a>
       <a href="https://arquitechthor.github.io/">Arquitechthor</a>
@@ -40,17 +40,11 @@
   </div>
 </header>
 
-<section class="seccion-plan" id="hoy-seccion">
+<section class="seccion-plan" id="calendario-seccion">
   <div class="container">
-    <h2 id="hoy-titulo">Hoy</h2>
-    <div id="hoy" aria-live="polite"><p class="text-faint">Cargando el plan…</p></div>
-  </div>
-</section>
-
-<section class="seccion-plan" id="semana-seccion">
-  <div class="container">
-    <h2>Esta semana</h2>
-    <div id="semana"></div>
+    <h2>Calendario</h2>
+    <div id="navegador" class="navegador"></div>
+    <div id="vista" aria-live="polite"><p class="text-faint">Cargando el plan…</p></div>
   </div>
 </section>
 
@@ -58,6 +52,14 @@
   <div class="container">
     <h2>Tu progreso en cada Trainer</h2>
     <div id="progreso"></div>
+  </div>
+</section>
+
+<section class="seccion-plan" id="temario-seccion">
+  <div class="container">
+    <h2>Temario AIF-C01 por fechas</h2>
+    <p class="text-faint">Todo lo que se estudia para el examen, día a día: dos horas diarias. Pulsa una fecha para ver sus tareas.</p>
+    <div id="temario"></div>
   </div>
 </section>
 

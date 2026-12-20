@@ -8,6 +8,7 @@ window.KOPI_SITIO = {
     'spider.leidas': { site: 'tech-spider', clave: 'leidas' },
     'spider.progreso': { site: 'tech-spider', clave: 'progreso' },
     'aws.simulacros': { site: 'aws-cert-study', clave: 'simulacros' },
+    'aws.progreso': { site: 'aws-cert-study', clave: 'progreso' },
     'english-trainer.progreso': { site: 'english-trainer', clave: 'progreso' },
     'italian-trainer.progreso': { site: 'italian-trainer', clave: 'progreso' },
     'gym.sesiones': { site: 'gym-trainer', clave: 'sesiones' },

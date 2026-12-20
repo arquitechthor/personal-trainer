@@ -1,13 +1,19 @@
 /**
- * Personal Trainer: el plan del día y de la semana (index.html).
+ * Personal Trainer: el plan por fechas (index.html), en vista de día, semana o mes, navegable hacia atrás y
+ * hacia delante (?vista=dia|semana|mes&fecha=AAAA-MM-DD; los botones cambian la URL sin recargar).
  * data/plan.json define fases con fechas; cada fase tiene una "semana" (tareas por día ISO 1 = lunes … 7 =
- * domingo, o "*" para todos) y, si hace falta, "dias" con fechas concretas que la sustituyen. Una fase con
+ * domingo, o "*" para todos) y, si hace falta, "dias" con fechas concretas que la sustituyen ("libres": fecha →
+ * motivo, para los días de descanso; una tarea con "bloque": "aif" cuenta en las horas de estudio del
+ * examen). Las fases del AIF-C01 las genera scripts/plan_aif.py: no se editan a mano. Una fase con
  * "progresion" multiplica los minutos por 1 + incremento × (nivel − 1), con nivel = 1 + semanas / cadaSemanas.
  *
  * Tipos de tarea y cómo se sabe que está hecha (lo lee de la cuenta Kopi de cada web, solo lectura):
  *   ai-ruta       siguiente ficha de una ruta de AI Trainer (data/rutas.json allí); hecha si ese día se marcó
  *                 como leída una ficha de la ruta (spider.leidas guarda la fecha).
- *   ai-practica   práctica por certificación en AI Trainer; se marca a mano.
+ *   ai-ficha      una ficha concreta de AI Trainer ("id"); hecha si está leída o su evaluación terminada.
+ *   aws-servicio  la guía de un servicio de AWS Trainer ("id"); hecha si está finalizado allí (todas sus
+ *                 preguntas acertadas; apuntes-aws.progreso, ajena "aws.progreso").
+ *   ai-practica   práctica por certificación en AI Trainer (y "dominio" 1…n opcional); se marca a mano.
  *   aws-simulacro simulacro de AWS Trainer; hecho si hay un intento de esa certificación ese día.
  *   aws-servicios conceptos de la certificación en AWS Trainer; a mano.
  *   leccion       siguiente lección disponible de English/Italian Trainer; hecha si ese día se superó una.
@@ -15,7 +21,6 @@
  *   gym           sesión de Gym Trainer; hecha si hay sesión registrada ese día (gym-trainer.sesiones).
  *   manual        texto libre (y url opcional); a mano.
  * Cualquier tarea se puede marcar a mano: personal.hechas = { "AAAA-MM-DD": { "<id tarea>": true } }.
- * ?fecha=AAAA-MM-DD enseña otro día (para revisar el plan).
  */
 (function () {
   const RAIZ = new URL('../', document.currentScript.src);
@@ -25,6 +30,7 @@
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
   const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  const MESES_LARGOS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
   async function json(ruta, opcional) {
     try {
@@ -55,9 +61,15 @@
     return plan.fases.find((f) => f.desde <= dia && (!f.hasta || dia <= f.hasta)) || null;
   }
 
+  /** Motivo si el día es libre (descanso del plan), o null. */
+  function libre(dia) {
+    const f = fase(dia);
+    return (f && f.libres && f.libres[dia]) || null;
+  }
+
   function tareasDe(dia) {
     const f = fase(dia);
-    if (!f) return [];
+    if (!f || libre(dia)) return [];
     const base = (f.dias && f.dias[dia]) || f.semana[diaSemana(dia)] || f.semana['*'] || [];
     let factor = 1;
     let nivel = 1;
@@ -65,7 +77,7 @@
       nivel = 1 + Math.floor(entre(f.desde, dia) / 7 / f.progresion.cadaSemanas);
       factor = Math.min(1 + f.progresion.incremento * (nivel - 1), f.progresion.maximo);
     }
-    return base.map((t, i) => ({ ...t, id: `${t.tipo}-${t.trainer || ''}-${i}`, minutos: Math.round((t.minutos * factor) / 5) * 5, nivel }));
+    return base.map((t, i) => ({ ...t, paso: t.id, id: `${t.tipo}-${t.trainer || t.id || ''}-${i}`, minutos: Math.round((t.minutos * factor) / 5) * 5, nivel }));
   }
 
   // ── Datos de las otras webs ──
@@ -110,21 +122,34 @@
         } else r.detalle = 'Ruta al día: repasa o practica';
         return r;
       }
+      case 'ai-ficha': {
+        const n = ext.ai && ext.ai.porId.get(t.paso);
+        const nombre = n ? n.nombreEs || n.nombre : t.paso;
+        return { trainer: 'ai', corto: nombre, texto: `Ficha: ${nombre}`, detalle: n && n.frase ? `${n.frase} Léela y haz su evaluación.` : 'Léela y haz su evaluación.', url: url(`../ai-trainer/temas/${t.paso}.html?ruta=AIF-C01`), auto: ext.ai ? hechaAi(t.paso) : null };
+      }
+      case 'aws-servicio': {
+        const sv = ext.aws && ext.aws.get(t.paso);
+        const nombre = sv ? sv.nombre : t.paso;
+        const p = leer('aws.progreso', {})[t.paso];
+        const avance = p && p.total && !p.finalizado ? ` Llevas ${new Set(p.aciertos || []).size} de ${p.total} preguntas.` : '';
+        return { trainer: 'aws', corto: nombre, texto: `Servicio: ${nombre}`, detalle: `${sv && sv.frase ? `${sv.frase}. ` : ''}Lee la guía y acierta todas sus preguntas.${avance}`, url: url(`../aws-trainer/servicios/${t.paso}.html?ruta=AIF-C01`), auto: Boolean(p && p.finalizado) };
+      }
       case 'ai-practica':
-        return { trainer: 'ai', texto: t.texto || `Práctica ${t.cert} en AI Trainer`, detalle: '20 preguntas repartidas por dominio', url: url(`../ai-trainer/practica.html?cert=${t.cert}`), auto: null };
+        return { trainer: 'ai', corto: t.dominio ? `Práctica D${t.dominio}` : 'Práctica', texto: t.texto || `Práctica ${t.cert} en AI Trainer`, detalle: t.detalle || (t.dominio ? 'Preguntas de ese dominio en AI Trainer' : '20 preguntas repartidas por dominio'), url: url(`../ai-trainer/practica.html?cert=${t.cert}${t.dominio ? `&dominio=${t.dominio}` : ''}`), auto: null };
       case 'aws-simulacro': {
         const intentos = (leer('aws.simulacros', {}).intentos) || [];
         const largo = { completo: 'completo', medio: 'medio examen', rapido: 'rápido' }[t.longitud] || '';
-        return { trainer: 'aws', texto: t.texto || `Simulacro ${t.cert} ${largo}`, detalle: 'AWS Trainer', url: url(`../aws-trainer/simulacro.html?cert=${t.cert}${t.longitud && t.longitud !== 'completo' ? `&longitud=${t.longitud}` : ''}`), auto: intentos.some((x) => x.cert === t.cert && isoDeMarca(x.fecha) === dia) };
+        return { trainer: 'aws', corto: `Simulacro ${largo}`, texto: t.texto || `Simulacro ${t.cert} ${largo}`, detalle: 'AWS Trainer', url: url(`../aws-trainer/simulacro.html?cert=${t.cert}${t.longitud && t.longitud !== 'completo' ? `&longitud=${t.longitud}` : ''}`), auto: intentos.some((x) => x.cert === t.cert && isoDeMarca(x.fecha) === dia) };
       }
       case 'aws-servicios':
-        return { trainer: 'aws', texto: t.texto || `Conceptos y servicios de ${t.cert}`, detalle: 'Bedrock, SageMaker AI y los conceptos del examen', url: url('../aws-trainer/conceptos-aif-c01.html'), auto: null };
+        return { trainer: 'aws', corto: 'Conceptos', texto: t.texto || `Conceptos y servicios de ${t.cert}`, detalle: 'Bedrock, SageMaker AI y los conceptos del examen', url: url('../aws-trainer/conceptos-aif-c01.html'), auto: null };
       case 'leccion': {
         const sig = siguienteLeccion(t.trainer);
         const p = progCurso(t.trainer);
         const ls = lecciones(t.trainer);
         return {
           trainer: t.trainer,
+          corto: t.trainer === 'english' ? 'Inglés' : 'Italiano',
           texto: t.texto || `Lección de ${t.trainer === 'english' ? 'inglés' : 'italiano'}`,
           detalle: sig ? sig.titulo : ls ? 'Curso al día: repite tu lección más floja' : '',
           url: url(sig ? `${tr.url}leccion.html?id=${encodeURIComponent(sig.id)}` : tr.url),
@@ -134,14 +159,14 @@
       case 'tech-ficha': {
         const l = leidas();
         const ia = ext.ai ? ext.ai.porId : new Map();
-        return { trainer: 'tech', texto: t.texto || 'Una ficha de Tech Trainer', detalle: 'La primera de tu cola o una nueva del mapa', url: url('../tech-trainer/cola.html'), auto: Object.entries(l).some(([id, f]) => f === dia && !ia.has(id)) };
+        return { trainer: 'tech', corto: 'Tech', texto: t.texto || 'Una ficha de Tech Trainer', detalle: 'La primera de tu cola o una nueva del mapa', url: url('../tech-trainer/cola.html'), auto: Object.entries(l).some(([id, f]) => f === dia && !ia.has(id)) };
       }
       case 'gym': {
         const s = leer('gym.sesiones', {});
-        return { trainer: 'gym', texto: t.texto || 'Sesión de gimnasio', detalle: 'Tu programa en Gym Trainer', url: url('../gym-trainer/programa.html'), auto: Boolean(s && s[dia]) };
+        return { trainer: 'gym', corto: t.texto ? 'Movilidad' : 'Gimnasio', texto: t.texto || 'Sesión de gimnasio', detalle: 'Tu programa en Gym Trainer', url: url('../gym-trainer/programa.html'), auto: Boolean(s && s[dia]) };
       }
       default:
-        return { trainer: t.trainer || 'plan', texto: t.texto, detalle: t.detalle || '', url: t.url ? url(t.url) : '', auto: null };
+        return { trainer: t.trainer || 'plan', corto: /fallos/i.test(t.texto || '') ? 'Repaso de fallos' : t.texto, texto: t.texto, detalle: t.detalle || '', url: t.url ? url(t.url) : '', auto: null };
     }
   }
 
@@ -172,59 +197,196 @@
     return `<span class="chip-trainer" style="--c:${esc(tr.color)}">${esc(tr.nombre)}</span>`;
   }
 
-  function pintarHoy(dia) {
+  const colorDe = (trainer) => (plan.trainers[trainer] || plan.trainers.plan).color;
+  const minutosAif = (ts) => ts.filter((t) => t.bloque === 'aif').reduce((n, t) => n + t.minutos, 0);
+  const horas = (m) => (m % 60 ? `${Math.floor(m / 60) ? `${Math.floor(m / 60)} h ` : ''}${m % 60} min` : `${m / 60} h`);
+  const esExamen = (d) => d === plan.examen.fecha;
+
+  /** Estado de cumplimiento de un día ya pasado (o de hoy) para colorear semana y mes. */
+  function estadoDia(d) {
+    const hoy = iso(new Date());
+    if (!puede() || d > hoy) return '';
+    const s = resumenDia(d);
+    if (!s.total) return '';
+    return s.hechas === s.total ? 'completo' : s.hechas ? 'parcial' : d < hoy ? 'nada' : '';
+  }
+
+  function filaTarea(t, dia) {
+    const r = resolver(t, dia);
+    const hecha = puede() && estaHecha(t, r, dia);
+    const control = puede()
+      ? `<label class="tarea-check"><input type="checkbox" data-tarea="${esc(t.id)}" ${hecha ? 'checked' : ''} ${r.auto ? 'disabled' : ''}>
+          <span class="visually-hidden">Hecha</span></label>`
+      : '';
+    return `<li class="tarea${hecha ? ' tarea-hecha' : ''}">
+      ${control}
+      <div class="tarea-cuerpo">
+        <div class="tarea-cab">${chip(r.trainer)}<span class="tarea-min">${t.minutos} min</span>${r.auto ? '<span class="tarea-auto" title="Se ha detectado solo con tu progreso">✓ automático</span>' : ''}</div>
+        <p class="tarea-texto">${r.url ? `<a href="${esc(r.url)}">${esc(r.texto)}</a>` : esc(r.texto)}</p>
+        ${r.detalle ? `<p class="tarea-detalle">${esc(r.detalle)}</p>` : ''}
+      </div>
+      ${r.url ? `<a class="btn btn-secundario btn-sm" href="${esc(r.url)}">Ir →</a>` : ''}
+    </li>`;
+  }
+
+  function vistaDia(dia) {
     const f = fase(dia);
     const ts = tareasDe(dia);
-    const cont = $('hoy');
-    if (!f || !ts.length) {
-      cont.innerHTML = '<p>Hoy no hay nada en el plan: descansa.</p>';
-      return;
-    }
-    const filas = ts.map((t) => {
-      const r = resolver(t, dia);
-      const hecha = puede() && estaHecha(t, r, dia);
-      const control = puede()
-        ? `<label class="tarea-check"><input type="checkbox" data-tarea="${esc(t.id)}" ${hecha ? 'checked' : ''} ${r.auto ? 'disabled' : ''}>
-            <span class="visually-hidden">Hecha</span></label>`
-        : '';
-      return `<li class="tarea${hecha ? ' tarea-hecha' : ''}">
-        ${control}
-        <div class="tarea-cuerpo">
-          <div class="tarea-cab">${chip(r.trainer)}<span class="tarea-min">${t.minutos} min</span>${r.auto ? '<span class="tarea-auto" title="Se ha detectado solo con tu progreso">✓ automático</span>' : ''}</div>
-          <p class="tarea-texto">${r.url ? `<a href="${esc(r.url)}">${esc(r.texto)}</a>` : esc(r.texto)}</p>
-          ${r.detalle ? `<p class="tarea-detalle">${esc(r.detalle)}</p>` : ''}
-        </div>
-        ${r.url ? `<a class="btn btn-secundario btn-sm" href="${esc(r.url)}">Ir →</a>` : ''}
-      </li>`;
-    }).join('');
+    const motivo = libre(dia);
+    if (motivo) return `<p class="dia-libre-aviso"><strong>${esc(bonita(dia))}: ${esc(motivo)}.</strong> Día libre en el plan: descansa.</p>`;
+    if (!f || !ts.length) return `<p><strong>${esc(bonita(dia))}</strong>: no hay nada en el plan.</p>`;
+    const aif = ts.filter((t) => t.bloque === 'aif');
+    const resto = ts.filter((t) => t.bloque !== 'aif');
     const s = resumenDia(dia);
     const nivel = f.progresion ? ` · nivel ${ts[0].nivel}` : '';
-    cont.innerHTML = `
-      <p class="hoy-cab"><strong>${esc(bonita(dia))}</strong> · ${esc(f.nombre)}${nivel} · ${s.minutos} min
+    const grupo = (titulo, lista) => (lista.length ? `<h3 class="grupo-tit">${titulo}</h3><ol class="tareas">${lista.map((t) => filaTarea(t, dia)).join('')}</ol>` : '');
+    return `
+      <p class="hoy-cab"><strong>${esc(bonita(dia))}</strong> · ${esc(f.nombre)}${nivel} · ${horas(s.minutos)} en total
         ${puede() ? `· <span class="hoy-cuenta">${s.hechas} de ${s.total} hechas</span>` : ''}</p>
       ${puede() ? '' : K() ? K().aviso('marcar tus tareas y ver lo que ya has hecho en cada Trainer') : ''}
-      <ol class="tareas">${filas}</ol>`;
+      ${aif.length ? grupo(`Estudio ${esc(plan.examen.codigo || 'AIF-C01')} · ${horas(minutosAif(ts))}`, aif) + grupo('Constancia: idiomas y gimnasio', resto) : `<ol class="tareas">${ts.map((t) => filaTarea(t, dia)).join('')}</ol>`}`;
+  }
+
+  /** Lista corta de un día para semana y mes. */
+  function itemsCortos(d, max) {
+    const ts = tareasDe(d);
+    const lista = ts.map((t) => { const r = resolver(t, d); return { t, r }; });
+    const vis = max ? lista.slice(0, max) : lista;
+    return `<ul>${vis.map(({ t, r }) => `<li class="${t.bloque === 'aif' ? 'item-aif' : ''}" style="--c:${esc(colorDe(r.trainer))}" title="${esc(`${r.texto} · ${t.minutos} min`)}">${esc(r.corto || r.texto)}</li>`).join('')}${max && lista.length > max ? `<li class="item-mas">+${lista.length - max} más</li>` : ''}</ul>`;
+  }
+
+  function vistaSemana(dia) {
+    const lunes = sumar(dia, 1 - diaSemana(dia));
+    const celdas = [...Array(7)].map((_, i) => {
+      const d = sumar(lunes, i);
+      const motivo = libre(d);
+      const ts = tareasDe(d);
+      const est = estadoDia(d);
+      const s = est ? resumenDia(d) : null;
+      const m = minutosAif(ts);
+      return `<li class="dia${d === iso(new Date()) ? ' dia-hoy' : ''}${est ? ` dia-${est}` : ''}${motivo ? ' dia-libre' : ''}${esExamen(d) ? ' dia-examen' : ''}">
+        <a class="dia-cab" href="${esc(enlace('dia', d))}" data-ir>${esc(DIAS[i].slice(0, 3))} <span>${deIso(d).getDate()} ${esc(MESES[deIso(d).getMonth()])}</span></a>
+        ${motivo ? `<p class="dia-motivo">${esc(motivo)}</p>` : ''}
+        ${esExamen(d) ? '<p class="dia-motivo">★ Examen</p>' : ''}
+        ${m ? `<p class="dia-aif">${horas(m)} de estudio</p>` : ''}
+        ${ts.length ? itemsCortos(d) : ''}
+        ${s && s.total ? `<p class="dia-res">${s.hechas}/${s.total} hechas</p>` : ''}
+      </li>`;
+    }).join('');
+    const total = [...Array(7)].reduce((n, _, i) => n + minutosAif(tareasDe(sumar(lunes, i))), 0);
+    return `${total ? `<p class="hoy-cab">Esta semana: <strong>${horas(total)}</strong> de estudio del examen.</p>` : ''}<ol class="semana-rejilla">${celdas}</ol>`;
+  }
+
+  function vistaMes(dia) {
+    const d0 = deIso(dia);
+    const primero = iso(new Date(d0.getFullYear(), d0.getMonth(), 1));
+    const ultimo = iso(new Date(d0.getFullYear(), d0.getMonth() + 1, 0));
+    const desde = sumar(primero, 1 - diaSemana(primero));
+    const hasta = sumar(ultimo, 7 - diaSemana(ultimo));
+    const celdas = [];
+    let totalAif = 0;
+    for (let d = desde; d <= hasta; d = sumar(d, 1)) {
+      const fuera = d < primero || d > ultimo;
+      const motivo = libre(d);
+      const ts = tareasDe(d);
+      const m = minutosAif(ts);
+      if (!fuera) totalAif += m;
+      const est = estadoDia(d);
+      celdas.push(`<li class="mes-dia${fuera ? ' mes-fuera' : ''}${d === iso(new Date()) ? ' dia-hoy' : ''}${d === dia ? ' dia-actual' : ''}${est ? ` dia-${est}` : ''}${motivo ? ' dia-libre' : ''}${esExamen(d) ? ' dia-examen' : ''}">
+        <a class="mes-num" href="${esc(enlace('dia', d))}" data-ir aria-label="${esc(bonita(d))}">${deIso(d).getDate()}</a>
+        ${motivo ? `<p class="dia-motivo">${esc(motivo)}</p>` : esExamen(d) ? '<p class="dia-motivo">★ Examen</p>' : m ? `<p class="dia-aif">${horas(m)}</p>` : ''}
+        ${!fuera && ts.length ? itemsCortos(d, 4) : ''}
+      </li>`);
+    }
+    const cab = DIAS.map((x) => `<li class="mes-cab">${esc(x.slice(0, 3))}</li>`).join('');
+    return `${totalAif ? `<p class="hoy-cab">Este mes: <strong>${horas(totalAif)}</strong> de estudio del examen.</p>` : ''}
+      <ol class="mes-rejilla">${cab}${celdas.join('')}</ol>`;
+  }
+
+  // ── Navegación por fechas ──
+  let vista = 'dia';
+  let diaVista;
+  function enlace(v, d) {
+    const q = new URLSearchParams();
+    if (v !== 'dia') q.set('vista', v);
+    if (d !== iso(new Date())) q.set('fecha', d);
+    const s = q.toString();
+    return `${location.pathname}${s ? `?${s}` : ''}#calendario-seccion`;
+  }
+  function mover(n) {
+    if (vista === 'dia') return sumar(diaVista, n);
+    if (vista === 'semana') return sumar(diaVista, 7 * n);
+    const d = deIso(diaVista);
+    return iso(new Date(d.getFullYear(), d.getMonth() + n, 1));
+  }
+  function tituloVista() {
+    if (vista === 'dia') return bonita(diaVista);
+    if (vista === 'semana') {
+      const l = sumar(diaVista, 1 - diaSemana(diaVista));
+      const dom = sumar(l, 6);
+      const a = deIso(l); const b = deIso(dom);
+      return `Semana del ${a.getDate()} ${MESES[a.getMonth()]} al ${b.getDate()} ${MESES[b.getMonth()]} ${b.getFullYear()}`;
+    }
+    const d = deIso(diaVista);
+    return `${MESES_LARGOS[d.getMonth()]} ${d.getFullYear()}`;
+  }
+  function pintarCalendario() {
+    const hoy = iso(new Date());
+    const nombres = { dia: 'Día', semana: 'Semana', mes: 'Mes' };
+    const ant = { dia: 'Día anterior', semana: 'Semana anterior', mes: 'Mes anterior' };
+    const sig = { dia: 'Día siguiente', semana: 'Semana siguiente', mes: 'Mes siguiente' };
+    $('navegador').innerHTML = `
+      <div class="vistas" role="group" aria-label="Vista">${Object.keys(nombres).map((v) =>
+        `<a class="btn btn-sm ${v === vista ? 'btn-primario' : 'btn-secundario'}" href="${esc(enlace(v, diaVista))}" data-ir${v === vista ? ' aria-current="true"' : ''}>${nombres[v]}</a>`).join('')}</div>
+      <div class="pasos-fecha">
+        <a class="btn btn-secundario btn-sm" href="${esc(enlace(vista, mover(-1)))}" data-ir aria-label="${ant[vista]}">‹</a>
+        <h3 class="titulo-vista">${esc(tituloVista())}</h3>
+        <a class="btn btn-secundario btn-sm" href="${esc(enlace(vista, mover(1)))}" data-ir aria-label="${sig[vista]}">›</a>
+        ${diaVista !== hoy ? `<a class="btn btn-secundario btn-sm" href="${esc(enlace(vista, hoy))}" data-ir>Hoy</a>` : ''}
+        <a class="btn btn-secundario btn-sm" href="${esc(enlace('dia', plan.examen.fecha))}" data-ir>Examen</a>
+      </div>`;
+    const cont = $('vista');
+    cont.innerHTML = vista === 'semana' ? vistaSemana(diaVista) : vista === 'mes' ? vistaMes(diaVista) : vistaDia(diaVista);
     cont.querySelectorAll('input[data-tarea]').forEach((c) => c.addEventListener('change', () => {
-      marcar(dia, c.dataset.tarea, c.checked);
+      marcar(diaVista, c.dataset.tarea, c.checked);
       pintarTodo();
     }));
   }
+  function leerUrl() {
+    const q = new URLSearchParams(location.search);
+    const f = q.get('fecha');
+    diaVista = /^\d{4}-\d{2}-\d{2}$/.test(f || '') ? f : iso(new Date());
+    vista = ['dia', 'semana', 'mes'].includes(q.get('vista')) ? q.get('vista') : 'dia';
+  }
+  function irA(href) {
+    history.pushState(null, '', href);
+    leerUrl();
+    pintarCalendario();
+    pintarFases(diaVista);
+  }
 
-  function pintarSemana(dia) {
-    const lunes = sumar(dia, 1 - diaSemana(dia));
-    const hoy = iso(new Date());
-    const celdas = [...Array(7)].map((_, i) => {
-      const d = sumar(lunes, i);
-      const ts = tareasDe(d);
-      const s = puede() && d <= hoy ? resumenDia(d) : null;
-      const estado = s && s.total ? (s.hechas === s.total ? 'completo' : s.hechas ? 'parcial' : d < hoy ? 'nada' : '') : '';
-      return `<li class="dia${d === dia ? ' dia-actual' : ''} ${estado ? `dia-${estado}` : ''}">
-        <a class="dia-cab" href="?fecha=${d}">${esc(DIAS[i].slice(0, 3))} <span>${deIso(d).getDate()}</span></a>
-        <ul>${ts.map((t) => { const r = resolver(t, d); return `<li style="--c:${esc((plan.trainers[r.trainer] || plan.trainers.plan).color)}">${esc(plan.trainers[r.trainer]?.nombre.replace(' Trainer', '') || 'Plan')} · ${t.minutos}′</li>`; }).join('')}</ul>
-        ${s && s.total ? `<p class="dia-res">${s.hechas}/${s.total}</p>` : ''}
-      </li>`;
-    }).join('');
-    $('semana').innerHTML = `<ol class="semana-rejilla">${celdas}</ol>`;
+  /** Temario del examen por fechas: cada día de las fases con bloque "aif", con sus pasos. */
+  function pintarTemario() {
+    const filas = [];
+    for (const f of plan.fases) {
+      if (!f.dias || !f.hasta) continue;
+      for (let d = f.desde; d <= f.hasta; d = sumar(d, 1)) {
+        const motivo = f.libres && f.libres[d];
+        const ts = tareasDe(d).filter((t) => t.bloque === 'aif');
+        if (!motivo && !ts.length) continue;
+        const est = estadoDia(d);
+        filas.push(`<tr class="${motivo ? 'fila-libre' : ''}${est ? ` fila-${est}` : ''}">
+          <th scope="row"><a href="${esc(enlace('dia', d))}" data-ir>${esc(bonita(d))}</a></th>
+          <td>${motivo ? `<em>${esc(motivo)}: libre</em>` : ts.map((t) => { const r = resolver(t, d); const h = puede() && estaHecha(t, r, d); return `<span class="paso-temario${h ? ' paso-hecho' : ''}" style="--c:${esc(colorDe(r.trainer))}">${h ? '✓ ' : ''}${esc(r.corto || r.texto)}</span>`; }).join(' ')}</td>
+          <td class="num">${motivo ? '' : horas(minutosAif(ts))}</td>
+        </tr>`);
+      }
+    }
+    const ex = plan.examen;
+    filas.push(`<tr class="fila-examen"><th scope="row"><a href="${esc(enlace('dia', ex.fecha))}" data-ir>${esc(bonita(ex.fecha))}</a></th><td><strong>★ ${esc(ex.nombre)}</strong></td><td></td></tr>`);
+    $('temario').innerHTML = filas.length > 1
+      ? `<div class="tabla-scroll"><table class="temario"><thead><tr><th>Fecha</th><th>Qué se estudia</th><th class="num">Tiempo</th></tr></thead><tbody>${filas.join('')}</tbody></table></div>`
+      : '';
   }
 
   function racha() {
@@ -301,40 +463,48 @@
       </li>`).join('')}</ol>`;
   }
 
-  let diaVista;
   function pintarTodo() {
     pintarCabecera(iso(new Date()));
-    pintarHoy(diaVista);
-    pintarSemana(diaVista);
+    pintarCalendario();
     pintarProgreso();
     pintarFases(diaVista);
+    pintarTemario();
   }
 
   async function iniciar() {
-    const pedida = new URLSearchParams(location.search).get('fecha');
-    diaVista = /^\d{4}-\d{2}-\d{2}$/.test(pedida || '') ? pedida : iso(new Date());
-    const [p, rutas, nodos, certs, en, it] = await Promise.all([
+    leerUrl();
+    const [p, rutas, nodos, certs, en, it, svs] = await Promise.all([
       json('data/plan.json'),
       json('../ai-trainer/data/rutas.json', true), json('../ai-trainer/data/nodos.json', true),
       json('../ai-trainer/data/certificaciones.json', true),
       json('../english-trainer/data/lecciones.json', true), json('../italian-trainer/data/lecciones.json', true),
+      json('../aws-trainer/data/servicios.json', true),
       K() ? K().listo : null,
     ]);
     plan = p;
     ext = {
       ai: rutas && nodos && certs ? { rutas, certs, porId: new Map(nodos.filter((n) => !n.sitio).map((n) => [n.id, n])) } : null,
       cursos: { english: en, italian: it },
+      aws: svs ? new Map((Array.isArray(svs) ? svs : svs.servicios).map((x) => [x.id, x])) : null,
     };
     $('plan-nombre').textContent = plan.nombre;
     $('plan-desc').textContent = plan.descripcion;
-    if (diaVista !== iso(new Date())) $('hoy-titulo').textContent = 'Ese día';
     pintarTodo();
     document.addEventListener('personal:sincronizado', pintarTodo);
+    // Los enlaces de navegación (data-ir) cambian la URL sin recargar; atrás/adelante del navegador también.
+    document.addEventListener('click', (ev) => {
+      const a = ev.target.closest('a[data-ir]');
+      if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button) return;
+      ev.preventDefault();
+      irA(a.getAttribute('href'));
+      $('calendario-seccion').scrollIntoView({ block: 'start' });
+    });
+    window.addEventListener('popstate', () => { leerUrl(); pintarCalendario(); pintarFases(diaVista); });
   }
 
-  window.PersonalPlan = { tareasDe, resolver, fase, iso };
+  window.PersonalPlan = { tareasDe, resolver, fase, iso, libre };
   document.addEventListener('DOMContentLoaded', () => iniciar().catch((e) => {
     console.error(e);
-    $('hoy').innerHTML = '<p>No se pudo cargar el plan. Recarga la página.</p>';
+    $('vista').innerHTML = '<p>No se pudo cargar el plan. Recarga la página.</p>';
   }));
 })();
