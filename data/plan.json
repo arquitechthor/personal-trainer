@@ -1,0 +1,186 @@
+{
+  "id": "aif-c01-y-constancia",
+  "nombre": "AIF-C01 el 11 de enero y constancia en todo",
+  "descripcion": "Tres semanas enfocadas en aprobar AWS Certified AI Practitioner sin dejar de lado inglés, italiano y el gimnasio; después, un reparto semanal fijo de los seis temas con una carga que sube un 10 % cada cuatro semanas.",
+  "inicio": "2026-12-21",
+  "examen": { "fecha": "2027-01-11", "nombre": "AWS Certified AI Practitioner (AIF-C01)" },
+  "trainers": {
+    "ai": { "nombre": "AI Trainer", "url": "../ai-trainer/", "color": "#0891b2" },
+    "aws": { "nombre": "AWS Trainer", "url": "../aws-trainer/", "color": "#ea7b06" },
+    "english": { "nombre": "English Trainer", "url": "../english-trainer/", "color": "#1366c2", "curso": "english-trainer" },
+    "italian": { "nombre": "Italian Trainer", "url": "../italian-trainer/", "color": "#a0522d", "curso": "italian-trainer" },
+    "tech": { "nombre": "Tech Trainer", "url": "../tech-trainer/", "color": "#7c3aed" },
+    "gym": { "nombre": "Gym Trainer", "url": "../gym-trainer/", "color": "#16a34a" },
+    "plan": { "nombre": "Personal Trainer", "url": "./", "color": "#57534e" }
+  },
+  "fases": [
+    {
+      "id": "sprint",
+      "nombre": "Sprint AIF-C01",
+      "desde": "2026-12-21",
+      "hasta": "2027-01-03",
+      "objetivo": "Recorrer la ruta AIF-C01 de AI Trainer ficha a ficha, repasar los servicios de IA de AWS y hacer un simulacro cada sábado. Inglés e italiano a diario y gimnasio tres días.",
+      "semana": {
+        "1": [
+          { "tipo": "ai-ruta", "ruta": "AIF-C01", "minutos": 45 },
+          { "tipo": "ai-practica", "cert": "AIF-C01", "minutos": 15 },
+          { "tipo": "leccion", "trainer": "english", "minutos": 15 },
+          { "tipo": "leccion", "trainer": "italian", "minutos": 15 },
+          { "tipo": "gym", "minutos": 40 }
+        ],
+        "2": [
+          { "tipo": "ai-ruta", "ruta": "AIF-C01", "minutos": 45 },
+          { "tipo": "aws-servicios", "cert": "AIF-C01", "minutos": 20 },
+          { "tipo": "leccion", "trainer": "english", "minutos": 15 },
+          { "tipo": "leccion", "trainer": "italian", "minutos": 15 }
+        ],
+        "3": [
+          { "tipo": "ai-ruta", "ruta": "AIF-C01", "minutos": 45 },
+          { "tipo": "ai-practica", "cert": "AIF-C01", "minutos": 15 },
+          { "tipo": "leccion", "trainer": "english", "minutos": 15 },
+          { "tipo": "leccion", "trainer": "italian", "minutos": 15 },
+          { "tipo": "gym", "minutos": 40 }
+        ],
+        "4": [
+          { "tipo": "ai-ruta", "ruta": "AIF-C01", "minutos": 45 },
+          { "tipo": "aws-servicios", "cert": "AIF-C01", "minutos": 20 },
+          { "tipo": "leccion", "trainer": "english", "minutos": 15 },
+          { "tipo": "leccion", "trainer": "italian", "minutos": 15 }
+        ],
+        "5": [
+          { "tipo": "ai-ruta", "ruta": "AIF-C01", "minutos": 45 },
+          { "tipo": "ai-practica", "cert": "AIF-C01", "minutos": 15 },
+          { "tipo": "leccion", "trainer": "english", "minutos": 15 },
+          { "tipo": "leccion", "trainer": "italian", "minutos": 15 },
+          { "tipo": "gym", "minutos": 40 }
+        ],
+        "6": [
+          { "tipo": "aws-simulacro", "cert": "AIF-C01", "longitud": "medio", "minutos": 45 },
+          { "tipo": "tech-ficha", "minutos": 30 },
+          { "tipo": "leccion", "trainer": "english", "minutos": 15 }
+        ],
+        "7": [
+          { "tipo": "manual", "trainer": "ai", "texto": "Repasa los fallos de la semana", "detalle": "Repaso de preguntas falladas en AWS Trainer", "url": "../aws-trainer/simulacro.html?repaso=1&cert=AIF-C01", "minutos": 30 },
+          { "tipo": "leccion", "trainer": "italian", "minutos": 15 },
+          { "tipo": "gym", "texto": "Movilidad y estiramientos", "minutos": 20 }
+        ]
+      },
+      "dias": {
+        "2026-12-25": [
+          { "tipo": "leccion", "trainer": "english", "minutos": 15 },
+          { "tipo": "leccion", "trainer": "italian", "minutos": 15 },
+          { "tipo": "ai-practica", "cert": "AIF-C01", "minutos": 15 }
+        ],
+        "2027-01-01": [
+          { "tipo": "leccion", "trainer": "english", "minutos": 15 },
+          { "tipo": "leccion", "trainer": "italian", "minutos": 15 },
+          { "tipo": "ai-practica", "cert": "AIF-C01", "minutos": 15 }
+        ]
+      }
+    },
+    {
+      "id": "simulacros",
+      "nombre": "Semana de simulacros",
+      "desde": "2027-01-04",
+      "hasta": "2027-01-10",
+      "objetivo": "Tres simulacros completos, repaso de los dominios más flojos y las últimas fichas de la ruta. Los idiomas bajan a 10 minutos para no perder la racha.",
+      "semana": {
+        "1": [
+          { "tipo": "aws-simulacro", "cert": "AIF-C01", "longitud": "completo", "minutos": 90 },
+          { "tipo": "manual", "trainer": "aws", "texto": "Repasa los fallos del simulacro", "url": "../aws-trainer/simulacro.html?repaso=1&cert=AIF-C01", "minutos": 30 },
+          { "tipo": "leccion", "trainer": "english", "minutos": 10 },
+          { "tipo": "leccion", "trainer": "italian", "minutos": 10 },
+          { "tipo": "gym", "minutos": 30 }
+        ],
+        "2": [
+          { "tipo": "ai-ruta", "ruta": "AIF-C01", "minutos": 40 },
+          { "tipo": "ai-practica", "cert": "AIF-C01", "minutos": 20 },
+          { "tipo": "leccion", "trainer": "english", "minutos": 10 },
+          { "tipo": "leccion", "trainer": "italian", "minutos": 10 }
+        ],
+        "3": [
+          { "tipo": "aws-simulacro", "cert": "AIF-C01", "longitud": "completo", "minutos": 90 },
+          { "tipo": "leccion", "trainer": "english", "minutos": 10 },
+          { "tipo": "leccion", "trainer": "italian", "minutos": 10 },
+          { "tipo": "gym", "minutos": 30 }
+        ],
+        "4": [
+          { "tipo": "ai-practica", "cert": "AIF-C01", "texto": "Practica tu dominio más flojo", "minutos": 30 },
+          { "tipo": "aws-servicios", "cert": "AIF-C01", "minutos": 30 },
+          { "tipo": "leccion", "trainer": "english", "minutos": 10 },
+          { "tipo": "leccion", "trainer": "italian", "minutos": 10 }
+        ],
+        "5": [
+          { "tipo": "aws-simulacro", "cert": "AIF-C01", "longitud": "completo", "minutos": 90 },
+          { "tipo": "gym", "minutos": 30 }
+        ],
+        "6": [
+          { "tipo": "aws-servicios", "cert": "AIF-C01", "texto": "Repaso final de conceptos", "minutos": 45 },
+          { "tipo": "leccion", "trainer": "english", "minutos": 10 },
+          { "tipo": "leccion", "trainer": "italian", "minutos": 10 }
+        ],
+        "7": [
+          { "tipo": "manual", "trainer": "ai", "texto": "Repaso ligero: solo lo que fallaste", "url": "../aws-trainer/simulacro.html?repaso=1&cert=AIF-C01", "minutos": 30 },
+          { "tipo": "gym", "texto": "Movilidad y estiramientos", "minutos": 20 },
+          { "tipo": "manual", "trainer": "plan", "texto": "Prepara el examen: identificación, hora y lugar; duerme bien", "minutos": 10 }
+        ]
+      }
+    },
+    {
+      "id": "examen",
+      "nombre": "Día del examen",
+      "desde": "2027-01-11",
+      "hasta": "2027-01-11",
+      "objetivo": "Presentar el AIF-C01. Nada nuevo ese día: solo un repaso de diez minutos y a por ello.",
+      "semana": {
+        "*": [
+          { "tipo": "manual", "trainer": "aws", "texto": "Repaso de 10 minutos de los conceptos clave", "url": "../aws-trainer/conceptos-aif-c01.html", "minutos": 10 },
+          { "tipo": "manual", "trainer": "plan", "texto": "Examen AWS Certified AI Practitioner (AIF-C01)", "minutos": 90 }
+        ]
+      }
+    },
+    {
+      "id": "constancia",
+      "nombre": "Constancia",
+      "desde": "2027-01-12",
+      "objetivo": "Cada tema al menos tres veces por semana: la ruta «Toda la IA», Tech Trainer, una lección de inglés o de italiano cada día y gimnasio lunes, miércoles y viernes. Cada cuatro semanas la carga sube un 10 % (hasta un 50 % más).",
+      "progresion": { "cadaSemanas": 4, "incremento": 0.1, "maximo": 1.5 },
+      "semana": {
+        "1": [
+          { "tipo": "ai-ruta", "ruta": "ia-completa", "minutos": 30 },
+          { "tipo": "leccion", "trainer": "english", "minutos": 20 },
+          { "tipo": "gym", "minutos": 45 }
+        ],
+        "2": [
+          { "tipo": "leccion", "trainer": "italian", "minutos": 20 },
+          { "tipo": "tech-ficha", "minutos": 30 },
+          { "tipo": "leccion", "trainer": "english", "minutos": 15 }
+        ],
+        "3": [
+          { "tipo": "ai-ruta", "ruta": "ia-completa", "minutos": 30 },
+          { "tipo": "leccion", "trainer": "italian", "minutos": 20 },
+          { "tipo": "gym", "minutos": 45 }
+        ],
+        "4": [
+          { "tipo": "leccion", "trainer": "english", "minutos": 20 },
+          { "tipo": "tech-ficha", "minutos": 30 },
+          { "tipo": "leccion", "trainer": "italian", "minutos": 15 }
+        ],
+        "5": [
+          { "tipo": "ai-ruta", "ruta": "ia-completa", "minutos": 30 },
+          { "tipo": "leccion", "trainer": "english", "minutos": 15 },
+          { "tipo": "gym", "minutos": 45 }
+        ],
+        "6": [
+          { "tipo": "tech-ficha", "minutos": 30 },
+          { "tipo": "leccion", "trainer": "italian", "minutos": 20 },
+          { "tipo": "ai-practica", "cert": "CCAO-F", "texto": "Práctica de IA", "minutos": 20 }
+        ],
+        "7": [
+          { "tipo": "manual", "trainer": "plan", "texto": "Revisión semanal: qué fue bien y qué ajustar", "minutos": 15 },
+          { "tipo": "gym", "texto": "Movilidad y estiramientos", "minutos": 20 }
+        ]
+      }
+    }
+  ]
+}

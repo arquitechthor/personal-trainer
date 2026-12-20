@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Trainer — tu plan con todos los Trainers</title>
+<meta name="description" content="Plan de entrenamiento personal: estudio de IA, AWS, Tech, inglés e italiano y gimnasio, organizado día a día.">
+<link rel="canonical" href="https://arquitechthor.github.io/personal-trainer/">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html">
+      <img class="nav-logo" src="assets/logo.svg" alt="" width="32" height="32">
+      Personal Trainer
+    </a>
+    <div class="nav-links">
+      <a href="index.html" aria-current="page">Inicio</a>
+      <a href="index.html#hoy-seccion">Hoy</a>
+      <a href="index.html#semana-seccion">Semana</a>
+      <a href="index.html#progreso-seccion">Progreso</a>
+      <a href="cuenta.html">Cuenta</a>
+      <a href="https://arquitechthor.github.io/">Arquitechthor</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">☰</button>
+  </div>
+</nav>
+
+<main id="contenido" tabindex="-1">
+<header class="hero" id="top">
+  <div class="container">
+    <span class="eyebrow">Plan de entrenamiento personal · Todos los Trainers</span>
+    <h1 id="plan-nombre">Personal Trainer</h1>
+    <p class="hero-desc" id="plan-desc">Tu plan para avanzar a la vez en IA, AWS, Tech, inglés, italiano y el gimnasio.</p>
+    <div id="cabecera" aria-live="polite"></div>
+  </div>
+</header>
+
+<section class="seccion-plan" id="hoy-seccion">
+  <div class="container">
+    <h2 id="hoy-titulo">Hoy</h2>
+    <div id="hoy" aria-live="polite"><p class="text-faint">Cargando el plan…</p></div>
+  </div>
+</section>
+
+<section class="seccion-plan" id="semana-seccion">
+  <div class="container">
+    <h2>Esta semana</h2>
+    <div id="semana"></div>
+  </div>
+</section>
+
+<section class="seccion-plan" id="progreso-seccion">
+  <div class="container">
+    <h2>Tu progreso en cada Trainer</h2>
+    <div id="progreso"></div>
+  </div>
+</section>
+
+<section class="seccion-plan" id="fases-seccion">
+  <div class="container">
+    <h2>El plan completo</h2>
+    <div id="fases"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img class="nav-logo" src="assets/logo.svg" alt="" width="24" height="24" style="width:24px;height:24px;">
+        © 2026 Héctor Guzmán · Proyecto personal
+      </div>
+      <div class="footer-links">
+        <a href="aviso-legal.html">Aviso legal</a>
+        <a href="https://github.com/arquitechthor/personal-trainer">Código fuente</a>
+      </div>
+    </div>
+    <p class="footer-legal">
+      Sitio personal, educativo y sin fines comerciales: sin publicidad, sin cookies y sin seguimiento. El plan se puede leer sin cuenta; marcar tareas y ver tu progreso necesita tu cuenta Kopi.
+      Contenido original bajo
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="license">CC BY-SA 4.0</a>
+      · <a href="aviso-legal.html">Aviso legal y privacidad</a>.
+    </p>
+    <nav class="footer-sitios" aria-label="Webs de Héctor Guzmán">
+      <a href="https://kopitools.link">Kopi Tools</a>
+      <a href="https://arquitechthor.github.io/aws-trainer/">AWS Trainer</a>
+      <a href="https://arquitechthor.github.io/tech-trainer/">Tech Trainer</a>
+      <a href="https://arquitechthor.github.io/ai-trainer/">AI Trainer</a>
+      <a href="https://arquitechthor.github.io/english-trainer/">English Trainer</a>
+      <a href="https://arquitechthor.github.io/italian-trainer/">Italian Trainer</a>
+      <a href="https://arquitechthor.github.io/gym-trainer/">Gym Trainer</a>
+      <a href="https://arquitechthor.github.io/personal-trainer/" aria-current="true">Personal Trainer</a>
+      <a href="https://arquitechthor.github.io/#kopi-chess">Kopi Chess</a>
+      <a href="https://arquitechthor.github.io/#prompt-quest">Prompt Quest</a>
+      <a href="https://arquitechthor.github.io/">Arquitechthor</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/nav.js" defer></script>
+<script src="assets/config.js" defer></script>
+<script src="assets/cuenta.js" defer></script>
+<script src="assets/plan.js" defer></script>
+</body>
+</html>
