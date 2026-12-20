@@ -2,6 +2,13 @@
   "id": "aif-c01-y-constancia",
   "nombre": "Mi plan de entrenamiento personal",
   "descripcion": "Dos horas diarias de AIF-C01 hasta el examen del 11 de enero, con todo el temario repartido por fechas (fichas de AI Trainer, guías de servicios de AWS Trainer, prácticas y simulacros) y libres el 24, 25, 30 y 31 de diciembre y el 1 de enero; inglés, italiano y gimnasio aparte. Después, un reparto semanal fijo de los seis temas con una carga que sube un 10 % cada cuatro semanas.",
+  "conseguidos": [
+    {
+      "codigo": "SAA-C03",
+      "nombre": "Solutions Architect Associate",
+      "url": "https://arquitechthor.github.io/#certificaciones"
+    }
+  ],
   "hitos": [
     {
       "codigo": "AIF-C01",

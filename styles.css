@@ -282,7 +282,7 @@ h1 .acento { color: var(--acento); }
 /* ---------- Ruta horizontal de hitos (cabecera): hoy → certificaciones ---------- */
 .hitos { margin: 18px 0 22px; overflow-x: auto; padding-bottom: 6px; }
 .hitos-ruta { list-style: none; margin: 0; padding: 0; display: flex; }
-.hito { position: relative; display: flex; flex-direction: column; gap: 2px; flex: 1 0 118px; padding: 26px 10px 0 0; }
+.hito { position: relative; display: flex; flex-direction: column; gap: 2px; flex: 1 0 100px; padding: 26px 8px 0 0; }
 .hito::before { content: ""; position: absolute; top: 9px; left: 0; right: 0; height: 3px; background: var(--borde-fuerte); }
 .hito:last-child::before { right: auto; width: 20px; }
 .hito-hoy::before, .hito-fechado::before { background: var(--acento); }
@@ -295,3 +295,6 @@ h1 .acento { color: var(--acento); }
 .hito-cod { font-size: 18px; font-weight: 800; color: var(--titulos); text-decoration: none; }
 a.hito-cod:hover { color: var(--acento-fuerte); }
 .hito-nombre { font-size: 13px; color: var(--texto-suave); line-height: 1.3; }
+.hito-conseguido::before { background: var(--ok); }
+.hito-conseguido .hito-fecha { color: var(--ok); }
+.hito-fecha { white-space: nowrap; }

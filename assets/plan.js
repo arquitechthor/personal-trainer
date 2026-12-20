@@ -365,13 +365,18 @@
     pintarFases(diaVista);
   }
 
-  /** Ruta horizontal de hitos (plan.hitos): hoy y, en orden, las certificaciones; solo la primera lleva fecha. */
+  /** Ruta horizontal de hitos: las certificaciones ya conseguidas (plan.conseguidos, en verde), hoy y, en orden (plan.hitos), las certificaciones; solo la primera lleva fecha. */
   function pintarHitos() {
     const hoy = iso(new Date());
     const d = deIso(hoy);
-    const nodos = [`<li class="hito hito-hoy"><span class="hito-punto" aria-hidden="true"></span>
+    const nodos = (plan.conseguidos || []).map((h) => `<li class="hito hito-pasado hito-conseguido">
+      <span class="hito-punto" aria-hidden="true"></span>
+      <span class="hito-fecha">✓ Conseguida</span>
+      ${h.url ? `<a class="hito-cod" href="${esc(url(h.url))}">${esc(h.codigo)}</a>` : `<strong class="hito-cod">${esc(h.codigo)}</strong>`}
+      <span class="hito-nombre">${esc(h.nombre)}</span></li>`);
+    nodos.push(`<li class="hito hito-hoy"><span class="hito-punto" aria-hidden="true"></span>
       <span class="hito-fecha">Hoy</span><strong class="hito-cod">${d.getDate()} ${esc(MESES[d.getMonth()])}</strong>
-      <span class="hito-nombre">${d.getFullYear()}</span></li>`];
+      <span class="hito-nombre">${d.getFullYear()}</span></li>`);
     for (const h of plan.hitos || []) {
       const pasado = h.fecha && h.fecha < hoy;
       const faltan = h.fecha ? entre(hoy, h.fecha) : null;
