@@ -1023,7 +1023,7 @@
       "id": "constancia",
       "nombre": "Constancia",
       "desde": "2027-01-12",
-      "objetivo": "Cada tema al menos tres veces por semana: la ruta «Toda la IA», Tech Trainer, una lección de inglés o de italiano cada día y gimnasio lunes, miércoles y viernes. Cada cuatro semanas la carga sube un 10 % (hasta un 50 % más).",
+      "objetivo": "Tres sesiones de dos horas por semana (martes, jueves y sábado) para las siguientes certificaciones, en el orden de los hitos: CCAO-F, CCDV-F y CCAR-F con AI Trainer, y DVA-C03, CLF-C02 y SAP-C03 con AWS Trainer; cada sesión dice qué fichas o servicios tocan. Lunes, miércoles y viernes: Tech Trainer y gimnasio; idiomas a diario. La carga de idiomas, Tech y gimnasio sube un 10 % cada cuatro semanas (hasta un 50 % más).",
       "progresion": {
         "cadaSemanas": 4,
         "incremento": 0.1,
@@ -1032,8 +1032,7 @@
       "semana": {
         "1": [
           {
-            "tipo": "ai-ruta",
-            "ruta": "ia-completa",
+            "tipo": "tech-ficha",
             "minutos": 30
           },
           {
@@ -1048,13 +1047,14 @@
         ],
         "2": [
           {
+            "tipo": "ai-ruta",
+            "ruta": "ia-completa",
+            "minutos": 30
+          },
+          {
             "tipo": "leccion",
             "trainer": "italian",
             "minutos": 20
-          },
-          {
-            "tipo": "tech-ficha",
-            "minutos": 30
           },
           {
             "tipo": "leccion",
@@ -1064,8 +1064,7 @@
         ],
         "3": [
           {
-            "tipo": "ai-ruta",
-            "ruta": "ia-completa",
+            "tipo": "tech-ficha",
             "minutos": 30
           },
           {
@@ -1080,13 +1079,14 @@
         ],
         "4": [
           {
+            "tipo": "ai-ruta",
+            "ruta": "ia-completa",
+            "minutos": 30
+          },
+          {
             "tipo": "leccion",
             "trainer": "english",
             "minutos": 20
-          },
-          {
-            "tipo": "tech-ficha",
-            "minutos": 30
           },
           {
             "tipo": "leccion",
@@ -1096,8 +1096,7 @@
         ],
         "5": [
           {
-            "tipo": "ai-ruta",
-            "ruta": "ia-completa",
+            "tipo": "tech-ficha",
             "minutos": 30
           },
           {
@@ -1112,18 +1111,13 @@
         ],
         "6": [
           {
-            "tipo": "tech-ficha",
+            "tipo": "ai-ruta",
+            "ruta": "ia-completa",
             "minutos": 30
           },
           {
             "tipo": "leccion",
             "trainer": "italian",
-            "minutos": 20
-          },
-          {
-            "tipo": "ai-practica",
-            "cert": "CCAO-F",
-            "texto": "Práctica de IA",
             "minutos": 20
           }
         ],
@@ -1137,6 +1131,2346 @@
           {
             "tipo": "gym",
             "texto": "Movilidad y estiramientos",
+            "minutos": 20
+          }
+        ]
+      },
+      "dias": {
+        "2027-01-12": [
+          {
+            "tipo": "ai-ficha",
+            "id": "system-prompt",
+            "ruta": "CCAO-F",
+            "minutos": 25,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "ai-ficha",
+            "id": "few-shot-prompting",
+            "ruta": "CCAO-F",
+            "minutos": 25,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "ai-ficha",
+            "id": "context-engineering",
+            "ruta": "CCAO-F",
+            "minutos": 25,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "ai-ficha",
+            "id": "human-in-the-loop",
+            "ruta": "CCAO-F",
+            "minutos": 25,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Repaso libre de CCAO-F",
+            "url": "../ai-trainer/ruta.html?r=CCAO-F",
+            "minutos": 20,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          }
+        ],
+        "2027-01-14": [
+          {
+            "tipo": "ai-ficha",
+            "id": "mcp",
+            "ruta": "CCAO-F",
+            "minutos": 25,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "ai-ficha",
+            "id": "evals",
+            "ruta": "CCAO-F",
+            "minutos": 25,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "ai-ficha",
+            "id": "ai-coding-assistants",
+            "ruta": "CCAO-F",
+            "minutos": 25,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "ai-ficha",
+            "id": "project-context-files",
+            "ruta": "CCAO-F",
+            "minutos": 25,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Repaso libre de CCAO-F",
+            "url": "../ai-trainer/ruta.html?r=CCAO-F",
+            "minutos": 20,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-01-16": [
+          {
+            "tipo": "ai-ficha",
+            "id": "skills-subagents",
+            "ruta": "CCAO-F",
+            "minutos": 25,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "ai-ficha",
+            "id": "reviewing-ai-generated-code",
+            "ruta": "CCAO-F",
+            "minutos": 25,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Repaso para CCAO-F: 7 fichas ya vistas",
+            "detalle": "Métricas de evaluación de modelos, Large Language Models (LLMs), Tokens y ventana de contexto, Alucinaciones, Selección de modelo, Modelos de razonamiento, Ingeniería de prompts",
+            "url": "../ai-trainer/ruta.html?r=CCAO-F",
+            "minutos": 70,
+            "repaso": true,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          }
+        ],
+        "2027-01-19": [
+          {
+            "tipo": "ai-practica",
+            "cert": "CCAO-F",
+            "dominio": 1,
+            "texto": "Práctica CCAO-F, dominio 1: Definición de tareas y prompts",
+            "minutos": 20,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "ai-practica",
+            "cert": "CCAO-F",
+            "dominio": 2,
+            "texto": "Práctica CCAO-F, dominio 2: Evaluación y control de calidad de la salida",
+            "minutos": 20,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "ai-practica",
+            "cert": "CCAO-F",
+            "dominio": 3,
+            "texto": "Práctica CCAO-F, dominio 3: Elección de capacidades, modelo y contexto",
+            "minutos": 20,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Repaso para CCAO-F: 6 fichas ya vistas",
+            "detalle": "Generación aumentada por recuperación, IA responsable, Fuga de datos sensibles, Guardrails (barreras de protección), Reglamento europeo de IA, Agentes de IA",
+            "url": "../ai-trainer/ruta.html?r=CCAO-F",
+            "minutos": 60,
+            "repaso": true,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          }
+        ],
+        "2027-01-21": [
+          {
+            "tipo": "ai-practica",
+            "cert": "CCAO-F",
+            "dominio": 4,
+            "texto": "Práctica CCAO-F, dominio 4: Diseño e integración de flujos de trabajo",
+            "minutos": 20,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "ai-practica",
+            "cert": "CCAO-F",
+            "dominio": 5,
+            "texto": "Práctica CCAO-F, dominio 5: Configuración y gestión del conocimiento",
+            "minutos": 20,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "ai-practica",
+            "cert": "CCAO-F",
+            "dominio": 6,
+            "texto": "Práctica CCAO-F, dominio 6: Uso responsable, protección de datos y gobernanza",
+            "minutos": 20,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Repaso libre de CCAO-F",
+            "url": "../ai-trainer/ruta.html?r=CCAO-F",
+            "minutos": 60,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-01-23": [
+          {
+            "tipo": "ai-practica",
+            "cert": "CCAO-F",
+            "texto": "Práctica tipo examen CCAO-F",
+            "detalle": "Todas las preguntas de CCAO-F mezcladas, a ritmo de examen",
+            "minutos": 60,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Repasa lo que fallaste en la práctica CCAO-F",
+            "url": "../ai-trainer/ruta.html?r=CCAO-F",
+            "minutos": 30,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "ai-practica",
+            "cert": "CCAO-F",
+            "texto": "Practica tu dominio más flojo de CCAO-F",
+            "minutos": 30,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          }
+        ],
+        "2027-01-26": [
+          {
+            "tipo": "ai-practica",
+            "cert": "CCAO-F",
+            "texto": "Práctica tipo examen CCAO-F",
+            "detalle": "Todas las preguntas de CCAO-F mezcladas, a ritmo de examen",
+            "minutos": 60,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Repasa lo que fallaste en la práctica CCAO-F",
+            "url": "../ai-trainer/ruta.html?r=CCAO-F",
+            "minutos": 30,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "ai-practica",
+            "cert": "CCAO-F",
+            "texto": "Practica tu dominio más flojo de CCAO-F",
+            "minutos": 30,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          }
+        ],
+        "2027-01-28": [
+          {
+            "tipo": "ai-ficha",
+            "id": "model-apis",
+            "ruta": "CCDV-F",
+            "minutos": 25,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "ai-ficha",
+            "id": "structured-outputs",
+            "ruta": "CCDV-F",
+            "minutos": 25,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "ai-ficha",
+            "id": "streaming",
+            "ruta": "CCDV-F",
+            "minutos": 25,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "ai-ficha",
+            "id": "prompt-caching",
+            "ruta": "CCDV-F",
+            "minutos": 25,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Repaso libre de CCDV-F",
+            "url": "../ai-trainer/ruta.html?r=CCDV-F",
+            "minutos": 20,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-01-30": [
+          {
+            "tipo": "ai-ficha",
+            "id": "rate-limits-retries-fallbacks",
+            "ruta": "CCDV-F",
+            "minutos": 25,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "ai-ficha",
+            "id": "tool-calling",
+            "ruta": "CCDV-F",
+            "minutos": 25,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "ai-ficha",
+            "id": "agent-loop",
+            "ruta": "CCDV-F",
+            "minutos": 25,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "ai-ficha",
+            "id": "agent-memory",
+            "ruta": "CCDV-F",
+            "minutos": 25,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Repaso libre de CCDV-F",
+            "url": "../ai-trainer/ruta.html?r=CCDV-F",
+            "minutos": 20,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          }
+        ],
+        "2027-02-02": [
+          {
+            "tipo": "ai-ficha",
+            "id": "multi-agent-orchestration",
+            "ruta": "CCDV-F",
+            "minutos": 25,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "ai-ficha",
+            "id": "least-privilege-agents",
+            "ruta": "CCDV-F",
+            "minutos": 25,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "ai-ficha",
+            "id": "mcp-java-sdk",
+            "ruta": "CCDV-F",
+            "minutos": 25,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "ai-ficha",
+            "id": "llm-tracing",
+            "ruta": "CCDV-F",
+            "minutos": 25,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Repaso libre de CCDV-F",
+            "url": "../ai-trainer/ruta.html?r=CCDV-F",
+            "minutos": 20,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          }
+        ],
+        "2027-02-04": [
+          {
+            "tipo": "ai-ficha",
+            "id": "llm-cost-latency",
+            "ruta": "CCDV-F",
+            "minutos": 25,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "ai-ficha",
+            "id": "agentic-development",
+            "ruta": "CCDV-F",
+            "minutos": 25,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "ai-ficha",
+            "id": "ai-powered-testing",
+            "ruta": "CCDV-F",
+            "minutos": 25,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Repaso para CCDV-F: 4 fichas ya vistas",
+            "detalle": "Tokens y ventana de contexto, Parámetros de muestreo, Selección de modelo, Modelos de razonamiento",
+            "url": "../ai-trainer/ruta.html?r=CCDV-F",
+            "minutos": 45,
+            "repaso": true,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-02-06": [
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Repaso para CCDV-F: 12 fichas ya vistas",
+            "detalle": "Ingeniería de prompts, System Prompt, Few-Shot Prompting, Context Engineering, Embeddings (vectores de significado), Bases de datos vectoriales, Generación aumentada por recuperación, Inyección de prompts, Fuga de datos sensibles, Guardrails (barreras de protección), OWASP Top 10 para LLM, Agentes de IA",
+            "url": "../ai-trainer/ruta.html?r=CCDV-F",
+            "minutos": 120,
+            "repaso": true,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          }
+        ],
+        "2027-02-09": [
+          {
+            "tipo": "ai-practica",
+            "cert": "CCDV-F",
+            "dominio": 1,
+            "texto": "Práctica CCDV-F, dominio 1: Agentes y flujos de trabajo",
+            "minutos": 20,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "ai-practica",
+            "cert": "CCDV-F",
+            "dominio": 2,
+            "texto": "Práctica CCDV-F, dominio 2: Aplicaciones e integración",
+            "minutos": 20,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "ai-practica",
+            "cert": "CCDV-F",
+            "dominio": 3,
+            "texto": "Práctica CCDV-F, dominio 3: Claude Code",
+            "minutos": 20,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Repaso para CCDV-F: 6 fichas ya vistas",
+            "detalle": "Human-in-the-Loop, Model Context Protocol (MCP), Evals & Golden Datasets, AI Coding Assistants, Project Context Files (CLAUDE.md, AGENTS.md…), Skills & Subagents",
+            "url": "../ai-trainer/ruta.html?r=CCDV-F",
+            "minutos": 60,
+            "repaso": true,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          }
+        ],
+        "2027-02-11": [
+          {
+            "tipo": "ai-practica",
+            "cert": "CCDV-F",
+            "dominio": 4,
+            "texto": "Práctica CCDV-F, dominio 4: Evaluación, pruebas y depuración",
+            "minutos": 20,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "ai-practica",
+            "cert": "CCDV-F",
+            "dominio": 5,
+            "texto": "Práctica CCDV-F, dominio 5: Elección y optimización del modelo",
+            "minutos": 20,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "ai-practica",
+            "cert": "CCDV-F",
+            "dominio": 6,
+            "texto": "Práctica CCDV-F, dominio 6: Ingeniería de prompts y de contexto",
+            "minutos": 20,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "ai-practica",
+            "cert": "CCDV-F",
+            "dominio": 7,
+            "texto": "Práctica CCDV-F, dominio 7: Seguridad",
+            "minutos": 20,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "ai-practica",
+            "cert": "CCDV-F",
+            "dominio": 8,
+            "texto": "Práctica CCDV-F, dominio 8: Herramientas y MCP",
+            "minutos": 20,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Repaso libre de CCDV-F",
+            "url": "../ai-trainer/ruta.html?r=CCDV-F",
+            "minutos": 20,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-02-13": [
+          {
+            "tipo": "ai-practica",
+            "cert": "CCDV-F",
+            "texto": "Práctica tipo examen CCDV-F",
+            "detalle": "Todas las preguntas de CCDV-F mezcladas, a ritmo de examen",
+            "minutos": 60,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Repasa lo que fallaste en la práctica CCDV-F",
+            "url": "../ai-trainer/ruta.html?r=CCDV-F",
+            "minutos": 30,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "ai-practica",
+            "cert": "CCDV-F",
+            "texto": "Practica tu dominio más flojo de CCDV-F",
+            "minutos": 30,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          }
+        ],
+        "2027-02-16": [
+          {
+            "tipo": "ai-practica",
+            "cert": "CCDV-F",
+            "texto": "Práctica tipo examen CCDV-F",
+            "detalle": "Todas las preguntas de CCDV-F mezcladas, a ritmo de examen",
+            "minutos": 60,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Repasa lo que fallaste en la práctica CCDV-F",
+            "url": "../ai-trainer/ruta.html?r=CCDV-F",
+            "minutos": 30,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "ai-practica",
+            "cert": "CCDV-F",
+            "texto": "Practica tu dominio más flojo de CCDV-F",
+            "minutos": 30,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          }
+        ],
+        "2027-02-18": [
+          {
+            "tipo": "ai-ficha",
+            "id": "spec-driven-development",
+            "ruta": "CCAR-F",
+            "minutos": 25,
+            "bloque": "CCAR-F"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Repaso para CCAR-F: 9 fichas ya vistas",
+            "detalle": "Tokens y ventana de contexto, Alucinaciones, Ingeniería de prompts, System Prompt, Few-Shot Prompting, Context Engineering, Guardrails (barreras de protección), Structured Outputs, Prompt Caching",
+            "url": "../ai-trainer/ruta.html?r=CCAR-F",
+            "minutos": 95,
+            "repaso": true,
+            "bloque": "CCAR-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-02-20": [
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Repaso para CCAR-F: 12 fichas ya vistas",
+            "detalle": "Rate Limits, Retries & Fallbacks, Agentes de IA, Tool Calling, Agent Loop, Agent Memory, Human-in-the-Loop, Multi-Agent Orchestration, Model Context Protocol (MCP), AI Coding Assistants, Agentic Development, Project Context Files (CLAUDE.md, AGENTS.md…), Skills & Subagents",
+            "url": "../ai-trainer/ruta.html?r=CCAR-F",
+            "minutos": 120,
+            "repaso": true,
+            "bloque": "CCAR-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          }
+        ],
+        "2027-02-23": [
+          {
+            "tipo": "ai-practica",
+            "cert": "CCAR-F",
+            "dominio": 1,
+            "texto": "Práctica CCAR-F, dominio 1: Arquitectura y orquestación de agentes",
+            "minutos": 20,
+            "bloque": "CCAR-F"
+          },
+          {
+            "tipo": "ai-practica",
+            "cert": "CCAR-F",
+            "dominio": 2,
+            "texto": "Práctica CCAR-F, dominio 2: Configuración y flujos de Claude Code",
+            "minutos": 20,
+            "bloque": "CCAR-F"
+          },
+          {
+            "tipo": "ai-practica",
+            "cert": "CCAR-F",
+            "dominio": 3,
+            "texto": "Práctica CCAR-F, dominio 3: Ingeniería de prompts y salida estructurada",
+            "minutos": 20,
+            "bloque": "CCAR-F"
+          },
+          {
+            "tipo": "ai-practica",
+            "cert": "CCAR-F",
+            "dominio": 4,
+            "texto": "Práctica CCAR-F, dominio 4: Diseño de herramientas e integración con MCP",
+            "minutos": 20,
+            "bloque": "CCAR-F"
+          },
+          {
+            "tipo": "ai-practica",
+            "cert": "CCAR-F",
+            "dominio": 5,
+            "texto": "Práctica CCAR-F, dominio 5: Gestión del contexto y fiabilidad",
+            "minutos": 20,
+            "bloque": "CCAR-F"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Repaso libre de CCAR-F",
+            "url": "../ai-trainer/ruta.html?r=CCAR-F",
+            "minutos": 20,
+            "bloque": "CCAR-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          }
+        ],
+        "2027-02-25": [
+          {
+            "tipo": "ai-practica",
+            "cert": "CCAR-F",
+            "texto": "Práctica tipo examen CCAR-F",
+            "detalle": "Todas las preguntas de CCAR-F mezcladas, a ritmo de examen",
+            "minutos": 60,
+            "bloque": "CCAR-F"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Repasa lo que fallaste en la práctica CCAR-F",
+            "url": "../ai-trainer/ruta.html?r=CCAR-F",
+            "minutos": 30,
+            "bloque": "CCAR-F"
+          },
+          {
+            "tipo": "ai-practica",
+            "cert": "CCAR-F",
+            "texto": "Practica tu dominio más flojo de CCAR-F",
+            "minutos": 30,
+            "bloque": "CCAR-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-02-27": [
+          {
+            "tipo": "ai-practica",
+            "cert": "CCAR-F",
+            "texto": "Práctica tipo examen CCAR-F",
+            "detalle": "Todas las preguntas de CCAR-F mezcladas, a ritmo de examen",
+            "minutos": 60,
+            "bloque": "CCAR-F"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Repasa lo que fallaste en la práctica CCAR-F",
+            "url": "../ai-trainer/ruta.html?r=CCAR-F",
+            "minutos": 30,
+            "bloque": "CCAR-F"
+          },
+          {
+            "tipo": "ai-practica",
+            "cert": "CCAR-F",
+            "texto": "Practica tu dominio más flojo de CCAR-F",
+            "minutos": 30,
+            "bloque": "CCAR-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          }
+        ],
+        "2027-03-02": [
+          {
+            "tipo": "aws-servicio",
+            "id": "athena",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "data-firehose",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "kinesis-data-streams",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "step-functions",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "eventbridge",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "sns",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          }
+        ],
+        "2027-03-04": [
+          {
+            "tipo": "aws-servicio",
+            "id": "sqs",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "elastic-beanstalk",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "fargate",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "ecr",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "cloudshell",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "codeartifact",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-03-06": [
+          {
+            "tipo": "aws-servicio",
+            "id": "codebuild",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "codedeploy",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "codepipeline",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "sam",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "x-ray",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "amplify",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          }
+        ],
+        "2027-03-09": [
+          {
+            "tipo": "aws-servicio",
+            "id": "api-gateway",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "appconfig",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "cdk",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "cli",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "cloudformation",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "systems-manager",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          }
+        ],
+        "2027-03-11": [
+          {
+            "tipo": "aws-servicio",
+            "id": "privatelink",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "route-53",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "elb",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "acm",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "private-ca",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "sts",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-03-13": [
+          {
+            "tipo": "aws-servicio",
+            "id": "waf",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "cognito",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "ebs",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "efs",
+            "ruta": "DVA-C03",
+            "minutos": 20,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repaso para DVA-C03: 8 servicios ya vistos",
+            "detalle": "Amazon OpenSearch Service, Amazon Quick, AWS Lambda, Amazon EC2, Amazon ECS, Amazon EKS, Amazon Aurora, Amazon DynamoDB",
+            "url": "../aws-trainer/index.html?cert=DVA-C03#catalogo",
+            "minutos": 40,
+            "repaso": true,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          }
+        ],
+        "2027-03-16": [
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repaso para DVA-C03: 14 servicios ya vistos",
+            "detalle": "Amazon ElastiCache, Amazon RDS, Kiro, Amazon Bedrock, Amazon Bedrock AgentCore, AWS CloudTrail, Amazon CloudWatch, Amazon CloudFront, Amazon VPC, AWS IAM, AWS KMS, AWS Secrets Manager, Amazon S3, Amazon S3 Glacier",
+            "url": "../aws-trainer/index.html?cert=DVA-C03#catalogo",
+            "minutos": 70,
+            "repaso": true,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repaso libre de DVA-C03",
+            "url": "../aws-trainer/index.html?cert=DVA-C03#catalogo",
+            "minutos": 50,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          }
+        ],
+        "2027-03-18": [
+          {
+            "tipo": "aws-simulacro",
+            "cert": "DVA-C03",
+            "longitud": "medio",
+            "minutos": 65,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repasa los fallos del simulacro DVA-C03",
+            "url": "../aws-trainer/simulacro.html?repaso=1&cert=DVA-C03",
+            "minutos": 30,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repaso libre de DVA-C03: los servicios que dudes",
+            "url": "../aws-trainer/index.html?cert=DVA-C03#catalogo",
+            "minutos": 25,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-03-20": [
+          {
+            "tipo": "aws-simulacro",
+            "cert": "DVA-C03",
+            "longitud": "medio",
+            "minutos": 65,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repasa los fallos del simulacro DVA-C03",
+            "url": "../aws-trainer/simulacro.html?repaso=1&cert=DVA-C03",
+            "minutos": 30,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repaso libre de DVA-C03: los servicios que dudes",
+            "url": "../aws-trainer/index.html?cert=DVA-C03#catalogo",
+            "minutos": 25,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          }
+        ],
+        "2027-03-23": [
+          {
+            "tipo": "aws-simulacro",
+            "cert": "DVA-C03",
+            "longitud": "medio",
+            "minutos": 65,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repasa los fallos del simulacro DVA-C03",
+            "url": "../aws-trainer/simulacro.html?repaso=1&cert=DVA-C03",
+            "minutos": 30,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repaso libre de DVA-C03: los servicios que dudes",
+            "url": "../aws-trainer/index.html?cert=DVA-C03#catalogo",
+            "minutos": 25,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          }
+        ],
+        "2027-03-25": [
+          {
+            "tipo": "aws-servicio",
+            "id": "connect",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "ses",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "cost-and-usage-report",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "marketplace",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "auto-scaling",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "batch",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "outposts",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "lightsail",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "support",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "workspaces",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "appstream-2-0",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "workspaces-secure-browser",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-03-27": [
+          {
+            "tipo": "aws-servicio",
+            "id": "iot-core",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "amazon-q",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "compute-optimizer",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "control-tower",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "health-dashboard",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "license-manager",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "management-console",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "organizations",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "service-catalog",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "service-quotas",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "application-discovery-service",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "dms",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          }
+        ],
+        "2027-03-30": [
+          {
+            "tipo": "aws-servicio",
+            "id": "migration-hub",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "sct",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "application-migration-service",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "migration-evaluator",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "client-vpn",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "direct-connect",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "global-accelerator",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "site-to-site-vpn",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "transit-gateway",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "cloudhsm",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "directory-service",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "firewall-manager",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          }
+        ],
+        "2027-04-01": [
+          {
+            "tipo": "aws-servicio",
+            "id": "iam-identity-center",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "ram",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "security-hub",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "shield",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "detective",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "guardduty",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "backup",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "elastic-disaster-recovery",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "storage-gateway",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "fsx",
+            "ruta": "CLF-C02",
+            "minutos": 10,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repaso para CLF-C02: 6 servicios ya vistos",
+            "detalle": "AWS Glue, Amazon Athena, Amazon Data Firehose, Amazon EMR, Amazon Kinesis Data Streams, Amazon OpenSearch Service",
+            "url": "../aws-trainer/index.html?cert=CLF-C02#catalogo",
+            "minutos": 20,
+            "repaso": true,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-04-03": [
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repaso para CLF-C02: 40 servicios ya vistos",
+            "detalle": "Amazon Quick, Amazon Redshift, AWS Step Functions, Amazon EventBridge, Amazon SNS, Amazon SQS, AWS Budgets, AWS Cost Explorer, AWS Elastic Beanstalk, AWS Fargate, AWS Lambda, Amazon EC2, Amazon ECR, Amazon ECS, Amazon EKS, Amazon Aurora, Amazon DocumentDB, Amazon DynamoDB, Amazon ElastiCache, Amazon Neptune, Amazon RDS, AWS CodeBuild, AWS CodePipeline, AWS X-Ray, AWS Amplify, Amazon API Gateway, Amazon Comprehend, Amazon Lex, Amazon Polly, Amazon Rekognition, Amazon SageMaker AI, Amazon Textract, Amazon Transcribe, Amazon Translate, AWS CLI, AWS CloudFormation, AWS CloudTrail, AWS Config, AWS Systems Manager, AWS Trusted Advisor",
+            "url": "../aws-trainer/index.html?cert=CLF-C02#catalogo",
+            "minutos": 120,
+            "repaso": true,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          }
+        ],
+        "2027-04-06": [
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repaso para CLF-C02: 19 servicios ya vistos",
+            "detalle": "AWS Well-Architected Tool, Amazon CloudWatch, AWS PrivateLink, Amazon CloudFront, Amazon Route 53, Amazon VPC, AWS Artifact, AWS Certificate Manager (ACM), AWS IAM, AWS KMS, AWS Secrets Manager, AWS WAF, Amazon Cognito, Amazon Inspector, Amazon Macie, Amazon EBS, Amazon EFS, Amazon S3, Amazon S3 Glacier",
+            "url": "../aws-trainer/index.html?cert=CLF-C02#catalogo",
+            "minutos": 57,
+            "repaso": true,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repaso libre de CLF-C02",
+            "url": "../aws-trainer/index.html?cert=CLF-C02#catalogo",
+            "minutos": 63,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          }
+        ],
+        "2027-04-08": [
+          {
+            "tipo": "aws-simulacro",
+            "cert": "CLF-C02",
+            "longitud": "medio",
+            "minutos": 45,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repasa los fallos del simulacro CLF-C02",
+            "url": "../aws-trainer/simulacro.html?repaso=1&cert=CLF-C02",
+            "minutos": 30,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repaso libre de CLF-C02: los servicios que dudes",
+            "url": "../aws-trainer/index.html?cert=CLF-C02#catalogo",
+            "minutos": 45,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-04-10": [
+          {
+            "tipo": "aws-simulacro",
+            "cert": "CLF-C02",
+            "longitud": "medio",
+            "minutos": 45,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repasa los fallos del simulacro CLF-C02",
+            "url": "../aws-trainer/simulacro.html?repaso=1&cert=CLF-C02",
+            "minutos": 30,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repaso libre de CLF-C02: los servicios que dudes",
+            "url": "../aws-trainer/index.html?cert=CLF-C02#catalogo",
+            "minutos": 45,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          }
+        ],
+        "2027-04-13": [
+          {
+            "tipo": "aws-simulacro",
+            "cert": "CLF-C02",
+            "longitud": "medio",
+            "minutos": 45,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repasa los fallos del simulacro CLF-C02",
+            "url": "../aws-trainer/simulacro.html?repaso=1&cert=CLF-C02",
+            "minutos": 30,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repaso libre de CLF-C02: los servicios que dudes",
+            "url": "../aws-trainer/index.html?cert=CLF-C02#catalogo",
+            "minutos": 45,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          }
+        ],
+        "2027-04-15": [
+          {
+            "tipo": "aws-servicio",
+            "id": "clean-rooms",
+            "ruta": "SAP-C03",
+            "minutos": 25,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "msk",
+            "ruta": "SAP-C03",
+            "minutos": 25,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "appflow",
+            "ruta": "SAP-C03",
+            "minutos": 25,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "mq",
+            "ruta": "SAP-C03",
+            "minutos": 25,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repaso libre de SAP-C03",
+            "url": "../aws-trainer/index.html?cert=SAP-C03#catalogo",
+            "minutos": 20,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-04-17": [
+          {
+            "tipo": "aws-servicio",
+            "id": "cost-categories",
+            "ruta": "SAP-C03",
+            "minutos": 25,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "reserved-instances",
+            "ruta": "SAP-C03",
+            "minutos": 25,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "savings-plans",
+            "ruta": "SAP-C03",
+            "minutos": 25,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "application-auto-scaling",
+            "ruta": "SAP-C03",
+            "minutos": 25,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repaso libre de SAP-C03",
+            "url": "../aws-trainer/index.html?cert=SAP-C03#catalogo",
+            "minutos": 20,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          }
+        ],
+        "2027-04-20": [
+          {
+            "tipo": "aws-servicio",
+            "id": "local-zones",
+            "ruta": "SAP-C03",
+            "minutos": 25,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "ec2-auto-scaling",
+            "ruta": "SAP-C03",
+            "minutos": 25,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "keyspaces",
+            "ruta": "SAP-C03",
+            "minutos": 25,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "memorydb",
+            "ruta": "SAP-C03",
+            "minutos": 25,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repaso libre de SAP-C03",
+            "url": "../aws-trainer/index.html?cert=SAP-C03#catalogo",
+            "minutos": 20,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          }
+        ],
+        "2027-04-22": [
+          {
+            "tipo": "aws-servicio",
+            "id": "timestream",
+            "ruta": "SAP-C03",
+            "minutos": 25,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "codecommit",
+            "ruta": "SAP-C03",
+            "minutos": 25,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "distro-for-opentelemetry",
+            "ruta": "SAP-C03",
+            "minutos": 25,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "fault-injection-service",
+            "ruta": "SAP-C03",
+            "minutos": 25,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repaso libre de SAP-C03",
+            "url": "../aws-trainer/index.html?cert=SAP-C03#catalogo",
+            "minutos": 20,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-04-24": [
+          {
+            "tipo": "aws-servicio",
+            "id": "resilience-hub",
+            "ruta": "SAP-C03",
+            "minutos": 25,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "data-transfer-terminal",
+            "ruta": "SAP-C03",
+            "minutos": 25,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "datasync",
+            "ruta": "SAP-C03",
+            "minutos": 25,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "transfer-family",
+            "ruta": "SAP-C03",
+            "minutos": 25,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repaso libre de SAP-C03",
+            "url": "../aws-trainer/index.html?cert=SAP-C03#catalogo",
+            "minutos": 20,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          }
+        ],
+        "2027-04-27": [
+          {
+            "tipo": "aws-servicio",
+            "id": "cloud-wan",
+            "ruta": "SAP-C03",
+            "minutos": 25,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "vpc-lattice",
+            "ruta": "SAP-C03",
+            "minutos": 25,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "network-firewall",
+            "ruta": "SAP-C03",
+            "minutos": 25,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "verified-access",
+            "ruta": "SAP-C03",
+            "minutos": 25,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repaso libre de SAP-C03",
+            "url": "../aws-trainer/index.html?cert=SAP-C03#catalogo",
+            "minutos": 20,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          }
+        ],
+        "2027-04-29": [
+          {
+            "tipo": "aws-servicio",
+            "id": "security-lake",
+            "ruta": "SAP-C03",
+            "minutos": 25,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "verified-permissions",
+            "ruta": "SAP-C03",
+            "minutos": 25,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "data-lifecycle-manager",
+            "ruta": "SAP-C03",
+            "minutos": 25,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repaso para SAP-C03: 5 servicios ya vistos",
+            "detalle": "AWS Glue, AWS Lake Formation, Amazon Athena, Amazon EMR, Amazon Kinesis Data Streams",
+            "url": "../aws-trainer/index.html?cert=SAP-C03#catalogo",
+            "minutos": 45,
+            "repaso": true,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-05-01": [
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repaso para SAP-C03: 15 servicios ya vistos",
+            "detalle": "Amazon OpenSearch Service, Amazon Quick, Amazon Redshift, AWS Step Functions, Amazon EventBridge, Amazon SNS, Amazon SQS, AWS Budgets, AWS Cost Explorer, AWS Cost and Usage Report, AWS Auto Scaling, AWS Elastic Beanstalk, AWS Fargate, AWS Lambda, AWS Outposts",
+            "url": "../aws-trainer/index.html?cert=SAP-C03#catalogo",
+            "minutos": 120,
+            "repaso": true,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          }
+        ],
+        "2027-05-04": [
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repaso para SAP-C03: 15 servicios ya vistos",
+            "detalle": "Amazon EC2, Amazon ECR, Amazon ECS, Amazon EKS, Amazon Aurora, Amazon DocumentDB, Amazon DynamoDB, Amazon ElastiCache, Amazon Neptune, Amazon RDS, AWS CodeBuild, AWS CodeDeploy, AWS CodePipeline, AWS X-Ray, Amazon API Gateway",
+            "url": "../aws-trainer/index.html?cert=SAP-C03#catalogo",
+            "minutos": 120,
+            "repaso": true,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          }
+        ],
+        "2027-05-06": [
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repaso para SAP-C03: 15 servicios ya vistos",
+            "detalle": "AWS Transform, Amazon Bedrock, Amazon Bedrock AgentCore, Amazon SageMaker AI, AWS CDK, AWS CloudFormation, AWS CloudTrail, AWS Compute Optimizer, AWS Config, AWS Control Tower, AWS Organizations, AWS Systems Manager, Amazon CloudWatch, Service Quotas, AWS DMS",
+            "url": "../aws-trainer/index.html?cert=SAP-C03#catalogo",
+            "minutos": 120,
+            "repaso": true,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-05-08": [
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repaso para SAP-C03: 15 servicios ya vistos",
+            "detalle": "AWS SCT, AWS Transform MGN, AWS Client VPN, AWS Direct Connect, AWS Global Accelerator, AWS PrivateLink, AWS Site-to-Site VPN, AWS Transit Gateway, Amazon CloudFront, Amazon Route 53, Amazon VPC, Elastic Load Balancing (ELB), AWS Artifact, AWS Certificate Manager (ACM), AWS CloudHSM",
+            "url": "../aws-trainer/index.html?cert=SAP-C03#catalogo",
+            "minutos": 120,
+            "repaso": true,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          }
+        ],
+        "2027-05-11": [
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repaso para SAP-C03: 15 servicios ya vistos",
+            "detalle": "AWS Directory Service, AWS IAM, AWS IAM Identity Center, AWS KMS, AWS RAM, AWS STS, AWS Secrets Manager, AWS Security Hub, AWS Shield, AWS WAF, Amazon Cognito, Amazon GuardDuty, Amazon Inspector, AWS Backup, AWS Elastic Disaster Recovery",
+            "url": "../aws-trainer/index.html?cert=SAP-C03#catalogo",
+            "minutos": 120,
+            "repaso": true,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          }
+        ],
+        "2027-05-13": [
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repaso para SAP-C03: 6 servicios ya vistos",
+            "detalle": "AWS Storage Gateway, Amazon EBS, Amazon EFS, Amazon FSx, Amazon S3, Amazon S3 Glacier",
+            "url": "../aws-trainer/index.html?cert=SAP-C03#catalogo",
+            "minutos": 48,
+            "repaso": true,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repaso libre de SAP-C03",
+            "url": "../aws-trainer/index.html?cert=SAP-C03#catalogo",
+            "minutos": 72,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-05-15": [
+          {
+            "tipo": "aws-simulacro",
+            "cert": "SAP-C03",
+            "longitud": "medio",
+            "minutos": 90,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repasa los fallos del simulacro SAP-C03",
+            "url": "../aws-trainer/simulacro.html?repaso=1&cert=SAP-C03",
+            "minutos": 30,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          }
+        ],
+        "2027-05-18": [
+          {
+            "tipo": "aws-simulacro",
+            "cert": "SAP-C03",
+            "longitud": "medio",
+            "minutos": 90,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repasa los fallos del simulacro SAP-C03",
+            "url": "../aws-trainer/simulacro.html?repaso=1&cert=SAP-C03",
+            "minutos": 30,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          }
+        ],
+        "2027-05-20": [
+          {
+            "tipo": "aws-simulacro",
+            "cert": "SAP-C03",
+            "longitud": "medio",
+            "minutos": 90,
+            "texto": "Simulacro SAP-C03 medio, solo preguntas difíciles",
+            "dificiles": true,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repasa los fallos del simulacro SAP-C03",
+            "url": "../aws-trainer/simulacro.html?repaso=1&cert=SAP-C03",
+            "minutos": 30,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 20
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-05-22": [
+          {
+            "tipo": "aws-simulacro",
+            "cert": "SAP-C03",
+            "longitud": "medio",
+            "minutos": 90,
+            "texto": "Simulacro SAP-C03 medio, solo preguntas difíciles",
+            "dificiles": true,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repasa los fallos del simulacro SAP-C03",
+            "url": "../aws-trainer/simulacro.html?repaso=1&cert=SAP-C03",
+            "minutos": 30,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
             "minutos": 20
           }
         ]

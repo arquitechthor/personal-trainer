@@ -27,6 +27,13 @@ HTML/CSS/JS, no build. Spanish UI. Created 2026-12-20 (plan in `../kopi-docs/mej
   a 30-min Gym Trainer workout every Monday and Thursday (`ENTRENO_*`, user's decision; also on exam day, which the
   script writes into the `examen` phase's `dias`) and Sunday mobility are added outside the 2 h. Never edit those phases by hand: change the script and rerun it (also after
   the route changes). Task types `ai-ficha` / `aws-servicio` carry the step `id`.
+- **The certifications after AIF-C01 are GENERATED** into the `constancia` phase's `dias` by `scripts/plan_certs.py`
+  (dry run prints sessions per cert; `--escribir`): from 2027-01-12, three 2-h sessions a week (Tue/Thu/Sat,
+  user's decision 2026-12-20: "2 h, 3 días a la semana"), in the order of `hitos` (CCAO-F, CCDV-F, CCAR-F, DVA-C03,
+  CLF-C02, SAP-C03). Per cert: new fichas/services, a grouped review of what earlier certs already covered, domain
+  practice and practice exams/simulacros that fit 2 h. **No exam dates** on the site (the user books them; hitos stay
+  "Sin fecha"). Task `bloque` = cert code (exempt from `progresion`); `ruta` on `ai-ficha` picks the AI Trainer
+  route; unwritten fichas link to their "Próximamente" page. Rerun after AI/AWS Trainer change those certs' content.
 - `assets/plan.js` (window.PersonalPlan): calendar with **day / week / month views** navigable back and forward
   (`?vista=dia|semana|mes&fecha=AAAA-MM-DD`; the `data-ir` links change the URL with `history.pushState`, no reload;
   "Hoy" and "Examen" jump there), the AIF-C01 syllabus by date (`#temario`), streak, progress per Trainer and the

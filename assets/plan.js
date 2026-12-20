@@ -77,7 +77,7 @@
       nivel = 1 + Math.floor(entre(f.desde, dia) / 7 / f.progresion.cadaSemanas);
       factor = Math.min(1 + f.progresion.incremento * (nivel - 1), f.progresion.maximo);
     }
-    return base.map((t, i) => ({ ...t, paso: t.id, id: `${t.tipo}-${t.trainer || t.id || ''}-${i}`, minutos: Math.round((t.minutos * factor) / 5) * 5, nivel }));
+    return base.map((t, i) => ({ ...t, paso: t.id, id: `${t.tipo}-${t.trainer || t.id || ''}-${i}`, minutos: t.bloque ? t.minutos : Math.round((t.minutos * factor) / 5) * 5, nivel }));
   }
 
   // ── Datos de las otras webs ──
@@ -125,21 +125,26 @@
       case 'ai-ficha': {
         const n = ext.ai && ext.ai.porId.get(t.paso);
         const nombre = n ? n.nombreEs || n.nombre : t.paso;
-        return { trainer: 'ai', corto: nombre, texto: `Ficha: ${nombre}`, detalle: n && n.frase ? `${n.frase} Léela y haz su evaluación.` : 'Léela y haz su evaluación.', url: url(`../ai-trainer/temas/${t.paso}.html?ruta=AIF-C01`), auto: ext.ai ? hechaAi(t.paso) : null };
+        const ruta = t.ruta || 'AIF-C01';
+        const escrita = n && n.estado === 'publicado';
+        return { trainer: 'ai', corto: nombre, texto: `Ficha: ${nombre}`,
+          detalle: escrita ? `${n.frase ? `${n.frase} ` : ''}Léela y haz su evaluación.` : 'Ficha aún sin escribir en AI Trainer (próximamente).',
+          url: url(escrita ? `../ai-trainer/temas/${t.paso}.html?ruta=${encodeURIComponent(ruta)}` : `../ai-trainer/tema.html?id=${encodeURIComponent(t.paso)}`),
+          auto: ext.ai ? hechaAi(t.paso) : null };
       }
       case 'aws-servicio': {
         const sv = ext.aws && ext.aws.get(t.paso);
         const nombre = sv ? sv.nombre : t.paso;
         const p = leer('aws.progreso', {})[t.paso];
         const avance = p && p.total && !p.finalizado ? ` Llevas ${new Set(p.aciertos || []).size} de ${p.total} preguntas.` : '';
-        return { trainer: 'aws', corto: nombre, texto: `Servicio: ${nombre}`, detalle: `${sv && sv.frase ? `${sv.frase}. ` : ''}Lee la guía y acierta todas sus preguntas.${avance}`, url: url(`../aws-trainer/servicios/${t.paso}.html?ruta=AIF-C01`), auto: Boolean(p && p.finalizado) };
+        return { trainer: 'aws', corto: nombre, texto: `Servicio: ${nombre}`, detalle: `${sv && sv.frase ? `${sv.frase}. ` : ''}Lee la guía y acierta todas sus preguntas.${avance}`, url: url(`../aws-trainer/servicios/${t.paso}.html${!t.ruta || t.ruta === 'AIF-C01' ? '?ruta=AIF-C01' : ''}`), auto: Boolean(p && p.finalizado) };
       }
       case 'ai-practica':
         return { trainer: 'ai', corto: t.dominio ? `Práctica D${t.dominio}` : 'Práctica', texto: t.texto || `Práctica ${t.cert} en AI Trainer`, detalle: t.detalle || (t.dominio ? 'Preguntas de ese dominio en AI Trainer' : '20 preguntas repartidas por dominio'), url: url(`../ai-trainer/practica.html?cert=${t.cert}${t.dominio ? `&dominio=${t.dominio}` : ''}`), auto: null };
       case 'aws-simulacro': {
         const intentos = (leer('aws.simulacros', {}).intentos) || [];
         const largo = { completo: 'completo', medio: 'medio examen', rapido: 'rápido' }[t.longitud] || '';
-        return { trainer: 'aws', corto: `Simulacro ${largo}`, texto: t.texto || `Simulacro ${t.cert} ${largo}`, detalle: 'AWS Trainer', url: url(`../aws-trainer/simulacro.html?cert=${t.cert}${t.longitud && t.longitud !== 'completo' ? `&longitud=${t.longitud}` : ''}`), auto: intentos.some((x) => x.cert === t.cert && isoDeMarca(x.fecha) === dia) };
+        return { trainer: 'aws', corto: `Simulacro ${largo}${t.dificiles ? ' (difíciles)' : ''}`, texto: t.texto || `Simulacro ${t.cert} ${largo}`, detalle: 'AWS Trainer', url: url(`../aws-trainer/simulacro.html?cert=${t.cert}${t.longitud && t.longitud !== 'completo' ? `&longitud=${t.longitud}` : ''}${t.dificiles ? '&dificiles=1' : ''}`), auto: intentos.some((x) => x.cert === t.cert && isoDeMarca(x.fecha) === dia) };
       }
       case 'aws-servicios':
         return { trainer: 'aws', corto: 'Conceptos', texto: t.texto || `Conceptos y servicios de ${t.cert}`, detalle: 'Bedrock, SageMaker AI y los conceptos del examen', url: url('../aws-trainer/conceptos-aif-c01.html'), auto: null };
@@ -166,7 +171,7 @@
         return { trainer: 'gym', corto: t.texto ? (/movilidad/i.test(t.texto) ? 'Movilidad' : t.texto) : 'Gimnasio', texto: t.texto || 'Sesión de gimnasio', detalle: 'Tu programa en Gym Trainer', url: url('../gym-trainer/programa.html'), auto: Boolean(s && s[dia]) };
       }
       default:
-        return { trainer: t.trainer || 'plan', corto: /fallos/i.test(t.texto || '') ? 'Repaso de fallos' : t.texto, texto: t.texto, detalle: t.detalle || '', url: t.url ? url(t.url) : '', auto: null };
+        return { trainer: t.trainer || 'plan', corto: t.repaso ? 'Repaso de lo ya visto' : /fallos/i.test(t.texto || '') ? 'Repaso de fallos' : /^Repaso libre/.test(t.texto || '') ? 'Repaso libre' : t.texto, texto: t.texto, detalle: t.detalle || '', url: t.url ? url(t.url) : '', auto: null };
     }
   }
 
@@ -198,7 +203,9 @@
   }
 
   const colorDe = (trainer) => (plan.trainers[trainer] || plan.trainers.plan).color;
-  const minutosAif = (ts) => ts.filter((t) => t.bloque === 'aif').reduce((n, t) => n + t.minutos, 0);
+  const minutosAif = (ts) => ts.filter((t) => t.bloque).reduce((n, t) => n + t.minutos, 0);
+  /** Certificación de un bloque de estudio ("aif" es el AIF-C01). */
+  const certBloque = (b) => (b === 'aif' ? plan.examen.codigo || 'AIF-C01' : b);
   const horas = (m) => (m % 60 ? `${Math.floor(m / 60) ? `${Math.floor(m / 60)} h ` : ''}${m % 60} min` : `${m / 60} h`);
   const esExamen = (d) => d === plan.examen.fecha;
 
@@ -235,8 +242,8 @@
     const motivo = libre(dia);
     if (motivo) return `<p class="dia-libre-aviso"><strong>${esc(bonita(dia))}: ${esc(motivo)}.</strong> Día libre en el plan: descansa.</p>`;
     if (!f || !ts.length) return `<p><strong>${esc(bonita(dia))}</strong>: no hay nada en el plan.</p>`;
-    const aif = ts.filter((t) => t.bloque === 'aif');
-    const resto = ts.filter((t) => t.bloque !== 'aif');
+    const aif = ts.filter((t) => t.bloque);
+    const resto = ts.filter((t) => !t.bloque);
     const s = resumenDia(dia);
     const nivel = f.progresion ? ` · nivel ${ts[0].nivel}` : '';
     const grupo = (titulo, lista) => (lista.length ? `<h3 class="grupo-tit">${titulo}</h3><ol class="tareas">${lista.map((t) => filaTarea(t, dia)).join('')}</ol>` : '');
@@ -244,7 +251,7 @@
       <p class="hoy-cab"><strong>${esc(bonita(dia))}</strong> · ${esc(f.nombre)}${nivel} · ${horas(s.minutos)} en total
         ${puede() ? `· <span class="hoy-cuenta">${s.hechas} de ${s.total} hechas</span>` : ''}</p>
       ${puede() ? '' : K() ? K().aviso('marcar tus tareas y ver lo que ya has hecho en cada Trainer') : ''}
-      ${aif.length ? grupo(`Estudio ${esc(plan.examen.codigo || 'AIF-C01')} · ${horas(minutosAif(ts))}`, aif) + grupo('Constancia: idiomas y gimnasio', resto) : `<ol class="tareas">${ts.map((t) => filaTarea(t, dia)).join('')}</ol>`}`;
+      ${aif.length ? grupo(`Estudio ${esc(certBloque(aif[0].bloque))} · ${horas(minutosAif(ts))}`, aif) + grupo('Constancia: idiomas y gimnasio', resto) : `<ol class="tareas">${ts.map((t) => filaTarea(t, dia)).join('')}</ol>`}`;
   }
 
   /** Lista corta de un día para semana y mes. */
@@ -274,7 +281,7 @@
       </li>`;
     }).join('');
     const total = [...Array(7)].reduce((n, _, i) => n + minutosAif(tareasDe(sumar(lunes, i))), 0);
-    return `${total ? `<p class="hoy-cab">Esta semana: <strong>${horas(total)}</strong> de estudio del examen.</p>` : ''}<ol class="semana-rejilla">${celdas}</ol>`;
+    return `${total ? `<p class="hoy-cab">Esta semana: <strong>${horas(total)}</strong> de estudio de certificaciones.</p>` : ''}<ol class="semana-rejilla">${celdas}</ol>`;
   }
 
   function vistaMes(dia) {
@@ -299,7 +306,7 @@
       </li>`);
     }
     const cab = DIAS.map((x) => `<li class="mes-cab">${esc(x.slice(0, 3))}</li>`).join('');
-    return `${totalAif ? `<p class="hoy-cab">Este mes: <strong>${horas(totalAif)}</strong> de estudio del examen.</p>` : ''}
+    return `${totalAif ? `<p class="hoy-cab">Este mes: <strong>${horas(totalAif)}</strong> de estudio de certificaciones.</p>` : ''}
       <ol class="mes-rejilla">${cab}${celdas.join('')}</ol>`;
   }
 
