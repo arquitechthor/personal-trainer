@@ -1,7 +1,45 @@
 {
   "id": "aif-c01-y-constancia",
-  "nombre": "AIF-C01 el 11 de enero y constancia en todo",
+  "nombre": "Mi plan de entrenamiento personal",
   "descripcion": "Dos horas diarias de AIF-C01 hasta el examen del 11 de enero, con todo el temario repartido por fechas (fichas de AI Trainer, guías de servicios de AWS Trainer, prácticas y simulacros) y libres el 24, 25, 30 y 31 de diciembre y el 1 de enero; inglés, italiano y gimnasio aparte. Después, un reparto semanal fijo de los seis temas con una carga que sube un 10 % cada cuatro semanas.",
+  "hitos": [
+    {
+      "codigo": "AIF-C01",
+      "nombre": "AI Practitioner",
+      "fecha": "2027-01-11",
+      "url": "../ai-trainer/ruta.html?r=AIF-C01"
+    },
+    {
+      "codigo": "CCAO-F",
+      "nombre": "Claude Certified Associate",
+      "url": "../ai-trainer/ruta.html?r=CCAO-F"
+    },
+    {
+      "codigo": "CCDV-F",
+      "nombre": "Claude Certified Developer",
+      "url": "../ai-trainer/ruta.html?r=CCDV-F"
+    },
+    {
+      "codigo": "CCAR-F",
+      "nombre": "Claude Certified Architect",
+      "url": "../ai-trainer/ruta.html?r=CCAR-F"
+    },
+    {
+      "codigo": "DVA-C03",
+      "nombre": "Developer Associate",
+      "url": "../aws-trainer/index.html?cert=DVA-C03#catalogo"
+    },
+    {
+      "codigo": "CLF-C02",
+      "nombre": "Cloud Practitioner",
+      "url": "../aws-trainer/index.html?cert=CLF-C02#catalogo"
+    },
+    {
+      "codigo": "SAP-C03",
+      "nombre": "Solutions Architect Professional",
+      "url": "../aws-trainer/index.html?cert=SAP-C03#catalogo"
+    }
+  ],
   "inicio": "2026-12-21",
   "examen": {
     "fecha": "2027-01-11",

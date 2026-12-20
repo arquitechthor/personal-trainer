@@ -365,6 +365,28 @@
     pintarFases(diaVista);
   }
 
+  /** Ruta horizontal de hitos (plan.hitos): hoy y, en orden, las certificaciones; solo la primera lleva fecha. */
+  function pintarHitos() {
+    const hoy = iso(new Date());
+    const d = deIso(hoy);
+    const nodos = [`<li class="hito hito-hoy"><span class="hito-punto" aria-hidden="true"></span>
+      <span class="hito-fecha">Hoy</span><strong class="hito-cod">${d.getDate()} ${esc(MESES[d.getMonth()])}</strong>
+      <span class="hito-nombre">${d.getFullYear()}</span></li>`];
+    for (const h of plan.hitos || []) {
+      const pasado = h.fecha && h.fecha < hoy;
+      const faltan = h.fecha ? entre(hoy, h.fecha) : null;
+      const cuando = h.fecha
+        ? `${deIso(h.fecha).getDate()} ${MESES[deIso(h.fecha).getMonth()]}${faltan > 0 ? ` · en ${faltan} ${faltan === 1 ? 'día' : 'días'}` : faltan === 0 ? ' · hoy' : ''}`
+        : 'Sin fecha';
+      nodos.push(`<li class="hito${h.fecha ? ' hito-fechado' : ''}${pasado ? ' hito-pasado' : ''}">
+        <span class="hito-punto" aria-hidden="true"></span>
+        <span class="hito-fecha">${esc(cuando)}</span>
+        ${h.url ? `<a class="hito-cod" href="${esc(url(h.url))}">${esc(h.codigo)}</a>` : `<strong class="hito-cod">${esc(h.codigo)}</strong>`}
+        <span class="hito-nombre">${esc(h.nombre)}</span></li>`);
+    }
+    $('hitos').innerHTML = `<ol class="hitos-ruta">${nodos.join('')}</ol>`;
+  }
+
   /** Temario del examen por fechas: cada día de las fases con bloque "aif", con sus pasos. */
   function pintarTemario() {
     const filas = [];
@@ -465,6 +487,7 @@
 
   function pintarTodo() {
     pintarCabecera(iso(new Date()));
+    pintarHitos();
     pintarCalendario();
     pintarProgreso();
     pintarFases(diaVista);
@@ -488,7 +511,6 @@
       aws: svs ? new Map((Array.isArray(svs) ? svs : svs.servicios).map((x) => [x.id, x])) : null,
     };
     $('plan-nombre').textContent = plan.nombre;
-    $('plan-desc').textContent = plan.descripcion;
     pintarTodo();
     document.addEventListener('personal:sincronizado', pintarTodo);
     // Los enlaces de navegación (data-ir) cambian la URL sin recargar; atrás/adelante del navegador también.

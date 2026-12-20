@@ -278,3 +278,20 @@ h1 .acento { color: var(--acento); }
 .fila-libre td, .fila-libre th { color: var(--texto-tenue); background: var(--superficie-alt); }
 .fila-examen th, .fila-examen td { background: var(--aviso-fondo); }
 .fila-completo th { box-shadow: inset 3px 0 0 var(--ok); }
+
+/* ---------- Ruta horizontal de hitos (cabecera): hoy → certificaciones ---------- */
+.hitos { margin: 18px 0 22px; overflow-x: auto; padding-bottom: 6px; }
+.hitos-ruta { list-style: none; margin: 0; padding: 0; display: flex; }
+.hito { position: relative; display: flex; flex-direction: column; gap: 2px; flex: 1 0 118px; padding: 26px 10px 0 0; }
+.hito::before { content: ""; position: absolute; top: 9px; left: 0; right: 0; height: 3px; background: var(--borde-fuerte); }
+.hito:last-child::before { right: auto; width: 20px; }
+.hito-hoy::before, .hito-fechado::before { background: var(--acento); }
+.hito-punto { position: absolute; top: 2px; left: 0; width: 17px; height: 17px; border-radius: 50%; background: var(--superficie); border: 3px solid var(--borde-fuerte); }
+.hito-hoy .hito-punto { background: var(--acento); border-color: var(--acento); box-shadow: 0 0 0 4px rgba(234, 88, 12, .2); }
+.hito-fechado .hito-punto { border-color: var(--acento); }
+.hito-pasado .hito-punto { background: var(--ok); border-color: var(--ok); }
+.hito-fecha { font-size: 12px; font-weight: 700; color: var(--texto-tenue); text-transform: uppercase; letter-spacing: .04em; }
+.hito-fechado .hito-fecha, .hito-hoy .hito-fecha { color: var(--acento-fuerte); }
+.hito-cod { font-size: 18px; font-weight: 800; color: var(--titulos); text-decoration: none; }
+a.hito-cod:hover { color: var(--acento-fuerte); }
+.hito-nombre { font-size: 13px; color: var(--texto-suave); line-height: 1.3; }

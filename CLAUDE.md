@@ -14,6 +14,9 @@ HTML/CSS/JS, no build. Spanish UI. Created 2026-12-20 (plan in `../kopi-docs/mej
   has `semana` (tasks per ISO weekday `"1"`…`"7"`, or `"*"`), optional `dias` (specific dates that replace the
   week) and optional `progresion` (`cadaSemanas`, `incremento`, `maximo`: minutes × 1 + incremento × (nivel − 1)).
   `trainers` gives name, url (relative, same origin) and colour. `examen` drives the countdown.
+  `hitos` draws the horizontal milestone route of the hero (today → each certification in order; only the next exam
+  has `fecha`, the rest show "Sin fecha"; `url` to its route/catalog). `nombre` is the page title; `descripcion` is
+  only documentation (not shown since 2026-12-20).
   First plan: AIF-C01 on 2027-01-11, then "Constancia" from 2027-01-12. A phase can also have `libres` (date →
   reason: rest day, no tasks) and tasks with `"bloque": "aif"` (counted as exam study time).
 - **The AIF-C01 phases (`aif-ruta`, `aif-simulacros`) are GENERATED** by `scripts/plan_aif.py` (dry run; `--escribir`
