@@ -115,7 +115,8 @@
           },
           {
             "tipo": "gym",
-            "minutos": 40
+            "texto": "Entrenamiento",
+            "minutos": 30
           }
         ],
         "2026-12-22": [
@@ -238,10 +239,6 @@
             "tipo": "leccion",
             "trainer": "italian",
             "minutos": 15
-          },
-          {
-            "tipo": "gym",
-            "minutos": 40
           }
         ],
         "2026-12-24": [],
@@ -408,7 +405,8 @@
           },
           {
             "tipo": "gym",
-            "minutos": 40
+            "texto": "Entrenamiento",
+            "minutos": 30
           }
         ],
         "2026-12-29": [
@@ -634,7 +632,8 @@
           },
           {
             "tipo": "gym",
-            "minutos": 40
+            "texto": "Entrenamiento",
+            "minutos": 30
           }
         ],
         "2027-01-05": [
@@ -749,10 +748,6 @@
             "tipo": "leccion",
             "trainer": "italian",
             "minutos": 15
-          },
-          {
-            "tipo": "gym",
-            "minutos": 40
           }
         ],
         "2027-01-07": [
@@ -809,6 +804,11 @@
             "tipo": "leccion",
             "trainer": "italian",
             "minutos": 15
+          },
+          {
+            "tipo": "gym",
+            "texto": "Entrenamiento",
+            "minutos": 30
           }
         ],
         "2027-01-08": [
@@ -845,10 +845,6 @@
             "tipo": "leccion",
             "trainer": "italian",
             "minutos": 15
-          },
-          {
-            "tipo": "gym",
-            "minutos": 40
           }
         ]
       }
@@ -952,6 +948,28 @@
             "trainer": "plan",
             "texto": "Examen AWS Certified AI Practitioner (AIF-C01)",
             "minutos": 90
+          }
+        ]
+      },
+      "dias": {
+        "2027-01-11": [
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repaso de 10 minutos de los conceptos clave",
+            "url": "../aws-trainer/conceptos-aif-c01.html",
+            "minutos": 10
+          },
+          {
+            "tipo": "manual",
+            "trainer": "plan",
+            "texto": "Examen AWS Certified AI Practitioner (AIF-C01)",
+            "minutos": 90
+          },
+          {
+            "tipo": "gym",
+            "texto": "Entrenamiento",
+            "minutos": 30
           }
         ]
       }

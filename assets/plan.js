@@ -163,7 +163,7 @@
       }
       case 'gym': {
         const s = leer('gym.sesiones', {});
-        return { trainer: 'gym', corto: t.texto ? 'Movilidad' : 'Gimnasio', texto: t.texto || 'Sesión de gimnasio', detalle: 'Tu programa en Gym Trainer', url: url('../gym-trainer/programa.html'), auto: Boolean(s && s[dia]) };
+        return { trainer: 'gym', corto: t.texto ? (/movilidad/i.test(t.texto) ? 'Movilidad' : t.texto) : 'Gimnasio', texto: t.texto || 'Sesión de gimnasio', detalle: 'Tu programa en Gym Trainer', url: url('../gym-trainer/programa.html'), auto: Boolean(s && s[dia]) };
       }
       default:
         return { trainer: t.trainer || 'plan', corto: /fallos/i.test(t.texto || '') ? 'Repaso de fallos' : t.texto, texto: t.texto, detalle: t.detalle || '', url: t.url ? url(t.url) : '', auto: null };

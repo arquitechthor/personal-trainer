@@ -5,8 +5,9 @@ cada una, los servicios de AWS Trainer de "aws") y la reparte por fechas: cada d
 exactamente MINUTOS_DIA de AIF-C01 (bloque "aif"), en orden y sin partir un paso. Al cerrar las fichas de un
 dominio se añade su práctica; si sobra tiempo en un día, se completa con el repaso de fallos (o, si sobran
 90 min o más, con un simulacro completo). Después vienen
-los días de simulacros. Los días de LIBRES no tienen nada. Fuera del bloque AIF-C01 se añaden los idiomas y el
-gimnasio (constancia), que no cuentan en las dos horas.
+los días de simulacros. Los días de LIBRES no tienen nada. Fuera del bloque AIF-C01 se añaden los idiomas, el
+entrenamiento de lunes y jueves (también el día del examen) y la movilidad del domingo, que no cuentan en las
+dos horas.
 
 Uso:  python scripts/plan_aif.py            (comprueba y enseña el reparto)
       python scripts/plan_aif.py --escribir (además reescribe esas dos fases en data/plan.json)
@@ -37,6 +38,12 @@ MIN_SERVICIO = 15
 MIN_SERVICIO_CLAVE = 30  # servicios clave del examen, con guías más largas
 CLAVE = {'bedrock', 'sagemaker-ai'}
 MIN_PRACTICA_DOMINIO = 20
+# Entrenamiento de Gym Trainer del 21 de diciembre al día del examen (incluido): lunes y jueves, media hora,
+# salvo los días libres (decisión del usuario, 2026-12-20). Fuera de las dos horas de estudio.
+ENTRENO_DIAS = (1, 4)  # ISO: 1 = lunes, 4 = jueves
+ENTRENO_MIN = 30
+def entreno(d):
+    return {'tipo': 'gym', 'texto': 'Entrenamiento', 'minutos': ENTRENO_MIN} if d.isoweekday() in ENTRENO_DIAS else None
 # Días finales (desde el último): simulacros y repaso, 120 min cada uno.
 FINALES = [
     [  # víspera: nada pesado
@@ -92,8 +99,8 @@ def constancia(d, simulacros):
     t = [{'tipo': 'leccion', 'trainer': 'english', 'minutos': idiomas},
          {'tipo': 'leccion', 'trainer': 'italian', 'minutos': idiomas}]
     dia = d.isoweekday()
-    if dia in (1, 3, 5):
-        t.append({'tipo': 'gym', 'minutos': 30 if simulacros else 40})
+    if entreno(d):
+        t.append(entreno(d))
     elif dia == 7:
         t.append({'tipo': 'gym', 'texto': 'Movilidad y estiramientos', 'minutos': 20})
     return t
@@ -176,6 +183,13 @@ def main():
     if '--escribir' in sys.argv:
         plan = leer(PLAN)
         resto = [f for f in plan['fases'] if f['id'] not in ('sprint', 'simulacros', 'aif-ruta', 'aif-simulacros')]
+        # Día del examen: sus tareas ("*") y, si toca, el entrenamiento.
+        for f in resto:
+            if f['id'] == 'examen':
+                base = [t for t in f['semana']['*']]
+                f.pop('dias', None)
+                if entreno(EXAMEN):
+                    f['dias'] = {EXAMEN.isoformat(): base + [entreno(EXAMEN)]}
         plan['fases'] = fases + resto
         PLAN.write_text(json.dumps(plan, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
         print('data/plan.json actualizado')

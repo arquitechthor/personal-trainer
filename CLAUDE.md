@@ -20,8 +20,9 @@ HTML/CSS/JS, no build. Spanish UI. Created 2026-12-20 (plan in `../kopi-docs/mej
   rewrites them): it walks AI Trainer's AIF-C01 guided route (24 fichas + the 50 AWS Trainer services of `"aws"` in
   `../ai-trainer/data/rutas.json`) and puts every step on a date, exactly 2 h (`MINUTOS_DIA`) of AIF-C01 per study
   day, a domain practice when a domain's fichas are done, repaso/simulacro to fill a day, then the simulacro days;
-  free days (`LIBRES`: 24, 25, 30, 31 Dec and 1 Jan, user's decision 2026-12-20) have nothing; English, Italian
-  and gym are added outside the 2 h. Never edit those phases by hand: change the script and rerun it (also after
+  free days (`LIBRES`: 24, 25, 30, 31 Dec and 1 Jan, user's decision 2026-12-20) have nothing; English, Italian,
+  a 30-min Gym Trainer workout every Monday and Thursday (`ENTRENO_*`, user's decision; also on exam day, which the
+  script writes into the `examen` phase's `dias`) and Sunday mobility are added outside the 2 h. Never edit those phases by hand: change the script and rerun it (also after
   the route changes). Task types `ai-ficha` / `aws-servicio` carry the step `id`.
 - `assets/plan.js` (window.PersonalPlan): calendar with **day / week / month views** navigable back and forward
   (`?vista=dia|semana|mes&fecha=AAAA-MM-DD`; the `data-ir` links change the URL with `history.pushState`, no reload;
