@@ -57,3 +57,6 @@ in the Cognito App Client `kopi-study-client` callback/logout URLs
 
 Same nav pattern and closing `.footer-sitios` line as the other sites (policy "Mismo menú y pie").
 `aviso-legal.html` must cover anything stored.
+"Trainers" dropdown (`.nav-menu`, opened by `assets/nav.js`) just before "Arquitechthor" on every page, with
+links to the other six trainers in footer order; when a trainer is added or renamed, update it in all seven
+repos.

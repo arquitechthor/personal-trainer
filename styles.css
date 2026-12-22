@@ -40,6 +40,33 @@ p { margin: 0 0 1em; }
 .nav-links a:hover, .nav-links a[aria-current] { color: var(--titulos); }
 .nav-links a[aria-current] { text-decoration: underline; text-decoration-color: var(--acento); text-decoration-thickness: 3px; text-underline-offset: 6px; }
 .nav-toggle { display: none; background: none; border: 1px solid var(--borde); color: var(--texto); border-radius: 8px; font-size: 20px; padding: 4px 10px; cursor: pointer; }
+
+/* Submenú desplegable ("Trainers"), lo abre assets/nav.js. */
+.nav-menu { position: relative; }
+.nav-menu-btn {
+  display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 0;
+  font: inherit; color: var(--texto-suave); font-size: 14.5px; font-weight: 600; cursor: pointer;
+}
+.nav-menu-btn::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.nav-menu.is-open .nav-menu-btn::after { transform: translateY(1px) rotate(-135deg); }
+.nav-menu-btn:hover, .nav-menu-btn.is-actual, .nav-menu.is-open .nav-menu-btn { color: var(--titulos); }
+.nav-submenu {
+  display: none; position: absolute; top: calc(100% + 12px); left: -14px; min-width: 170px; z-index: 60;
+  flex-direction: column; gap: 2px; padding: 8px; background: var(--superficie);
+  border: 1px solid var(--borde); border-radius: 12px; box-shadow: var(--sombra);
+}
+.nav-menu.is-open .nav-submenu { display: flex; }
+.nav-links .nav-submenu a { padding: 8px 10px; border-radius: 8px; }
+.nav-links .nav-submenu a:hover { background: var(--superficie-alt); }
+
+/* Menú largo: sin cortar palabras y más compacto entre 761 y 1040 px. */
+.nav-brand, .nav-links a, .nav-menu-btn { white-space: nowrap; }
+@media (min-width: 761px) and (max-width: 1040px) {
+  .nav-inner { gap: 16px; }
+  .nav-links { gap: 12px; }
+  .nav-links a, .nav-menu-btn { font-size: 13px; }
+}
+@media (min-width: 761px) and (max-width: 860px) { .nav-links { gap: 9px; } }
 @media (max-width: 760px) {
   .nav-inner { padding: 0 16px; }
   .nav-toggle { display: block; }
@@ -47,6 +74,11 @@ p { margin: 0 0 1em; }
     background: var(--nav-fondo); border-bottom: 1px solid var(--borde); padding: 8px 16px 16px; }
   .nav-links.nav-links-open { display: flex; }
   .nav-links a { padding: 10px 0; width: 100%; }
+  .nav-menu { width: 100%; }
+  .nav-menu-btn { padding: 10px 0; }
+  .nav-submenu { position: static; min-width: 0; padding: 0 0 0 12px; background: none; border: 0; border-left: 1px solid var(--borde-fuerte); border-radius: 0; box-shadow: none; }
+  .nav-links .nav-submenu a { padding: 6px 8px; }
+  .nav-links .nav-submenu a:hover { background: none; }
 }
 
 /* ── Botones ─────────────────────────────────────────────── */
