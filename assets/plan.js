@@ -3,8 +3,9 @@
  * hacia delante (?vista=dia|semana|mes&fecha=AAAA-MM-DD; los botones cambian la URL sin recargar).
  * data/plan.json define fases con fechas; cada fase tiene una "semana" (tareas por día ISO 1 = lunes … 7 =
  * domingo, o "*" para todos) y, si hace falta, "dias" con fechas concretas que la sustituyen ("libres": fecha →
- * motivo, para los días de descanso; una tarea con "bloque": "aif" cuenta en las horas de estudio del
- * examen). Las fases del AIF-C01 las genera scripts/plan_aif.py: no se editan a mano. Una fase con
+ * motivo, para los días de descanso, y "libresSemana": día ISO → motivo, p. ej. los fines de semana; una tarea
+ * con "bloque": "aif" cuenta en las horas de estudio del examen). Los exámenes son plan.examen (AIF-C01) y los
+ * hitos con "fecha" (los pone scripts/plan_certs.py). Las fases del AIF-C01 las genera scripts/plan_aif.py: no se editan a mano. Una fase con
  * "progresion" multiplica los minutos por 1 + incremento × (nivel − 1), con nivel = 1 + semanas / cadaSemanas.
  *
  * Tipos de tarea y cómo se sabe que está hecha (lo lee de la cuenta Kopi de cada web, solo lectura):
@@ -64,7 +65,7 @@
   /** Motivo si el día es libre (descanso del plan), o null. */
   function libre(dia) {
     const f = fase(dia);
-    return (f && f.libres && f.libres[dia]) || null;
+    return (f && ((f.libres && f.libres[dia]) || (f.libresSemana && f.libresSemana[diaSemana(dia)]))) || null;
   }
 
   function tareasDe(dia) {
@@ -207,7 +208,15 @@
   /** Certificación de un bloque de estudio ("aif" es el AIF-C01). */
   const certBloque = (b) => (b === 'aif' ? plan.examen.codigo || 'AIF-C01' : b);
   const horas = (m) => (m % 60 ? `${Math.floor(m / 60) ? `${Math.floor(m / 60)} h ` : ''}${m % 60} min` : `${m / 60} h`);
-  const esExamen = (d) => d === plan.examen.fecha;
+  /** Exámenes con fecha, en orden: el AIF-C01 (plan.examen) y los hitos fechados. */
+  const examenes = () => {
+    const out = [{ fecha: plan.examen.fecha, codigo: plan.examen.codigo, nombre: plan.examen.nombre }];
+    for (const h of plan.hitos || []) if (h.fecha && h.codigo !== plan.examen.codigo) out.push({ fecha: h.fecha, codigo: h.codigo, nombre: `${h.nombre} (${h.codigo})` });
+    return out.sort((a, b) => (a.fecha < b.fecha ? -1 : 1));
+  };
+  /** El próximo examen desde un día (o el último, si ya pasaron todos). */
+  const proximoExamen = (d) => examenes().find((e) => e.fecha >= d) || examenes().at(-1);
+  const esExamen = (d) => examenes().some((e) => e.fecha === d);
 
   /** Estado de cumplimiento de un día ya pasado (o de hoy) para colorear semana y mes. */
   function estadoDia(d) {
@@ -350,7 +359,7 @@
         <h3 class="titulo-vista">${esc(tituloVista())}</h3>
         <a class="btn btn-secundario btn-sm" href="${esc(enlace(vista, mover(1)))}" data-ir aria-label="${sig[vista]}">›</a>
         ${diaVista !== hoy ? `<a class="btn btn-secundario btn-sm" href="${esc(enlace(vista, hoy))}" data-ir>Hoy</a>` : ''}
-        <a class="btn btn-secundario btn-sm" href="${esc(enlace('dia', plan.examen.fecha))}" data-ir>Examen</a>
+        <a class="btn btn-secundario btn-sm" href="${esc(enlace('dia', proximoExamen(hoy).fecha))}" data-ir>Próximo examen</a>
       </div>`;
     const cont = $('vista');
     cont.innerHTML = vista === 'semana' ? vistaSemana(diaVista) : vista === 'mes' ? vistaMes(diaVista) : vistaDia(diaVista);
@@ -372,7 +381,7 @@
     pintarFases(diaVista);
   }
 
-  /** Ruta horizontal de hitos: las certificaciones ya conseguidas (plan.conseguidos, en verde), hoy y, en orden (plan.hitos), las certificaciones; solo la primera lleva fecha. */
+  /** Ruta horizontal de hitos: las certificaciones ya conseguidas (plan.conseguidos, en verde), hoy y, en orden (plan.hitos), las certificaciones con su fecha de examen ("Sin fecha" si no la tienen). */
   function pintarHitos() {
     const hoy = iso(new Date());
     const d = deIso(hoy);
@@ -439,7 +448,7 @@
   }
 
   function pintarCabecera(dia) {
-    const ex = plan.examen;
+    const ex = proximoExamen(dia);
     const faltan = entre(dia, ex.fecha);
     const r = racha();
     const cuenta = faltan > 0 ? `Faltan <strong>${faltan}</strong> días para el examen ${esc(ex.nombre)} (${esc(bonita(ex.fecha))}).`

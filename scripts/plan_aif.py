@@ -4,10 +4,9 @@ Lee la ruta guiada AIF-C01 de AI Trainer (../ai-trainer/data/rutas.json: fichas 
 cada una, los servicios de AWS Trainer de "aws") y la reparte por fechas: cada día de estudio tiene
 exactamente MINUTOS_DIA de AIF-C01 (bloque "aif"), en orden y sin partir un paso. Al cerrar las fichas de un
 dominio se añade su práctica; si sobra tiempo en un día, se completa con el repaso de fallos (o, si sobran
-90 min o más, con un simulacro completo). Después vienen
-los días de simulacros. Los días de LIBRES no tienen nada. Fuera del bloque AIF-C01 se añaden los idiomas, el
-entrenamiento de lunes y jueves (también el día del examen) y la movilidad del domingo, que no cuentan en las
-dos horas.
+45 min o más, antes con un simulacro medio). Después vienen los días de simulacros (MINUTOS_FINAL). Los días de
+LIBRES (diciembre, Año Nuevo y los fines de semana) no tienen nada. Fuera del bloque AIF-C01 se añaden los
+idiomas y el entrenamiento de lunes y jueves (también el día del examen), que no cuentan en el bloque.
 
 Uso:  python scripts/plan_aif.py            (comprueba y enseña el reparto)
       python scripts/plan_aif.py --escribir (además reescribe esas dos fases en data/plan.json)
@@ -23,28 +22,41 @@ KOPI = RAIZ.parent
 PLAN = RAIZ / 'data' / 'plan.json'
 
 INICIO = date(2026, 12, 21)
-EXAMEN = date(2027, 1, 11)
-MINUTOS_DIA = 120
-LIBRES = {
-    '2026-12-24': 'Nochebuena',
-    '2026-12-25': 'Navidad',
-    '2026-12-30': 'Día libre',
-    '2026-12-31': 'Nochevieja',
-    '2027-01-01': 'Año Nuevo',
-}
+EXAMEN = date(2027, 2, 22)  # lunes (decisión del usuario, 2026-12-26: antes era el 11 de enero)
+MINUTOS_DIA = 60            # días de ruta: la ruta cabe de sobra en una hora entre semana
+MINUTOS_FINAL = 120         # días de simulacros
+# Libres (decisión del usuario, 2026-12-26): todo diciembre, todos los fines de semana y Año Nuevo.
+FESTIVOS = {'2027-01-01': 'Año Nuevo'}
+
+
+def libres():
+    out, d = {}, INICIO
+    while d < EXAMEN:
+        k = d.isoformat()
+        if d.month == 12:
+            out[k] = 'Diciembre libre'
+        elif k in FESTIVOS:
+            out[k] = FESTIVOS[k]
+        elif d.isoweekday() >= 6:
+            out[k] = 'Fin de semana'
+        d += timedelta(days=1)
+    return out
+
+
+LIBRES = libres()
 # Minutos por paso: una ficha de AI Trainer (leer + evaluación) y una guía de AWS Trainer (leer + preguntas).
 MIN_FICHA = 25
 MIN_SERVICIO = 15
 MIN_SERVICIO_CLAVE = 30  # servicios clave del examen, con guías más largas
 CLAVE = {'bedrock', 'sagemaker-ai'}
 MIN_PRACTICA_DOMINIO = 20
-# Entrenamiento de Gym Trainer del 21 de diciembre al día del examen (incluido): lunes y jueves, media hora,
-# salvo los días libres (decisión del usuario, 2026-12-20). Fuera de las dos horas de estudio.
+# Entrenamiento de Gym Trainer hasta el día del examen (incluido): lunes y jueves, media hora, salvo los días
+# libres (decisión del usuario, 2026-12-20). Fuera del bloque de estudio.
 ENTRENO_DIAS = (1, 4)  # ISO: 1 = lunes, 4 = jueves
 ENTRENO_MIN = 30
 def entreno(d):
     return {'tipo': 'gym', 'texto': 'Entrenamiento', 'minutos': ENTRENO_MIN} if d.isoweekday() in ENTRENO_DIAS else None
-# Días finales (desde el último): simulacros y repaso, 120 min cada uno.
+# Días finales (desde el último, el viernes antes del examen): simulacros y repaso, MINUTOS_FINAL cada uno.
 FINALES = [
     [  # víspera: nada pesado
         {'tipo': 'aws-simulacro', 'cert': 'AIF-C01', 'longitud': 'medio', 'minutos': 45},
@@ -54,6 +66,10 @@ FINALES = [
     [
         {'tipo': 'aws-simulacro', 'cert': 'AIF-C01', 'longitud': 'completo', 'minutos': 90},
         {'tipo': 'ai-practica', 'cert': 'AIF-C01', 'texto': 'Practica tu dominio más flojo', 'detalle': 'El de peor resultado en el simulacro', 'minutos': 30},
+    ],
+    [
+        {'tipo': 'aws-simulacro', 'cert': 'AIF-C01', 'longitud': 'completo', 'minutos': 90},
+        {'tipo': 'manual', 'trainer': 'aws', 'texto': 'Repasa los fallos del simulacro', 'url': '../aws-trainer/simulacro.html?repaso=1&cert=AIF-C01', 'minutos': 30},
     ],
 ]
 FINALES.reverse()  # en orden de fechas
@@ -94,15 +110,12 @@ def pasos_ruta():
 
 
 def constancia(d, simulacros):
-    """Idiomas y gimnasio de un día de estudio (fuera de las dos horas)."""
+    """Idiomas y gimnasio de un día de estudio (fuera del bloque AIF-C01). Los fines de semana son libres."""
     idiomas = 10 if simulacros else 15
     t = [{'tipo': 'leccion', 'trainer': 'english', 'minutos': idiomas},
          {'tipo': 'leccion', 'trainer': 'italian', 'minutos': idiomas}]
-    dia = d.isoweekday()
     if entreno(d):
         t.append(entreno(d))
-    elif dia == 7:
-        t.append({'tipo': 'gym', 'texto': 'Movilidad y estiramientos', 'minutos': 20})
     return t
 
 
@@ -133,16 +146,16 @@ def generar():
     dias = {}
     for d, aif in zip(dias_ruta, reparto):
         resto = MINUTOS_DIA - sum(x['minutos'] for x in aif)
-        if resto >= 90:  # día casi vacío (el último de la ruta): primer simulacro completo
-            aif.append({'tipo': 'aws-simulacro', 'cert': 'AIF-C01', 'longitud': 'completo', 'minutos': 90})
-            resto -= 90
+        if resto >= 45:  # día casi vacío (al acabar la ruta): simulacro medio
+            aif.append({'tipo': 'aws-simulacro', 'cert': 'AIF-C01', 'longitud': 'medio', 'minutos': 45})
+            resto -= 45
         if resto >= 10:
             aif.append(repaso(resto))
         elif resto:
             aif[-1] = {**aif[-1], 'minutos': aif[-1]['minutos'] + resto}
         dias[d.isoformat()] = [{**x, 'bloque': 'aif'} for x in aif] + constancia(d, False)
     for d, aif in zip(dias_fin, FINALES):
-        assert sum(x['minutos'] for x in aif) == MINUTOS_DIA
+        assert sum(x['minutos'] for x in aif) == MINUTOS_FINAL
         dias[d.isoformat()] = [{**x, 'bloque': 'aif'} for x in aif] + constancia(d, True)
     for f in LIBRES:
         dias[f] = []
@@ -153,10 +166,10 @@ def generar():
             'nombre': 'Ruta AIF-C01',
             'desde': INICIO.isoformat(),
             'hasta': fin_ruta.isoformat(),
-            'objetivo': (f'Dos horas diarias de AIF-C01: las {sum(p["tipo"] == "ai-ficha" for p in pasos)} fichas de la ruta de '
+            'objetivo': (f'Una hora de AIF-C01 cada día entre semana: las {sum(p["tipo"] == "ai-ficha" for p in pasos)} fichas de la ruta de '
                          f'AI Trainer en orden y, tras cada una, las guías de AWS Trainer de sus servicios '
                          f'({sum(p["tipo"] == "aws-servicio" for p in pasos)}), con una práctica al cerrar cada dominio. '
-                         'Inglés, italiano y gimnasio aparte. Libres: 24, 25, 30 y 31 de diciembre y 1 de enero.'),
+                         'Inglés, italiano y gimnasio aparte. Libres: diciembre, el 1 de enero y los fines de semana.'),
             'libres': {k: v for k, v in LIBRES.items() if k <= fin_ruta.isoformat()},
             'semana': {},
             'dias': {k: v for k, v in sorted(dias.items()) if k <= fin_ruta.isoformat()},
@@ -165,8 +178,9 @@ def generar():
             'id': 'aif-simulacros',
             'nombre': 'Simulacros AIF-C01',
             'desde': dias_fin[0].isoformat(),
-            'hasta': (EXAMEN - timedelta(days=1)).isoformat(),
-            'objetivo': 'Dos simulacros completos y uno medio, repaso de los fallos y del dominio más flojo. La víspera, solo repaso ligero.',
+            'hasta': (EXAMEN - timedelta(days=1)).isoformat(),  # incluye el fin de semana libre
+            'objetivo': ('Los tres últimos días entre semana, dos horas: dos simulacros completos y uno medio, repaso de los '
+                         'fallos y del dominio más flojo. El viernes, solo repaso ligero; el fin de semana antes del examen es libre.'),
             'libres': {k: v for k, v in LIBRES.items() if k >= dias_fin[0].isoformat()},
             'semana': {},
             'dias': {k: v for k, v in sorted(dias.items()) if k >= dias_fin[0].isoformat()},
@@ -179,17 +193,16 @@ def main():
     fases, pasos, dias_ruta, reparto = generar()
     for d, aif in zip(dias_ruta, reparto):
         print(d.isoformat(), sum(x['minutos'] for x in aif), 'min ·', ', '.join(x.get('id') or x.get('texto', '')[:28] for x in aif))
-    print(f'{len(pasos)} pasos en {len(dias_ruta)} días de ruta + {len(FINALES)} de simulacros; libres: {", ".join(LIBRES)}')
+    print(f'{len(pasos)} pasos en {len(dias_ruta)} días de ruta + {len(FINALES)} de simulacros; {len(LIBRES)} días libres')
     if '--escribir' in sys.argv:
         plan = leer(PLAN)
         resto = [f for f in plan['fases'] if f['id'] not in ('sprint', 'simulacros', 'aif-ruta', 'aif-simulacros')]
-        # Día del examen: sus tareas ("*") y, si toca, el entrenamiento.
+        # Día del examen: sus tareas ("*"), los idiomas y, si toca, el entrenamiento.
         for f in resto:
             if f['id'] == 'examen':
                 base = [t for t in f['semana']['*']]
                 f.pop('dias', None)
-                if entreno(EXAMEN):
-                    f['dias'] = {EXAMEN.isoformat(): base + [entreno(EXAMEN)]}
+                f['dias'] = {EXAMEN.isoformat(): base + constancia(EXAMEN, True)}
         plan['fases'] = fases + resto
         PLAN.write_text(json.dumps(plan, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
         print('data/plan.json actualizado')

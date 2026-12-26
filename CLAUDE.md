@@ -17,23 +17,28 @@ HTML/CSS/JS, no build. Spanish UI. Created 2026-12-20 (plan in `../kopi-docs/mej
   `hitos` draws the horizontal milestone route of the hero (`conseguidos` in green, then today → each certification in order; only the next exam
   has `fecha`, the rest show "Sin fecha"; `url` to its route/catalog). `nombre` is the page title; `descripcion` is
   only documentation (not shown since 2026-12-20).
-  First plan: AIF-C01 on 2027-01-11, then "Constancia" from 2027-01-12. A phase can also have `libres` (date →
+  First plan: AIF-C01 on Monday 2027-02-22 (moved from 2027-01-11, user's decision 2026-12-26), then "Constancia" from 2027-02-23. A phase can also have `libres` (date →
   reason: rest day, no tasks) and tasks with `"bloque": "aif"` (counted as exam study time).
 - **The AIF-C01 phases (`aif-ruta`, `aif-simulacros`) are GENERATED** by `scripts/plan_aif.py` (dry run; `--escribir`
   rewrites them): it walks AI Trainer's AIF-C01 guided route (24 fichas + the 50 AWS Trainer services of `"aws"` in
-  `../ai-trainer/data/rutas.json`) and puts every step on a date, exactly 2 h (`MINUTOS_DIA`) of AIF-C01 per study
-  day, a domain practice when a domain's fichas are done, repaso/simulacro to fill a day, then the simulacro days;
-  free days (`LIBRES`: 24, 25, 30, 31 Dec and 1 Jan, user's decision 2026-12-20) have nothing; English, Italian,
-  a 30-min Gym Trainer workout every Monday and Thursday (`ENTRENO_*`, user's decision; also on exam day, which the
-  script writes into the `examen` phase's `dias`) and Sunday mobility are added outside the 2 h. Never edit those phases by hand: change the script and rerun it (also after
+  `../ai-trainer/data/rutas.json`) and puts every step on a date, exactly 1 h (`MINUTOS_DIA`) of AIF-C01 per study
+  day, a domain practice when a domain's fichas are done, half simulacro/repaso to fill a day, then three 2-h
+  simulacro days (`MINUTOS_FINAL`, the last weekdays before the exam); free days (`LIBRES`, user's decision
+  2026-12-26: all of December, 1 Jan and every weekend) have nothing; English, Italian and a 30-min Gym Trainer
+  workout every Monday and Thursday (`ENTRENO_*`, user's decision; also on exam day, which the script writes into
+  the `examen` phase's `dias`) are added outside that block. Never edit those phases by hand: change the script and rerun it (also after
   the route changes). Task types `ai-ficha` / `aws-servicio` carry the step `id`.
-- **The certifications after AIF-C01 are GENERATED** into the `constancia` phase's `dias` by `scripts/plan_certs.py`
-  (dry run prints sessions per cert; `--escribir`): from 2027-01-12, three 2-h sessions a week (Tue/Thu/Sat,
-  user's decision 2026-12-20: "2 h, 3 días a la semana"), in the order of `hitos` (CCAO-F, CCDV-F, CCAR-F, DVA-C03,
-  CLF-C02, SAP-C03). Per cert: new fichas/services, a grouped review of what earlier certs already covered, domain
-  practice and practice exams/simulacros that fit 2 h. **No exam dates** on the site (the user books them; hitos stay
-  "Sin fecha"). Task `bloque` = cert code (exempt from `progresion`); `ruta` on `ai-ficha` picks the AI Trainer
-  route; unwritten fichas link to their "Próximamente" page. Rerun after AI/AWS Trainer change those certs' content.
+- **The certifications after AIF-C01 are GENERATED** into the `constancia` phase by `scripts/plan_certs.py`
+  (dry run prints sessions and exam date per cert; `--escribir`): from 2027-02-23 (`DESDE`), three 2-h sessions a
+  week on **Tue/Wed/Fri** (`DIAS_ESTUDIO`; the days without gym), in the order of `hitos` (CCAO-F, CCDV-F, CCAR-F,
+  DVA-C03, CLF-C02, SAP-C03). Per cert: new fichas/services, a grouped review of what earlier certs already covered,
+  domain practice and practice exams/simulacros that fit 2 h; then **a week of margin** (`MARGEN_SEMANAS`, two for
+  SAP-C03; a "ponte al día" task on its study days), the **exam** on the next study day (written into the hito's
+  `fecha`) and the next cert from the following study day (user's decision 2026-12-26: "fechas con holgura"). It
+  also writes the phase's `semana` (Mon–Fri one English and one Italian lesson, gym Mon/Thu) and `libresSemana`
+  (weekends always free, user's decision 2026-12-26); no Tech Trainer/AI route extras and no `progresion` any
+  more. Task `bloque` = cert code; `ruta` on `ai-ficha` picks the AI Trainer route; unwritten fichas link to their
+  "Próximamente" page. Rerun after AI/AWS Trainer change those certs' content.
 - `assets/plan.js` (window.PersonalPlan): calendar with **day / week / month views** navigable back and forward
   (`?vista=dia|semana|mes&fecha=AAAA-MM-DD`; the `data-ir` links change the URL with `history.pushState`, no reload;
   "Hoy" and "Examen" jump there), the AIF-C01 syllabus by date (`#temario`), streak, progress per Trainer and the

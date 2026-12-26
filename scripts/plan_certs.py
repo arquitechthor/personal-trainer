@@ -2,14 +2,16 @@
 
 Orden (el de los hitos de plan.json): CCAO-F → CCDV-F → CCAR-F (AI Trainer) → DVA-C03 → CLF-C02 → SAP-C03
 (AWS Trainer). Desde DESDE, tres sesiones de MINUTOS_SESION por semana (DIAS_ESTUDIO), con "bloque" = código de
-la certificación. Cada certificación tiene, en este orden:
+la certificación. Tras la última sesión de cada una viene un margen (MARGEN_SEMANAS, con una tarea de "ponte al
+día" en sus días de estudio), luego el examen en el siguiente día de estudio, y la siguiente certificación empieza
+en el día de estudio después del examen. Las fechas de examen van a los hitos de plan.json. Cada certificación tiene, en este orden:
   1. Lo nuevo: las fichas de su ruta de AI Trainer que no salen en las anteriores (orden temático), o los
      servicios de AWS Trainer de la certificación aún no vistos (agrupados por categoría de AWS).
   2. Repaso de lo ya visto para certificaciones anteriores que también entra en esta (agrupado en una tarea
      por sesión, con la lista de nombres).
   3. Práctica por dominio (AI Trainer) y sesiones de simulacro o práctica tipo examen que caben en 2 h.
-No pone fechas de examen (el usuario las decide); los hitos de la cabecera siguen "Sin fecha".
-Los días de estudio llevan además los idiomas del día; el resto de días usan la semana de la fase.
+También escribe la semana de la fase (SEMANA): de lunes a viernes una lección de inglés y una de italiano, el
+entrenamiento los lunes y jueves; fines de semana libres siempre (decisión del usuario, 2026-12-26).
 
 Uso:  python scripts/plan_certs.py            (enseña el reparto y la última sesión de cada certificación)
       python scripts/plan_certs.py --escribir (reescribe "dias" de la fase constancia)
@@ -24,10 +26,17 @@ RAIZ = Path(__file__).resolve().parent.parent
 KOPI = RAIZ.parent
 PLAN = RAIZ / 'data' / 'plan.json'
 
-DESDE = date(2027, 1, 12)        # el día siguiente al examen AIF-C01
-DIAS_ESTUDIO = (2, 4, 6)         # ISO: martes, jueves, sábado (lunes, miércoles y viernes son de gimnasio)
+DESDE = date(2027, 2, 23)        # el día siguiente al examen AIF-C01 (lunes 22 de febrero)
+DIAS_ESTUDIO = (2, 3, 5)         # ISO: martes, miércoles y viernes (lunes y jueves son de gimnasio; fin de semana libre)
 MINUTOS_SESION = 120
 LIBRES = {}                      # fecha ISO → motivo, si hay días sin estudio en ese periodo
+MARGEN_SEMANAS = {'SAP-C03': 2}  # semanas de margen antes de cada examen; 1 si no está aquí
+LECCION_MIN = 15
+SEMANA = {str(d): [{'tipo': 'leccion', 'trainer': 'english', 'minutos': LECCION_MIN},
+                   {'tipo': 'leccion', 'trainer': 'italian', 'minutos': LECCION_MIN}]
+          + ([{'tipo': 'gym', 'texto': 'Entrenamiento', 'minutos': 30}] if d in (1, 4) else [])
+          for d in range(1, 6)}
+LIBRES_SEMANA = {'6': 'Fin de semana', '7': 'Fin de semana'}
 ORDEN_AI = ['CCAO-F', 'CCDV-F', 'CCAR-F']
 ORDEN_AWS = ['DVA-C03', 'CLF-C02', 'SAP-C03']
 # Minutos por paso: ficha nueva, ficha ya vista (repaso); servicio nuevo y ya visto, según el nivel del examen.
@@ -115,10 +124,23 @@ def dias_estudio():
         d += timedelta(days=1)
 
 
+def examenes():
+    """código → (nombre, minutos) del examen."""
+    out = {}
+    for c in leer(KOPI / 'ai-trainer' / 'data' / 'certificaciones.json')['certificaciones']:
+        out[c['codigo']] = (c['nombre'], c['examen']['minutos'])
+    w = leer(KOPI / 'aws-trainer' / 'data' / 'certificaciones.json')
+    for c in (w['certificaciones'] if isinstance(w, dict) else w):
+        out[c['codigo']] = (c['nombre'], c['examen']['minutos'])
+    return out
+
+
 def repartir():
-    """[(fecha, cert, [tareas])] con exactamente MINUTOS_SESION por sesión."""
+    """([(fecha, cert, [tareas])], {cert: fecha del examen}). Las sesiones de estudio suman MINUTOS_SESION."""
     fechas = dias_estudio()
     sesiones = []
+    fechas_examen = {}
+    exs = examenes()
     for codigo, pasos, url in certificaciones():
         actual, rep = [], []
 
@@ -147,22 +169,49 @@ def repartir():
                 cerrar()
             (rep if p.get('repaso') else actual).append(p)
         cerrar()
-    return sesiones
+        ultima = sesiones[-1][0]
+        fin_margen = ultima + timedelta(weeks=MARGEN_SEMANAS.get(codigo, 1))
+        while True:
+            d = next(fechas)
+            if d > fin_margen:
+                break
+            sesiones.append((d, codigo, [{'tipo': 'manual', 'trainer': 'ai' if codigo in ORDEN_AI else 'aws',
+                                          'texto': f'Margen antes del examen {codigo}: ponte al día o repasa lo que dudes',
+                                          'detalle': 'Holgura del plan: si vas al día, un repaso libre o descanso.',
+                                          'url': url, 'minutos': MINUTOS_SESION, 'margen': True}]))
+        nombre, minutos = exs[codigo]
+        sesiones.append((d, codigo, [{'tipo': 'manual', 'trainer': 'plan', 'texto': f'Examen {nombre} ({codigo})',
+                                      'minutos': minutos, 'examen': True}]))
+        fechas_examen[codigo] = d
+    return sesiones, fechas_examen
 
 
 def main():
-    sesiones = repartir()
+    sesiones, fechas_examen = repartir()
     plan = leer(PLAN)
     fase = next(f for f in plan['fases'] if f['id'] == 'constancia')
+    fase['semana'] = SEMANA
     ultima = {}
     for d, cert, tareas in sesiones:
+        if tareas[0].get('examen') or tareas[0].get('margen'):
+            continue
         assert sum(t['minutos'] for t in tareas) == MINUTOS_SESION, (d, cert)
         ultima.setdefault(cert, [d, d])[1] = d
     for cert, (a, b) in ultima.items():
-        n = sum(1 for _, c, _ in sesiones if c == cert)
-        print(f'{cert}: {n} sesiones, del {a.isoformat()} al {b.isoformat()}')
-    print(f'Total: {len(sesiones)} sesiones de {MINUTOS_SESION} min; última el {sesiones[-1][0].isoformat()}')
+        n = sum(1 for _, c, t in sesiones if c == cert and not (t[0].get('examen') or t[0].get('margen')))
+        print(f'{cert}: {n} sesiones, del {a.isoformat()} al {b.isoformat()}; examen el {fechas_examen[cert].isoformat()}')
+    print(f'Último examen el {sesiones[-1][0].isoformat()}')
     if '--escribir' in sys.argv:
+        fase.pop('progresion', None)
+        fase['libresSemana'] = LIBRES_SEMANA
+        fase['objetivo'] = ('Tres sesiones de dos horas por semana (martes, miércoles y viernes) para las siguientes '
+                            'certificaciones, en el orden de los hitos: CCAO-F, CCDV-F y CCAR-F con AI Trainer, y DVA-C03, '
+                            'CLF-C02 y SAP-C03 con AWS Trainer; cada sesión dice qué fichas o servicios tocan. Tras cada una, '
+                            'una semana de margen (dos antes de SAP-C03) y el examen. De lunes a viernes, una lección de '
+                            'inglés y una de italiano; entrenamiento los lunes y jueves. Fines de semana libres.')
+        for h in plan['hitos']:
+            if h['codigo'] in fechas_examen:
+                h['fecha'] = fechas_examen[h['codigo']].isoformat()
         dias = {}
         for d, cert, tareas in sesiones:
             extra = [t for t in fase['semana'].get(str(d.isoweekday()), []) if t['tipo'] != 'ai-ruta']

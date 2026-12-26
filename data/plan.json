@@ -1,7 +1,7 @@
 {
   "id": "aif-c01-y-constancia",
   "nombre": "Mi plan de entrenamiento personal",
-  "descripcion": "Dos horas diarias de AIF-C01 hasta el examen del 11 de enero, con todo el temario repartido por fechas (fichas de AI Trainer, guías de servicios de AWS Trainer, prácticas y simulacros) y libres el 24, 25, 30 y 31 de diciembre y el 1 de enero; inglés, italiano y gimnasio aparte. Después, un reparto semanal fijo de los seis temas con una carga que sube un 10 % cada cuatro semanas.",
+  "descripcion": "Una hora de AIF-C01 cada día entre semana hasta el examen del lunes 22 de febrero de 2027 (dos los tres últimos días), con todo el temario repartido por fechas. Después, tres sesiones de dos horas por semana (martes, miércoles y viernes) para CCAO-F, CCDV-F, CCAR-F, DVA-C03, CLF-C02 y SAP-C03, con una semana de margen antes de cada examen (dos antes de SAP-C03). Siempre: una lección de inglés y una de italiano de lunes a viernes, entrenamiento los lunes y jueves, fines de semana libres.",
   "conseguidos": [
     {
       "codigo": "SAA-C03",
@@ -13,43 +13,49 @@
     {
       "codigo": "AIF-C01",
       "nombre": "AI Practitioner",
-      "fecha": "2027-01-11",
+      "fecha": "2027-02-22",
       "url": "../ai-trainer/ruta.html?r=AIF-C01"
     },
     {
       "codigo": "CCAO-F",
       "nombre": "Claude Certified Associate",
-      "url": "../ai-trainer/ruta.html?r=CCAO-F"
+      "url": "../ai-trainer/ruta.html?r=CCAO-F",
+      "fecha": "2027-03-17"
     },
     {
       "codigo": "CCDV-F",
       "nombre": "Claude Certified Developer",
-      "url": "../ai-trainer/ruta.html?r=CCDV-F"
+      "url": "../ai-trainer/ruta.html?r=CCDV-F",
+      "fecha": "2027-04-16"
     },
     {
       "codigo": "CCAR-F",
       "nombre": "Claude Certified Architect",
-      "url": "../ai-trainer/ruta.html?r=CCAR-F"
+      "url": "../ai-trainer/ruta.html?r=CCAR-F",
+      "fecha": "2027-05-07"
     },
     {
       "codigo": "DVA-C03",
       "nombre": "Developer Associate",
-      "url": "../aws-trainer/index.html?cert=DVA-C03#catalogo"
+      "url": "../aws-trainer/index.html?cert=DVA-C03#catalogo",
+      "fecha": "2027-06-09"
     },
     {
       "codigo": "CLF-C02",
       "nombre": "Cloud Practitioner",
-      "url": "../aws-trainer/index.html?cert=CLF-C02#catalogo"
+      "url": "../aws-trainer/index.html?cert=CLF-C02#catalogo",
+      "fecha": "2027-07-09"
     },
     {
       "codigo": "SAP-C03",
       "nombre": "Solutions Architect Professional",
-      "url": "../aws-trainer/index.html?cert=SAP-C03#catalogo"
+      "url": "../aws-trainer/index.html?cert=SAP-C03#catalogo",
+      "fecha": "2027-09-03"
     }
   ],
   "inicio": "2026-12-21",
   "examen": {
-    "fecha": "2027-01-11",
+    "fecha": "2027-02-22",
     "codigo": "AIF-C01",
     "nombre": "AWS Certified AI Practitioner (AIF-C01)"
   },
@@ -97,18 +103,53 @@
       "id": "aif-ruta",
       "nombre": "Ruta AIF-C01",
       "desde": "2026-12-21",
-      "hasta": "2027-01-08",
-      "objetivo": "Dos horas diarias de AIF-C01: las 24 fichas de la ruta de AI Trainer en orden y, tras cada una, las guías de AWS Trainer de sus servicios (50), con una práctica al cerrar cada dominio. Inglés, italiano y gimnasio aparte. Libres: 24, 25, 30 y 31 de diciembre y 1 de enero.",
+      "hasta": "2027-02-16",
+      "objetivo": "Una hora de AIF-C01 cada día entre semana: las 24 fichas de la ruta de AI Trainer en orden y, tras cada una, las guías de AWS Trainer de sus servicios (50), con una práctica al cerrar cada dominio. Inglés, italiano y gimnasio aparte. Libres: diciembre, el 1 de enero y los fines de semana.",
       "libres": {
-        "2026-12-24": "Nochebuena",
-        "2026-12-25": "Navidad",
-        "2026-12-30": "Día libre",
-        "2026-12-31": "Nochevieja",
-        "2027-01-01": "Año Nuevo"
+        "2026-12-21": "Diciembre libre",
+        "2026-12-22": "Diciembre libre",
+        "2026-12-23": "Diciembre libre",
+        "2026-12-24": "Diciembre libre",
+        "2026-12-25": "Diciembre libre",
+        "2026-12-26": "Diciembre libre",
+        "2026-12-27": "Diciembre libre",
+        "2026-12-28": "Diciembre libre",
+        "2026-12-29": "Diciembre libre",
+        "2026-12-30": "Diciembre libre",
+        "2026-12-31": "Diciembre libre",
+        "2027-01-01": "Año Nuevo",
+        "2027-01-02": "Fin de semana",
+        "2027-01-03": "Fin de semana",
+        "2027-01-09": "Fin de semana",
+        "2027-01-10": "Fin de semana",
+        "2027-01-16": "Fin de semana",
+        "2027-01-17": "Fin de semana",
+        "2027-01-23": "Fin de semana",
+        "2027-01-24": "Fin de semana",
+        "2027-01-30": "Fin de semana",
+        "2027-01-31": "Fin de semana",
+        "2027-02-06": "Fin de semana",
+        "2027-02-07": "Fin de semana",
+        "2027-02-13": "Fin de semana",
+        "2027-02-14": "Fin de semana"
       },
       "semana": {},
       "dias": {
-        "2026-12-21": [
+        "2026-12-21": [],
+        "2026-12-22": [],
+        "2026-12-23": [],
+        "2026-12-24": [],
+        "2026-12-25": [],
+        "2026-12-26": [],
+        "2026-12-27": [],
+        "2026-12-28": [],
+        "2026-12-29": [],
+        "2026-12-30": [],
+        "2026-12-31": [],
+        "2027-01-01": [],
+        "2027-01-02": [],
+        "2027-01-03": [],
+        "2027-01-04": [
           {
             "tipo": "ai-ficha",
             "id": "artificial-intelligence",
@@ -119,24 +160,6 @@
             "tipo": "ai-ficha",
             "id": "machine-learning",
             "minutos": 25,
-            "bloque": "aif"
-          },
-          {
-            "tipo": "aws-servicio",
-            "id": "sagemaker-ai",
-            "minutos": 30,
-            "bloque": "aif"
-          },
-          {
-            "tipo": "aws-servicio",
-            "id": "s3",
-            "minutos": 15,
-            "bloque": "aif"
-          },
-          {
-            "tipo": "aws-servicio",
-            "id": "s3-glacier",
-            "minutos": 15,
             "bloque": "aif"
           },
           {
@@ -164,7 +187,37 @@
             "minutos": 30
           }
         ],
-        "2026-12-22": [
+        "2027-01-05": [
+          {
+            "tipo": "aws-servicio",
+            "id": "sagemaker-ai",
+            "minutos": 30,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "s3",
+            "minutos": 15,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "s3-glacier",
+            "minutos": 15,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-01-06": [
           {
             "tipo": "ai-ficha",
             "id": "deep-learning",
@@ -180,9 +233,21 @@
           {
             "tipo": "aws-servicio",
             "id": "textract",
-            "minutos": 15,
+            "minutos": 20,
             "bloque": "aif"
           },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-01-07": [
           {
             "tipo": "aws-servicio",
             "id": "transcribe",
@@ -198,16 +263,7 @@
           {
             "tipo": "ai-ficha",
             "id": "model-evaluation-metrics",
-            "minutos": 25,
-            "bloque": "aif"
-          },
-          {
-            "tipo": "manual",
-            "trainer": "aws",
-            "texto": "Repasa tus fallos de AIF-C01",
-            "detalle": "Las preguntas que fallaste en AWS Trainer",
-            "url": "../aws-trainer/simulacro.html?repaso=1&cert=AIF-C01",
-            "minutos": 10,
+            "minutos": 30,
             "bloque": "aif"
           },
           {
@@ -219,9 +275,14 @@
             "tipo": "leccion",
             "trainer": "italian",
             "minutos": 15
+          },
+          {
+            "tipo": "gym",
+            "texto": "Entrenamiento",
+            "minutos": 30
           }
         ],
-        "2026-12-23": [
+        "2027-01-08": [
           {
             "tipo": "aws-servicio",
             "id": "glue",
@@ -246,6 +307,20 @@
             "minutos": 15,
             "bloque": "aif"
           },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-01-09": [],
+        "2027-01-10": [],
+        "2027-01-11": [
           {
             "tipo": "aws-servicio",
             "id": "redshift",
@@ -284,11 +359,14 @@
             "tipo": "leccion",
             "trainer": "italian",
             "minutos": 15
+          },
+          {
+            "tipo": "gym",
+            "texto": "Entrenamiento",
+            "minutos": 30
           }
         ],
-        "2026-12-24": [],
-        "2026-12-25": [],
-        "2026-12-26": [
+        "2027-01-12": [
           {
             "tipo": "ai-ficha",
             "id": "generative-ai",
@@ -298,9 +376,21 @@
           {
             "tipo": "aws-servicio",
             "id": "bedrock",
-            "minutos": 30,
+            "minutos": 35,
             "bloque": "aif"
           },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-01-13": [
           {
             "tipo": "aws-servicio",
             "id": "nova",
@@ -316,16 +406,7 @@
           {
             "tipo": "aws-servicio",
             "id": "comprehend",
-            "minutos": 15,
-            "bloque": "aif"
-          },
-          {
-            "tipo": "manual",
-            "trainer": "aws",
-            "texto": "Repasa tus fallos de AIF-C01",
-            "detalle": "Las preguntas que fallaste en AWS Trainer",
-            "url": "../aws-trainer/simulacro.html?repaso=1&cert=AIF-C01",
-            "minutos": 10,
+            "minutos": 20,
             "bloque": "aif"
           },
           {
@@ -339,7 +420,7 @@
             "minutos": 15
           }
         ],
-        "2026-12-27": [
+        "2027-01-14": [
           {
             "tipo": "aws-servicio",
             "id": "translate",
@@ -355,9 +436,26 @@
           {
             "tipo": "ai-ficha",
             "id": "tokens-context-window",
-            "minutos": 25,
+            "minutos": 30,
             "bloque": "aif"
           },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          },
+          {
+            "tipo": "gym",
+            "texto": "Entrenamiento",
+            "minutos": 30
+          }
+        ],
+        "2027-01-15": [
           {
             "tipo": "ai-ficha",
             "id": "inference-vs-training",
@@ -373,16 +471,7 @@
           {
             "tipo": "aws-servicio",
             "id": "lambda",
-            "minutos": 15,
-            "bloque": "aif"
-          },
-          {
-            "tipo": "manual",
-            "trainer": "aws",
-            "texto": "Repasa tus fallos de AIF-C01",
-            "detalle": "Las preguntas que fallaste en AWS Trainer",
-            "url": "../aws-trainer/simulacro.html?repaso=1&cert=AIF-C01",
-            "minutos": 10,
+            "minutos": 20,
             "bloque": "aif"
           },
           {
@@ -394,14 +483,11 @@
             "tipo": "leccion",
             "trainer": "italian",
             "minutos": 15
-          },
-          {
-            "tipo": "gym",
-            "texto": "Movilidad y estiramientos",
-            "minutos": 20
           }
         ],
-        "2026-12-28": [
+        "2027-01-16": [],
+        "2027-01-17": [],
+        "2027-01-18": [
           {
             "tipo": "aws-servicio",
             "id": "ecs",
@@ -421,21 +507,12 @@
             "bloque": "aif"
           },
           {
-            "tipo": "ai-ficha",
-            "id": "sampling-parameters",
-            "minutos": 25,
-            "bloque": "aif"
-          },
-          {
-            "tipo": "ai-ficha",
-            "id": "hallucinations",
-            "minutos": 25,
-            "bloque": "aif"
-          },
-          {
-            "tipo": "ai-ficha",
-            "id": "model-selection",
-            "minutos": 25,
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repasa tus fallos de AIF-C01",
+            "detalle": "Las preguntas que fallaste en AWS Trainer",
+            "url": "../aws-trainer/simulacro.html?repaso=1&cert=AIF-C01",
+            "minutos": 15,
             "bloque": "aif"
           },
           {
@@ -454,97 +531,17 @@
             "minutos": 30
           }
         ],
-        "2026-12-29": [
-          {
-            "tipo": "aws-servicio",
-            "id": "personalize",
-            "minutos": 15,
-            "bloque": "aif"
-          },
-          {
-            "tipo": "aws-servicio",
-            "id": "quick",
-            "minutos": 15,
-            "bloque": "aif"
-          },
+        "2027-01-19": [
           {
             "tipo": "ai-ficha",
-            "id": "reasoning-models",
-            "minutos": 25,
-            "bloque": "aif"
-          },
-          {
-            "tipo": "ai-practica",
-            "cert": "AIF-C01",
-            "dominio": 2,
-            "texto": "Práctica del dominio 2: Fundamentos de IA generativa",
-            "minutos": 20,
-            "bloque": "aif"
-          },
-          {
-            "tipo": "ai-ficha",
-            "id": "prompt-engineering",
-            "minutos": 25,
-            "bloque": "aif"
-          },
-          {
-            "tipo": "manual",
-            "trainer": "aws",
-            "texto": "Repasa tus fallos de AIF-C01",
-            "detalle": "Las preguntas que fallaste en AWS Trainer",
-            "url": "../aws-trainer/simulacro.html?repaso=1&cert=AIF-C01",
-            "minutos": 20,
-            "bloque": "aif"
-          },
-          {
-            "tipo": "leccion",
-            "trainer": "english",
-            "minutos": 15
-          },
-          {
-            "tipo": "leccion",
-            "trainer": "italian",
-            "minutos": 15
-          }
-        ],
-        "2026-12-30": [],
-        "2026-12-31": [],
-        "2027-01-01": [],
-        "2027-01-02": [
-          {
-            "tipo": "ai-ficha",
-            "id": "embeddings",
+            "id": "sampling-parameters",
             "minutos": 25,
             "bloque": "aif"
           },
           {
             "tipo": "ai-ficha",
-            "id": "vector-databases",
+            "id": "hallucinations",
             "minutos": 25,
-            "bloque": "aif"
-          },
-          {
-            "tipo": "aws-servicio",
-            "id": "opensearch-service",
-            "minutos": 15,
-            "bloque": "aif"
-          },
-          {
-            "tipo": "aws-servicio",
-            "id": "aurora",
-            "minutos": 15,
-            "bloque": "aif"
-          },
-          {
-            "tipo": "aws-servicio",
-            "id": "rds",
-            "minutos": 15,
-            "bloque": "aif"
-          },
-          {
-            "tipo": "aws-servicio",
-            "id": "documentdb",
-            "minutos": 15,
             "bloque": "aif"
           },
           {
@@ -567,41 +564,58 @@
             "minutos": 15
           }
         ],
-        "2027-01-03": [
+        "2027-01-20": [
+          {
+            "tipo": "ai-ficha",
+            "id": "model-selection",
+            "minutos": 25,
+            "bloque": "aif"
+          },
           {
             "tipo": "aws-servicio",
-            "id": "neptune",
+            "id": "personalize",
             "minutos": 15,
             "bloque": "aif"
           },
           {
             "tipo": "aws-servicio",
-            "id": "elasticache",
+            "id": "quick",
+            "minutos": 20,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-01-21": [
+          {
+            "tipo": "ai-ficha",
+            "id": "reasoning-models",
+            "minutos": 25,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "ai-practica",
+            "cert": "AIF-C01",
+            "dominio": 2,
+            "texto": "Práctica del dominio 2: Fundamentos de IA generativa",
+            "minutos": 20,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repasa tus fallos de AIF-C01",
+            "detalle": "Las preguntas que fallaste en AWS Trainer",
+            "url": "../aws-trainer/simulacro.html?repaso=1&cert=AIF-C01",
             "minutos": 15,
-            "bloque": "aif"
-          },
-          {
-            "tipo": "aws-servicio",
-            "id": "dynamodb",
-            "minutos": 15,
-            "bloque": "aif"
-          },
-          {
-            "tipo": "ai-ficha",
-            "id": "rag",
-            "minutos": 25,
-            "bloque": "aif"
-          },
-          {
-            "tipo": "ai-ficha",
-            "id": "fine-tuning",
-            "minutos": 25,
-            "bloque": "aif"
-          },
-          {
-            "tipo": "ai-ficha",
-            "id": "responsible-ai",
-            "minutos": 25,
             "bloque": "aif"
           },
           {
@@ -616,11 +630,188 @@
           },
           {
             "tipo": "gym",
-            "texto": "Movilidad y estiramientos",
-            "minutos": 20
+            "texto": "Entrenamiento",
+            "minutos": 30
           }
         ],
-        "2027-01-04": [
+        "2027-01-22": [
+          {
+            "tipo": "ai-ficha",
+            "id": "prompt-engineering",
+            "minutos": 25,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "ai-ficha",
+            "id": "embeddings",
+            "minutos": 25,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repasa tus fallos de AIF-C01",
+            "detalle": "Las preguntas que fallaste en AWS Trainer",
+            "url": "../aws-trainer/simulacro.html?repaso=1&cert=AIF-C01",
+            "minutos": 10,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-01-23": [],
+        "2027-01-24": [],
+        "2027-01-25": [
+          {
+            "tipo": "ai-ficha",
+            "id": "vector-databases",
+            "minutos": 25,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "opensearch-service",
+            "minutos": 15,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "aurora",
+            "minutos": 20,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          },
+          {
+            "tipo": "gym",
+            "texto": "Entrenamiento",
+            "minutos": 30
+          }
+        ],
+        "2027-01-26": [
+          {
+            "tipo": "aws-servicio",
+            "id": "rds",
+            "minutos": 15,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "documentdb",
+            "minutos": 15,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "neptune",
+            "minutos": 15,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "elasticache",
+            "minutos": 15,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-01-27": [
+          {
+            "tipo": "aws-servicio",
+            "id": "dynamodb",
+            "minutos": 15,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "ai-ficha",
+            "id": "rag",
+            "minutos": 25,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repasa tus fallos de AIF-C01",
+            "detalle": "Las preguntas que fallaste en AWS Trainer",
+            "url": "../aws-trainer/simulacro.html?repaso=1&cert=AIF-C01",
+            "minutos": 20,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-01-28": [
+          {
+            "tipo": "ai-ficha",
+            "id": "fine-tuning",
+            "minutos": 25,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "ai-ficha",
+            "id": "responsible-ai",
+            "minutos": 25,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repasa tus fallos de AIF-C01",
+            "detalle": "Las preguntas que fallaste en AWS Trainer",
+            "url": "../aws-trainer/simulacro.html?repaso=1&cert=AIF-C01",
+            "minutos": 10,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          },
+          {
+            "tipo": "gym",
+            "texto": "Entrenamiento",
+            "minutos": 30
+          }
+        ],
+        "2027-01-29": [
           {
             "tipo": "aws-servicio",
             "id": "well-architected-tool",
@@ -642,6 +833,29 @@
             "bloque": "aif"
           },
           {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repasa tus fallos de AIF-C01",
+            "detalle": "Las preguntas que fallaste en AWS Trainer",
+            "url": "../aws-trainer/simulacro.html?repaso=1&cert=AIF-C01",
+            "minutos": 10,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-01-30": [],
+        "2027-01-31": [],
+        "2027-02-01": [
+          {
             "tipo": "ai-ficha",
             "id": "prompt-injection",
             "minutos": 25,
@@ -656,13 +870,7 @@
           {
             "tipo": "aws-servicio",
             "id": "vpc",
-            "minutos": 15,
-            "bloque": "aif"
-          },
-          {
-            "tipo": "aws-servicio",
-            "id": "inspector",
-            "minutos": 15,
+            "minutos": 20,
             "bloque": "aif"
           },
           {
@@ -681,7 +889,13 @@
             "minutos": 30
           }
         ],
-        "2027-01-05": [
+        "2027-02-02": [
+          {
+            "tipo": "aws-servicio",
+            "id": "inspector",
+            "minutos": 15,
+            "bloque": "aif"
+          },
           {
             "tipo": "ai-ficha",
             "id": "sensitive-data-leakage",
@@ -691,9 +905,21 @@
           {
             "tipo": "aws-servicio",
             "id": "macie",
-            "minutos": 15,
+            "minutos": 20,
             "bloque": "aif"
           },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-02-03": [
           {
             "tipo": "aws-servicio",
             "id": "kms",
@@ -709,22 +935,7 @@
           {
             "tipo": "ai-ficha",
             "id": "guardrails",
-            "minutos": 25,
-            "bloque": "aif"
-          },
-          {
-            "tipo": "aws-servicio",
-            "id": "cloudwatch",
-            "minutos": 15,
-            "bloque": "aif"
-          },
-          {
-            "tipo": "manual",
-            "trainer": "aws",
-            "texto": "Repasa tus fallos de AIF-C01",
-            "detalle": "Las preguntas que fallaste en AWS Trainer",
-            "url": "../aws-trainer/simulacro.html?repaso=1&cert=AIF-C01",
-            "minutos": 10,
+            "minutos": 30,
             "bloque": "aif"
           },
           {
@@ -738,7 +949,13 @@
             "minutos": 15
           }
         ],
-        "2027-01-06": [
+        "2027-02-04": [
+          {
+            "tipo": "aws-servicio",
+            "id": "cloudwatch",
+            "minutos": 15,
+            "bloque": "aif"
+          },
           {
             "tipo": "ai-ficha",
             "id": "owasp-llm-top-10",
@@ -748,9 +965,26 @@
           {
             "tipo": "aws-servicio",
             "id": "budgets",
-            "minutos": 15,
+            "minutos": 20,
             "bloque": "aif"
           },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          },
+          {
+            "tipo": "gym",
+            "texto": "Entrenamiento",
+            "minutos": 30
+          }
+        ],
+        "2027-02-05": [
           {
             "tipo": "aws-servicio",
             "id": "cost-explorer",
@@ -766,13 +1000,117 @@
           {
             "tipo": "aws-servicio",
             "id": "artifact",
+            "minutos": 20,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-02-06": [],
+        "2027-02-07": [],
+        "2027-02-08": [
+          {
+            "tipo": "aws-servicio",
+            "id": "config",
             "minutos": 15,
             "bloque": "aif"
           },
           {
             "tipo": "aws-servicio",
-            "id": "config",
+            "id": "cloudtrail",
             "minutos": 15,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "ai-practica",
+            "cert": "AIF-C01",
+            "dominio": 5,
+            "texto": "Práctica del dominio 5: Seguridad, cumplimiento y gobernanza de soluciones de IA",
+            "minutos": 20,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repasa tus fallos de AIF-C01",
+            "detalle": "Las preguntas que fallaste en AWS Trainer",
+            "url": "../aws-trainer/simulacro.html?repaso=1&cert=AIF-C01",
+            "minutos": 10,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          },
+          {
+            "tipo": "gym",
+            "texto": "Entrenamiento",
+            "minutos": 30
+          }
+        ],
+        "2027-02-09": [
+          {
+            "tipo": "ai-ficha",
+            "id": "ai-agents",
+            "minutos": 25,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "bedrock-agentcore",
+            "minutos": 15,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "strands-agents",
+            "minutos": 20,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-02-10": [
+          {
+            "tipo": "aws-servicio",
+            "id": "kiro",
+            "minutos": 15,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "aws-servicio",
+            "id": "transform",
+            "minutos": 15,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "ai-practica",
+            "cert": "AIF-C01",
+            "dominio": 3,
+            "texto": "Práctica del dominio 3: Aplicaciones de los modelos fundacionales",
+            "minutos": 20,
             "bloque": "aif"
           },
           {
@@ -795,48 +1133,20 @@
             "minutos": 15
           }
         ],
-        "2027-01-07": [
+        "2027-02-11": [
           {
-            "tipo": "aws-servicio",
-            "id": "cloudtrail",
-            "minutos": 15,
-            "bloque": "aif"
-          },
-          {
-            "tipo": "ai-practica",
+            "tipo": "aws-simulacro",
             "cert": "AIF-C01",
-            "dominio": 5,
-            "texto": "Práctica del dominio 5: Seguridad, cumplimiento y gobernanza de soluciones de IA",
-            "minutos": 20,
+            "longitud": "medio",
+            "minutos": 45,
             "bloque": "aif"
           },
           {
-            "tipo": "ai-ficha",
-            "id": "ai-agents",
-            "minutos": 25,
-            "bloque": "aif"
-          },
-          {
-            "tipo": "aws-servicio",
-            "id": "bedrock-agentcore",
-            "minutos": 15,
-            "bloque": "aif"
-          },
-          {
-            "tipo": "aws-servicio",
-            "id": "strands-agents",
-            "minutos": 15,
-            "bloque": "aif"
-          },
-          {
-            "tipo": "aws-servicio",
-            "id": "kiro",
-            "minutos": 15,
-            "bloque": "aif"
-          },
-          {
-            "tipo": "aws-servicio",
-            "id": "transform",
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repasa tus fallos de AIF-C01",
+            "detalle": "Las preguntas que fallaste en AWS Trainer",
+            "url": "../aws-trainer/simulacro.html?repaso=1&cert=AIF-C01",
             "minutos": 15,
             "bloque": "aif"
           },
@@ -856,20 +1166,12 @@
             "minutos": 30
           }
         ],
-        "2027-01-08": [
-          {
-            "tipo": "ai-practica",
-            "cert": "AIF-C01",
-            "dominio": 3,
-            "texto": "Práctica del dominio 3: Aplicaciones de los modelos fundacionales",
-            "minutos": 20,
-            "bloque": "aif"
-          },
+        "2027-02-12": [
           {
             "tipo": "aws-simulacro",
             "cert": "AIF-C01",
-            "longitud": "completo",
-            "minutos": 90,
+            "longitud": "medio",
+            "minutos": 45,
             "bloque": "aif"
           },
           {
@@ -878,7 +1180,70 @@
             "texto": "Repasa tus fallos de AIF-C01",
             "detalle": "Las preguntas que fallaste en AWS Trainer",
             "url": "../aws-trainer/simulacro.html?repaso=1&cert=AIF-C01",
-            "minutos": 10,
+            "minutos": 15,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-02-13": [],
+        "2027-02-14": [],
+        "2027-02-15": [
+          {
+            "tipo": "aws-simulacro",
+            "cert": "AIF-C01",
+            "longitud": "medio",
+            "minutos": 45,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repasa tus fallos de AIF-C01",
+            "detalle": "Las preguntas que fallaste en AWS Trainer",
+            "url": "../aws-trainer/simulacro.html?repaso=1&cert=AIF-C01",
+            "minutos": 15,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          },
+          {
+            "tipo": "gym",
+            "texto": "Entrenamiento",
+            "minutos": 30
+          }
+        ],
+        "2027-02-16": [
+          {
+            "tipo": "aws-simulacro",
+            "cert": "AIF-C01",
+            "longitud": "medio",
+            "minutos": 45,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repasa tus fallos de AIF-C01",
+            "detalle": "Las preguntas que fallaste en AWS Trainer",
+            "url": "../aws-trainer/simulacro.html?repaso=1&cert=AIF-C01",
+            "minutos": 15,
             "bloque": "aif"
           },
           {
@@ -897,13 +1262,43 @@
     {
       "id": "aif-simulacros",
       "nombre": "Simulacros AIF-C01",
-      "desde": "2027-01-09",
-      "hasta": "2027-01-10",
-      "objetivo": "Dos simulacros completos y uno medio, repaso de los fallos y del dominio más flojo. La víspera, solo repaso ligero.",
-      "libres": {},
+      "desde": "2027-02-17",
+      "hasta": "2027-02-21",
+      "objetivo": "Los tres últimos días entre semana, dos horas: dos simulacros completos y uno medio, repaso de los fallos y del dominio más flojo. El viernes, solo repaso ligero; el fin de semana antes del examen es libre.",
+      "libres": {
+        "2027-02-20": "Fin de semana",
+        "2027-02-21": "Fin de semana"
+      },
       "semana": {},
       "dias": {
-        "2027-01-09": [
+        "2027-02-17": [
+          {
+            "tipo": "aws-simulacro",
+            "cert": "AIF-C01",
+            "longitud": "completo",
+            "minutos": 90,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repasa los fallos del simulacro",
+            "url": "../aws-trainer/simulacro.html?repaso=1&cert=AIF-C01",
+            "minutos": 30,
+            "bloque": "aif"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 10
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 10
+          }
+        ],
+        "2027-02-18": [
           {
             "tipo": "aws-simulacro",
             "cert": "AIF-C01",
@@ -928,9 +1323,14 @@
             "tipo": "leccion",
             "trainer": "italian",
             "minutos": 10
+          },
+          {
+            "tipo": "gym",
+            "texto": "Entrenamiento",
+            "minutos": 30
           }
         ],
-        "2027-01-10": [
+        "2027-02-19": [
           {
             "tipo": "aws-simulacro",
             "cert": "AIF-C01",
@@ -964,20 +1364,17 @@
             "tipo": "leccion",
             "trainer": "italian",
             "minutos": 10
-          },
-          {
-            "tipo": "gym",
-            "texto": "Movilidad y estiramientos",
-            "minutos": 20
           }
-        ]
+        ],
+        "2027-02-20": [],
+        "2027-02-21": []
       }
     },
     {
       "id": "examen",
       "nombre": "Día del examen",
-      "desde": "2027-01-11",
-      "hasta": "2027-01-11",
+      "desde": "2027-02-22",
+      "hasta": "2027-02-22",
       "objetivo": "Presentar el AIF-C01. Nada nuevo ese día: solo un repaso de diez minutos y a por ello.",
       "semana": {
         "*": [
@@ -997,7 +1394,7 @@
         ]
       },
       "dias": {
-        "2027-01-11": [
+        "2027-02-22": [
           {
             "tipo": "manual",
             "trainer": "aws",
@@ -1012,6 +1409,16 @@
             "minutos": 90
           },
           {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 10
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 10
+          },
+          {
             "tipo": "gym",
             "texto": "Entrenamiento",
             "minutos": 30
@@ -1022,121 +1429,82 @@
     {
       "id": "constancia",
       "nombre": "Constancia",
-      "desde": "2027-01-12",
-      "objetivo": "Tres sesiones de dos horas por semana (martes, jueves y sábado) para las siguientes certificaciones, en el orden de los hitos: CCAO-F, CCDV-F y CCAR-F con AI Trainer, y DVA-C03, CLF-C02 y SAP-C03 con AWS Trainer; cada sesión dice qué fichas o servicios tocan. Lunes, miércoles y viernes: Tech Trainer y gimnasio; idiomas a diario. La carga de idiomas, Tech y gimnasio sube un 10 % cada cuatro semanas (hasta un 50 % más).",
-      "progresion": {
-        "cadaSemanas": 4,
-        "incremento": 0.1,
-        "maximo": 1.5
-      },
+      "desde": "2027-02-23",
+      "objetivo": "Tres sesiones de dos horas por semana (martes, miércoles y viernes) para las siguientes certificaciones, en el orden de los hitos: CCAO-F, CCDV-F y CCAR-F con AI Trainer, y DVA-C03, CLF-C02 y SAP-C03 con AWS Trainer; cada sesión dice qué fichas o servicios tocan. Tras cada una, una semana de margen (dos antes de SAP-C03) y el examen. De lunes a viernes, una lección de inglés y una de italiano; entrenamiento los lunes y jueves. Fines de semana libres.",
       "semana": {
         "1": [
           {
-            "tipo": "tech-ficha",
-            "minutos": 30
-          },
-          {
             "tipo": "leccion",
             "trainer": "english",
-            "minutos": 20
-          },
-          {
-            "tipo": "gym",
-            "minutos": 45
-          }
-        ],
-        "2": [
-          {
-            "tipo": "ai-ruta",
-            "ruta": "ia-completa",
-            "minutos": 30
+            "minutos": 15
           },
           {
             "tipo": "leccion",
             "trainer": "italian",
-            "minutos": 20
+            "minutos": 15
           },
+          {
+            "tipo": "gym",
+            "texto": "Entrenamiento",
+            "minutos": 30
+          }
+        ],
+        "2": [
           {
             "tipo": "leccion",
             "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
             "minutos": 15
           }
         ],
         "3": [
           {
-            "tipo": "tech-ficha",
-            "minutos": 30
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
           },
           {
             "tipo": "leccion",
             "trainer": "italian",
-            "minutos": 20
-          },
-          {
-            "tipo": "gym",
-            "minutos": 45
+            "minutos": 15
           }
         ],
         "4": [
           {
-            "tipo": "ai-ruta",
-            "ruta": "ia-completa",
-            "minutos": 30
-          },
-          {
             "tipo": "leccion",
             "trainer": "english",
-            "minutos": 20
+            "minutos": 15
           },
           {
             "tipo": "leccion",
             "trainer": "italian",
             "minutos": 15
+          },
+          {
+            "tipo": "gym",
+            "texto": "Entrenamiento",
+            "minutos": 30
           }
         ],
         "5": [
           {
-            "tipo": "tech-ficha",
-            "minutos": 30
-          },
-          {
             "tipo": "leccion",
             "trainer": "english",
             "minutos": 15
           },
           {
-            "tipo": "gym",
-            "minutos": 45
-          }
-        ],
-        "6": [
-          {
-            "tipo": "ai-ruta",
-            "ruta": "ia-completa",
-            "minutos": 30
-          },
-          {
             "tipo": "leccion",
             "trainer": "italian",
-            "minutos": 20
-          }
-        ],
-        "7": [
-          {
-            "tipo": "manual",
-            "trainer": "plan",
-            "texto": "Revisión semanal: qué fue bien y qué ajustar",
             "minutos": 15
-          },
-          {
-            "tipo": "gym",
-            "texto": "Movilidad y estiramientos",
-            "minutos": 20
           }
         ]
       },
       "dias": {
-        "2027-01-12": [
+        "2027-02-23": [
           {
             "tipo": "ai-ficha",
             "id": "system-prompt",
@@ -1175,16 +1543,16 @@
           },
           {
             "tipo": "leccion",
-            "trainer": "italian",
-            "minutos": 20
+            "trainer": "english",
+            "minutos": 15
           },
           {
             "tipo": "leccion",
-            "trainer": "english",
+            "trainer": "italian",
             "minutos": 15
           }
         ],
-        "2027-01-14": [
+        "2027-02-24": [
           {
             "tipo": "ai-ficha",
             "id": "mcp",
@@ -1224,7 +1592,7 @@
           {
             "tipo": "leccion",
             "trainer": "english",
-            "minutos": 20
+            "minutos": 15
           },
           {
             "tipo": "leccion",
@@ -1232,7 +1600,7 @@
             "minutos": 15
           }
         ],
-        "2027-01-16": [
+        "2027-02-26": [
           {
             "tipo": "ai-ficha",
             "id": "skills-subagents",
@@ -1259,11 +1627,16 @@
           },
           {
             "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
             "trainer": "italian",
-            "minutos": 20
+            "minutos": 15
           }
         ],
-        "2027-01-19": [
+        "2027-03-02": [
           {
             "tipo": "ai-practica",
             "cert": "CCAO-F",
@@ -1300,16 +1673,16 @@
           },
           {
             "tipo": "leccion",
-            "trainer": "italian",
-            "minutos": 20
+            "trainer": "english",
+            "minutos": 15
           },
           {
             "tipo": "leccion",
-            "trainer": "english",
+            "trainer": "italian",
             "minutos": 15
           }
         ],
-        "2027-01-21": [
+        "2027-03-03": [
           {
             "tipo": "ai-practica",
             "cert": "CCAO-F",
@@ -1345,7 +1718,7 @@
           {
             "tipo": "leccion",
             "trainer": "english",
-            "minutos": 20
+            "minutos": 15
           },
           {
             "tipo": "leccion",
@@ -1353,7 +1726,7 @@
             "minutos": 15
           }
         ],
-        "2027-01-23": [
+        "2027-03-05": [
           {
             "tipo": "ai-practica",
             "cert": "CCAO-F",
@@ -1376,49 +1749,140 @@
             "texto": "Practica tu dominio más flojo de CCAO-F",
             "minutos": 30,
             "bloque": "CCAO-F"
-          },
-          {
-            "tipo": "leccion",
-            "trainer": "italian",
-            "minutos": 20
-          }
-        ],
-        "2027-01-26": [
-          {
-            "tipo": "ai-practica",
-            "cert": "CCAO-F",
-            "texto": "Práctica tipo examen CCAO-F",
-            "detalle": "Todas las preguntas de CCAO-F mezcladas, a ritmo de examen",
-            "minutos": 60,
-            "bloque": "CCAO-F"
-          },
-          {
-            "tipo": "manual",
-            "trainer": "ai",
-            "texto": "Repasa lo que fallaste en la práctica CCAO-F",
-            "url": "../ai-trainer/ruta.html?r=CCAO-F",
-            "minutos": 30,
-            "bloque": "CCAO-F"
-          },
-          {
-            "tipo": "ai-practica",
-            "cert": "CCAO-F",
-            "texto": "Practica tu dominio más flojo de CCAO-F",
-            "minutos": 30,
-            "bloque": "CCAO-F"
-          },
-          {
-            "tipo": "leccion",
-            "trainer": "italian",
-            "minutos": 20
           },
           {
             "tipo": "leccion",
             "trainer": "english",
             "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
           }
         ],
-        "2027-01-28": [
+        "2027-03-09": [
+          {
+            "tipo": "ai-practica",
+            "cert": "CCAO-F",
+            "texto": "Práctica tipo examen CCAO-F",
+            "detalle": "Todas las preguntas de CCAO-F mezcladas, a ritmo de examen",
+            "minutos": 60,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Repasa lo que fallaste en la práctica CCAO-F",
+            "url": "../ai-trainer/ruta.html?r=CCAO-F",
+            "minutos": 30,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "ai-practica",
+            "cert": "CCAO-F",
+            "texto": "Practica tu dominio más flojo de CCAO-F",
+            "minutos": 30,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-03-10": [
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Margen antes del examen CCAO-F: ponte al día o repasa lo que dudes",
+            "detalle": "Holgura del plan: si vas al día, un repaso libre o descanso.",
+            "url": "../ai-trainer/ruta.html?r=CCAO-F",
+            "minutos": 120,
+            "margen": true,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-03-12": [
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Margen antes del examen CCAO-F: ponte al día o repasa lo que dudes",
+            "detalle": "Holgura del plan: si vas al día, un repaso libre o descanso.",
+            "url": "../ai-trainer/ruta.html?r=CCAO-F",
+            "minutos": 120,
+            "margen": true,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-03-16": [
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Margen antes del examen CCAO-F: ponte al día o repasa lo que dudes",
+            "detalle": "Holgura del plan: si vas al día, un repaso libre o descanso.",
+            "url": "../ai-trainer/ruta.html?r=CCAO-F",
+            "minutos": 120,
+            "margen": true,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-03-17": [
+          {
+            "tipo": "manual",
+            "trainer": "plan",
+            "texto": "Examen Claude Certified Associate – Foundations (CCAO-F)",
+            "minutos": 120,
+            "examen": true,
+            "bloque": "CCAO-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-03-19": [
           {
             "tipo": "ai-ficha",
             "id": "model-apis",
@@ -1458,7 +1922,7 @@
           {
             "tipo": "leccion",
             "trainer": "english",
-            "minutos": 20
+            "minutos": 15
           },
           {
             "tipo": "leccion",
@@ -1466,7 +1930,7 @@
             "minutos": 15
           }
         ],
-        "2027-01-30": [
+        "2027-03-23": [
           {
             "tipo": "ai-ficha",
             "id": "rate-limits-retries-fallbacks",
@@ -1505,11 +1969,16 @@
           },
           {
             "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
             "trainer": "italian",
-            "minutos": 20
+            "minutos": 15
           }
         ],
-        "2027-02-02": [
+        "2027-03-24": [
           {
             "tipo": "ai-ficha",
             "id": "multi-agent-orchestration",
@@ -1548,16 +2017,16 @@
           },
           {
             "tipo": "leccion",
-            "trainer": "italian",
-            "minutos": 20
+            "trainer": "english",
+            "minutos": 15
           },
           {
             "tipo": "leccion",
-            "trainer": "english",
+            "trainer": "italian",
             "minutos": 15
           }
         ],
-        "2027-02-04": [
+        "2027-03-26": [
           {
             "tipo": "ai-ficha",
             "id": "llm-cost-latency",
@@ -1592,7 +2061,7 @@
           {
             "tipo": "leccion",
             "trainer": "english",
-            "minutos": 20
+            "minutos": 15
           },
           {
             "tipo": "leccion",
@@ -1600,7 +2069,7 @@
             "minutos": 15
           }
         ],
-        "2027-02-06": [
+        "2027-03-30": [
           {
             "tipo": "manual",
             "trainer": "ai",
@@ -1613,11 +2082,16 @@
           },
           {
             "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
             "trainer": "italian",
-            "minutos": 20
+            "minutos": 15
           }
         ],
-        "2027-02-09": [
+        "2027-03-31": [
           {
             "tipo": "ai-practica",
             "cert": "CCDV-F",
@@ -1654,16 +2128,16 @@
           },
           {
             "tipo": "leccion",
-            "trainer": "italian",
-            "minutos": 20
+            "trainer": "english",
+            "minutos": 15
           },
           {
             "tipo": "leccion",
-            "trainer": "english",
+            "trainer": "italian",
             "minutos": 15
           }
         ],
-        "2027-02-11": [
+        "2027-04-02": [
           {
             "tipo": "ai-practica",
             "cert": "CCDV-F",
@@ -1715,7 +2189,7 @@
           {
             "tipo": "leccion",
             "trainer": "english",
-            "minutos": 20
+            "minutos": 15
           },
           {
             "tipo": "leccion",
@@ -1723,7 +2197,7 @@
             "minutos": 15
           }
         ],
-        "2027-02-13": [
+        "2027-04-06": [
           {
             "tipo": "ai-practica",
             "cert": "CCDV-F",
@@ -1746,49 +2220,140 @@
             "texto": "Practica tu dominio más flojo de CCDV-F",
             "minutos": 30,
             "bloque": "CCDV-F"
-          },
-          {
-            "tipo": "leccion",
-            "trainer": "italian",
-            "minutos": 20
-          }
-        ],
-        "2027-02-16": [
-          {
-            "tipo": "ai-practica",
-            "cert": "CCDV-F",
-            "texto": "Práctica tipo examen CCDV-F",
-            "detalle": "Todas las preguntas de CCDV-F mezcladas, a ritmo de examen",
-            "minutos": 60,
-            "bloque": "CCDV-F"
-          },
-          {
-            "tipo": "manual",
-            "trainer": "ai",
-            "texto": "Repasa lo que fallaste en la práctica CCDV-F",
-            "url": "../ai-trainer/ruta.html?r=CCDV-F",
-            "minutos": 30,
-            "bloque": "CCDV-F"
-          },
-          {
-            "tipo": "ai-practica",
-            "cert": "CCDV-F",
-            "texto": "Practica tu dominio más flojo de CCDV-F",
-            "minutos": 30,
-            "bloque": "CCDV-F"
-          },
-          {
-            "tipo": "leccion",
-            "trainer": "italian",
-            "minutos": 20
           },
           {
             "tipo": "leccion",
             "trainer": "english",
             "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
           }
         ],
-        "2027-02-18": [
+        "2027-04-07": [
+          {
+            "tipo": "ai-practica",
+            "cert": "CCDV-F",
+            "texto": "Práctica tipo examen CCDV-F",
+            "detalle": "Todas las preguntas de CCDV-F mezcladas, a ritmo de examen",
+            "minutos": 60,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Repasa lo que fallaste en la práctica CCDV-F",
+            "url": "../ai-trainer/ruta.html?r=CCDV-F",
+            "minutos": 30,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "ai-practica",
+            "cert": "CCDV-F",
+            "texto": "Practica tu dominio más flojo de CCDV-F",
+            "minutos": 30,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-04-09": [
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Margen antes del examen CCDV-F: ponte al día o repasa lo que dudes",
+            "detalle": "Holgura del plan: si vas al día, un repaso libre o descanso.",
+            "url": "../ai-trainer/ruta.html?r=CCDV-F",
+            "minutos": 120,
+            "margen": true,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-04-13": [
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Margen antes del examen CCDV-F: ponte al día o repasa lo que dudes",
+            "detalle": "Holgura del plan: si vas al día, un repaso libre o descanso.",
+            "url": "../ai-trainer/ruta.html?r=CCDV-F",
+            "minutos": 120,
+            "margen": true,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-04-14": [
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Margen antes del examen CCDV-F: ponte al día o repasa lo que dudes",
+            "detalle": "Holgura del plan: si vas al día, un repaso libre o descanso.",
+            "url": "../ai-trainer/ruta.html?r=CCDV-F",
+            "minutos": 120,
+            "margen": true,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-04-16": [
+          {
+            "tipo": "manual",
+            "trainer": "plan",
+            "texto": "Examen Claude Certified Developer – Foundations (CCDV-F)",
+            "minutos": 120,
+            "examen": true,
+            "bloque": "CCDV-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-04-20": [
           {
             "tipo": "ai-ficha",
             "id": "spec-driven-development",
@@ -1809,7 +2374,7 @@
           {
             "tipo": "leccion",
             "trainer": "english",
-            "minutos": 20
+            "minutos": 15
           },
           {
             "tipo": "leccion",
@@ -1817,7 +2382,7 @@
             "minutos": 15
           }
         ],
-        "2027-02-20": [
+        "2027-04-21": [
           {
             "tipo": "manual",
             "trainer": "ai",
@@ -1830,11 +2395,16 @@
           },
           {
             "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
             "trainer": "italian",
-            "minutos": 20
+            "minutos": 15
           }
         ],
-        "2027-02-23": [
+        "2027-04-23": [
           {
             "tipo": "ai-practica",
             "cert": "CCAR-F",
@@ -1885,16 +2455,16 @@
           },
           {
             "tipo": "leccion",
-            "trainer": "italian",
-            "minutos": 20
+            "trainer": "english",
+            "minutos": 15
           },
           {
             "tipo": "leccion",
-            "trainer": "english",
+            "trainer": "italian",
             "minutos": 15
           }
         ],
-        "2027-02-25": [
+        "2027-04-27": [
           {
             "tipo": "ai-practica",
             "cert": "CCAR-F",
@@ -1921,7 +2491,7 @@
           {
             "tipo": "leccion",
             "trainer": "english",
-            "minutos": 20
+            "minutos": 15
           },
           {
             "tipo": "leccion",
@@ -1929,7 +2499,7 @@
             "minutos": 15
           }
         ],
-        "2027-02-27": [
+        "2027-04-28": [
           {
             "tipo": "ai-practica",
             "cert": "CCAR-F",
@@ -1955,11 +2525,102 @@
           },
           {
             "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
             "trainer": "italian",
-            "minutos": 20
+            "minutos": 15
           }
         ],
-        "2027-03-02": [
+        "2027-04-30": [
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Margen antes del examen CCAR-F: ponte al día o repasa lo que dudes",
+            "detalle": "Holgura del plan: si vas al día, un repaso libre o descanso.",
+            "url": "../ai-trainer/ruta.html?r=CCAR-F",
+            "minutos": 120,
+            "margen": true,
+            "bloque": "CCAR-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-05-04": [
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Margen antes del examen CCAR-F: ponte al día o repasa lo que dudes",
+            "detalle": "Holgura del plan: si vas al día, un repaso libre o descanso.",
+            "url": "../ai-trainer/ruta.html?r=CCAR-F",
+            "minutos": 120,
+            "margen": true,
+            "bloque": "CCAR-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-05-05": [
+          {
+            "tipo": "manual",
+            "trainer": "ai",
+            "texto": "Margen antes del examen CCAR-F: ponte al día o repasa lo que dudes",
+            "detalle": "Holgura del plan: si vas al día, un repaso libre o descanso.",
+            "url": "../ai-trainer/ruta.html?r=CCAR-F",
+            "minutos": 120,
+            "margen": true,
+            "bloque": "CCAR-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-05-07": [
+          {
+            "tipo": "manual",
+            "trainer": "plan",
+            "texto": "Examen Claude Certified Architect – Foundations (CCAR-F)",
+            "minutos": 120,
+            "examen": true,
+            "bloque": "CCAR-F"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-05-11": [
           {
             "tipo": "aws-servicio",
             "id": "athena",
@@ -2004,16 +2665,16 @@
           },
           {
             "tipo": "leccion",
-            "trainer": "italian",
-            "minutos": 20
+            "trainer": "english",
+            "minutos": 15
           },
           {
             "tipo": "leccion",
-            "trainer": "english",
+            "trainer": "italian",
             "minutos": 15
           }
         ],
-        "2027-03-04": [
+        "2027-05-12": [
           {
             "tipo": "aws-servicio",
             "id": "sqs",
@@ -2059,7 +2720,7 @@
           {
             "tipo": "leccion",
             "trainer": "english",
-            "minutos": 20
+            "minutos": 15
           },
           {
             "tipo": "leccion",
@@ -2067,7 +2728,7 @@
             "minutos": 15
           }
         ],
-        "2027-03-06": [
+        "2027-05-14": [
           {
             "tipo": "aws-servicio",
             "id": "codebuild",
@@ -2112,11 +2773,16 @@
           },
           {
             "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
             "trainer": "italian",
-            "minutos": 20
+            "minutos": 15
           }
         ],
-        "2027-03-09": [
+        "2027-05-18": [
           {
             "tipo": "aws-servicio",
             "id": "api-gateway",
@@ -2161,16 +2827,16 @@
           },
           {
             "tipo": "leccion",
-            "trainer": "italian",
-            "minutos": 20
+            "trainer": "english",
+            "minutos": 15
           },
           {
             "tipo": "leccion",
-            "trainer": "english",
+            "trainer": "italian",
             "minutos": 15
           }
         ],
-        "2027-03-11": [
+        "2027-05-19": [
           {
             "tipo": "aws-servicio",
             "id": "privatelink",
@@ -2216,7 +2882,7 @@
           {
             "tipo": "leccion",
             "trainer": "english",
-            "minutos": 20
+            "minutos": 15
           },
           {
             "tipo": "leccion",
@@ -2224,7 +2890,7 @@
             "minutos": 15
           }
         ],
-        "2027-03-13": [
+        "2027-05-21": [
           {
             "tipo": "aws-servicio",
             "id": "waf",
@@ -2265,11 +2931,16 @@
           },
           {
             "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
             "trainer": "italian",
-            "minutos": 20
+            "minutos": 15
           }
         ],
-        "2027-03-16": [
+        "2027-05-25": [
           {
             "tipo": "manual",
             "trainer": "aws",
@@ -2290,16 +2961,16 @@
           },
           {
             "tipo": "leccion",
-            "trainer": "italian",
-            "minutos": 20
+            "trainer": "english",
+            "minutos": 15
           },
           {
             "tipo": "leccion",
-            "trainer": "english",
+            "trainer": "italian",
             "minutos": 15
           }
         ],
-        "2027-03-18": [
+        "2027-05-26": [
           {
             "tipo": "aws-simulacro",
             "cert": "DVA-C03",
@@ -2326,7 +2997,7 @@
           {
             "tipo": "leccion",
             "trainer": "english",
-            "minutos": 20
+            "minutos": 15
           },
           {
             "tipo": "leccion",
@@ -2334,7 +3005,7 @@
             "minutos": 15
           }
         ],
-        "2027-03-20": [
+        "2027-05-28": [
           {
             "tipo": "aws-simulacro",
             "cert": "DVA-C03",
@@ -2357,49 +3028,140 @@
             "url": "../aws-trainer/index.html?cert=DVA-C03#catalogo",
             "minutos": 25,
             "bloque": "DVA-C03"
-          },
-          {
-            "tipo": "leccion",
-            "trainer": "italian",
-            "minutos": 20
-          }
-        ],
-        "2027-03-23": [
-          {
-            "tipo": "aws-simulacro",
-            "cert": "DVA-C03",
-            "longitud": "medio",
-            "minutos": 65,
-            "bloque": "DVA-C03"
-          },
-          {
-            "tipo": "manual",
-            "trainer": "aws",
-            "texto": "Repasa los fallos del simulacro DVA-C03",
-            "url": "../aws-trainer/simulacro.html?repaso=1&cert=DVA-C03",
-            "minutos": 30,
-            "bloque": "DVA-C03"
-          },
-          {
-            "tipo": "manual",
-            "trainer": "aws",
-            "texto": "Repaso libre de DVA-C03: los servicios que dudes",
-            "url": "../aws-trainer/index.html?cert=DVA-C03#catalogo",
-            "minutos": 25,
-            "bloque": "DVA-C03"
-          },
-          {
-            "tipo": "leccion",
-            "trainer": "italian",
-            "minutos": 20
           },
           {
             "tipo": "leccion",
             "trainer": "english",
             "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
           }
         ],
-        "2027-03-25": [
+        "2027-06-01": [
+          {
+            "tipo": "aws-simulacro",
+            "cert": "DVA-C03",
+            "longitud": "medio",
+            "minutos": 65,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repasa los fallos del simulacro DVA-C03",
+            "url": "../aws-trainer/simulacro.html?repaso=1&cert=DVA-C03",
+            "minutos": 30,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repaso libre de DVA-C03: los servicios que dudes",
+            "url": "../aws-trainer/index.html?cert=DVA-C03#catalogo",
+            "minutos": 25,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-06-02": [
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Margen antes del examen DVA-C03: ponte al día o repasa lo que dudes",
+            "detalle": "Holgura del plan: si vas al día, un repaso libre o descanso.",
+            "url": "../aws-trainer/index.html?cert=DVA-C03#catalogo",
+            "minutos": 120,
+            "margen": true,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-06-04": [
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Margen antes del examen DVA-C03: ponte al día o repasa lo que dudes",
+            "detalle": "Holgura del plan: si vas al día, un repaso libre o descanso.",
+            "url": "../aws-trainer/index.html?cert=DVA-C03#catalogo",
+            "minutos": 120,
+            "margen": true,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-06-08": [
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Margen antes del examen DVA-C03: ponte al día o repasa lo que dudes",
+            "detalle": "Holgura del plan: si vas al día, un repaso libre o descanso.",
+            "url": "../aws-trainer/index.html?cert=DVA-C03#catalogo",
+            "minutos": 120,
+            "margen": true,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-06-09": [
+          {
+            "tipo": "manual",
+            "trainer": "plan",
+            "texto": "Examen AWS Certified Developer – Associate (DVA-C03)",
+            "minutos": 130,
+            "examen": true,
+            "bloque": "DVA-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-06-11": [
           {
             "tipo": "aws-servicio",
             "id": "connect",
@@ -2487,7 +3249,7 @@
           {
             "tipo": "leccion",
             "trainer": "english",
-            "minutos": 20
+            "minutos": 15
           },
           {
             "tipo": "leccion",
@@ -2495,7 +3257,7 @@
             "minutos": 15
           }
         ],
-        "2027-03-27": [
+        "2027-06-15": [
           {
             "tipo": "aws-servicio",
             "id": "iot-core",
@@ -2582,11 +3344,16 @@
           },
           {
             "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
             "trainer": "italian",
-            "minutos": 20
+            "minutos": 15
           }
         ],
-        "2027-03-30": [
+        "2027-06-16": [
           {
             "tipo": "aws-servicio",
             "id": "migration-hub",
@@ -2673,16 +3440,16 @@
           },
           {
             "tipo": "leccion",
-            "trainer": "italian",
-            "minutos": 20
+            "trainer": "english",
+            "minutos": 15
           },
           {
             "tipo": "leccion",
-            "trainer": "english",
+            "trainer": "italian",
             "minutos": 15
           }
         ],
-        "2027-04-01": [
+        "2027-06-18": [
           {
             "tipo": "aws-servicio",
             "id": "iam-identity-center",
@@ -2766,7 +3533,7 @@
           {
             "tipo": "leccion",
             "trainer": "english",
-            "minutos": 20
+            "minutos": 15
           },
           {
             "tipo": "leccion",
@@ -2774,7 +3541,7 @@
             "minutos": 15
           }
         ],
-        "2027-04-03": [
+        "2027-06-22": [
           {
             "tipo": "manual",
             "trainer": "aws",
@@ -2787,11 +3554,16 @@
           },
           {
             "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
             "trainer": "italian",
-            "minutos": 20
+            "minutos": 15
           }
         ],
-        "2027-04-06": [
+        "2027-06-23": [
           {
             "tipo": "manual",
             "trainer": "aws",
@@ -2812,16 +3584,16 @@
           },
           {
             "tipo": "leccion",
-            "trainer": "italian",
-            "minutos": 20
+            "trainer": "english",
+            "minutos": 15
           },
           {
             "tipo": "leccion",
-            "trainer": "english",
+            "trainer": "italian",
             "minutos": 15
           }
         ],
-        "2027-04-08": [
+        "2027-06-25": [
           {
             "tipo": "aws-simulacro",
             "cert": "CLF-C02",
@@ -2848,7 +3620,7 @@
           {
             "tipo": "leccion",
             "trainer": "english",
-            "minutos": 20
+            "minutos": 15
           },
           {
             "tipo": "leccion",
@@ -2856,7 +3628,7 @@
             "minutos": 15
           }
         ],
-        "2027-04-10": [
+        "2027-06-29": [
           {
             "tipo": "aws-simulacro",
             "cert": "CLF-C02",
@@ -2879,49 +3651,140 @@
             "url": "../aws-trainer/index.html?cert=CLF-C02#catalogo",
             "minutos": 45,
             "bloque": "CLF-C02"
-          },
-          {
-            "tipo": "leccion",
-            "trainer": "italian",
-            "minutos": 20
-          }
-        ],
-        "2027-04-13": [
-          {
-            "tipo": "aws-simulacro",
-            "cert": "CLF-C02",
-            "longitud": "medio",
-            "minutos": 45,
-            "bloque": "CLF-C02"
-          },
-          {
-            "tipo": "manual",
-            "trainer": "aws",
-            "texto": "Repasa los fallos del simulacro CLF-C02",
-            "url": "../aws-trainer/simulacro.html?repaso=1&cert=CLF-C02",
-            "minutos": 30,
-            "bloque": "CLF-C02"
-          },
-          {
-            "tipo": "manual",
-            "trainer": "aws",
-            "texto": "Repaso libre de CLF-C02: los servicios que dudes",
-            "url": "../aws-trainer/index.html?cert=CLF-C02#catalogo",
-            "minutos": 45,
-            "bloque": "CLF-C02"
-          },
-          {
-            "tipo": "leccion",
-            "trainer": "italian",
-            "minutos": 20
           },
           {
             "tipo": "leccion",
             "trainer": "english",
             "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
           }
         ],
-        "2027-04-15": [
+        "2027-06-30": [
+          {
+            "tipo": "aws-simulacro",
+            "cert": "CLF-C02",
+            "longitud": "medio",
+            "minutos": 45,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repasa los fallos del simulacro CLF-C02",
+            "url": "../aws-trainer/simulacro.html?repaso=1&cert=CLF-C02",
+            "minutos": 30,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repaso libre de CLF-C02: los servicios que dudes",
+            "url": "../aws-trainer/index.html?cert=CLF-C02#catalogo",
+            "minutos": 45,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-07-02": [
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Margen antes del examen CLF-C02: ponte al día o repasa lo que dudes",
+            "detalle": "Holgura del plan: si vas al día, un repaso libre o descanso.",
+            "url": "../aws-trainer/index.html?cert=CLF-C02#catalogo",
+            "minutos": 120,
+            "margen": true,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-07-06": [
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Margen antes del examen CLF-C02: ponte al día o repasa lo que dudes",
+            "detalle": "Holgura del plan: si vas al día, un repaso libre o descanso.",
+            "url": "../aws-trainer/index.html?cert=CLF-C02#catalogo",
+            "minutos": 120,
+            "margen": true,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-07-07": [
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Margen antes del examen CLF-C02: ponte al día o repasa lo que dudes",
+            "detalle": "Holgura del plan: si vas al día, un repaso libre o descanso.",
+            "url": "../aws-trainer/index.html?cert=CLF-C02#catalogo",
+            "minutos": 120,
+            "margen": true,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-07-09": [
+          {
+            "tipo": "manual",
+            "trainer": "plan",
+            "texto": "Examen AWS Certified Cloud Practitioner (CLF-C02)",
+            "minutos": 90,
+            "examen": true,
+            "bloque": "CLF-C02"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-07-13": [
           {
             "tipo": "aws-servicio",
             "id": "clean-rooms",
@@ -2961,7 +3824,7 @@
           {
             "tipo": "leccion",
             "trainer": "english",
-            "minutos": 20
+            "minutos": 15
           },
           {
             "tipo": "leccion",
@@ -2969,7 +3832,7 @@
             "minutos": 15
           }
         ],
-        "2027-04-17": [
+        "2027-07-14": [
           {
             "tipo": "aws-servicio",
             "id": "cost-categories",
@@ -3008,11 +3871,16 @@
           },
           {
             "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
             "trainer": "italian",
-            "minutos": 20
+            "minutos": 15
           }
         ],
-        "2027-04-20": [
+        "2027-07-16": [
           {
             "tipo": "aws-servicio",
             "id": "local-zones",
@@ -3051,16 +3919,16 @@
           },
           {
             "tipo": "leccion",
-            "trainer": "italian",
-            "minutos": 20
+            "trainer": "english",
+            "minutos": 15
           },
           {
             "tipo": "leccion",
-            "trainer": "english",
+            "trainer": "italian",
             "minutos": 15
           }
         ],
-        "2027-04-22": [
+        "2027-07-20": [
           {
             "tipo": "aws-servicio",
             "id": "timestream",
@@ -3100,7 +3968,7 @@
           {
             "tipo": "leccion",
             "trainer": "english",
-            "minutos": 20
+            "minutos": 15
           },
           {
             "tipo": "leccion",
@@ -3108,7 +3976,7 @@
             "minutos": 15
           }
         ],
-        "2027-04-24": [
+        "2027-07-21": [
           {
             "tipo": "aws-servicio",
             "id": "resilience-hub",
@@ -3147,11 +4015,16 @@
           },
           {
             "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
             "trainer": "italian",
-            "minutos": 20
+            "minutos": 15
           }
         ],
-        "2027-04-27": [
+        "2027-07-23": [
           {
             "tipo": "aws-servicio",
             "id": "cloud-wan",
@@ -3190,16 +4063,16 @@
           },
           {
             "tipo": "leccion",
-            "trainer": "italian",
-            "minutos": 20
+            "trainer": "english",
+            "minutos": 15
           },
           {
             "tipo": "leccion",
-            "trainer": "english",
+            "trainer": "italian",
             "minutos": 15
           }
         ],
-        "2027-04-29": [
+        "2027-07-27": [
           {
             "tipo": "aws-servicio",
             "id": "security-lake",
@@ -3234,7 +4107,7 @@
           {
             "tipo": "leccion",
             "trainer": "english",
-            "minutos": 20
+            "minutos": 15
           },
           {
             "tipo": "leccion",
@@ -3242,7 +4115,7 @@
             "minutos": 15
           }
         ],
-        "2027-05-01": [
+        "2027-07-28": [
           {
             "tipo": "manual",
             "trainer": "aws",
@@ -3255,11 +4128,16 @@
           },
           {
             "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
             "trainer": "italian",
-            "minutos": 20
+            "minutos": 15
           }
         ],
-        "2027-05-04": [
+        "2027-07-30": [
           {
             "tipo": "manual",
             "trainer": "aws",
@@ -3272,16 +4150,16 @@
           },
           {
             "tipo": "leccion",
-            "trainer": "italian",
-            "minutos": 20
+            "trainer": "english",
+            "minutos": 15
           },
           {
             "tipo": "leccion",
-            "trainer": "english",
+            "trainer": "italian",
             "minutos": 15
           }
         ],
-        "2027-05-06": [
+        "2027-08-03": [
           {
             "tipo": "manual",
             "trainer": "aws",
@@ -3295,7 +4173,7 @@
           {
             "tipo": "leccion",
             "trainer": "english",
-            "minutos": 20
+            "minutos": 15
           },
           {
             "tipo": "leccion",
@@ -3303,7 +4181,7 @@
             "minutos": 15
           }
         ],
-        "2027-05-08": [
+        "2027-08-04": [
           {
             "tipo": "manual",
             "trainer": "aws",
@@ -3316,11 +4194,16 @@
           },
           {
             "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
             "trainer": "italian",
-            "minutos": 20
+            "minutos": 15
           }
         ],
-        "2027-05-11": [
+        "2027-08-06": [
           {
             "tipo": "manual",
             "trainer": "aws",
@@ -3333,16 +4216,16 @@
           },
           {
             "tipo": "leccion",
-            "trainer": "italian",
-            "minutos": 20
+            "trainer": "english",
+            "minutos": 15
           },
           {
             "tipo": "leccion",
-            "trainer": "english",
+            "trainer": "italian",
             "minutos": 15
           }
         ],
-        "2027-05-13": [
+        "2027-08-10": [
           {
             "tipo": "manual",
             "trainer": "aws",
@@ -3364,7 +4247,7 @@
           {
             "tipo": "leccion",
             "trainer": "english",
-            "minutos": 20
+            "minutos": 15
           },
           {
             "tipo": "leccion",
@@ -3372,7 +4255,7 @@
             "minutos": 15
           }
         ],
-        "2027-05-15": [
+        "2027-08-11": [
           {
             "tipo": "aws-simulacro",
             "cert": "SAP-C03",
@@ -3387,41 +4270,46 @@
             "url": "../aws-trainer/simulacro.html?repaso=1&cert=SAP-C03",
             "minutos": 30,
             "bloque": "SAP-C03"
-          },
-          {
-            "tipo": "leccion",
-            "trainer": "italian",
-            "minutos": 20
-          }
-        ],
-        "2027-05-18": [
-          {
-            "tipo": "aws-simulacro",
-            "cert": "SAP-C03",
-            "longitud": "medio",
-            "minutos": 90,
-            "bloque": "SAP-C03"
-          },
-          {
-            "tipo": "manual",
-            "trainer": "aws",
-            "texto": "Repasa los fallos del simulacro SAP-C03",
-            "url": "../aws-trainer/simulacro.html?repaso=1&cert=SAP-C03",
-            "minutos": 30,
-            "bloque": "SAP-C03"
-          },
-          {
-            "tipo": "leccion",
-            "trainer": "italian",
-            "minutos": 20
           },
           {
             "tipo": "leccion",
             "trainer": "english",
             "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
           }
         ],
-        "2027-05-20": [
+        "2027-08-13": [
+          {
+            "tipo": "aws-simulacro",
+            "cert": "SAP-C03",
+            "longitud": "medio",
+            "minutos": 90,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Repasa los fallos del simulacro SAP-C03",
+            "url": "../aws-trainer/simulacro.html?repaso=1&cert=SAP-C03",
+            "minutos": 30,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-08-17": [
           {
             "tipo": "aws-simulacro",
             "cert": "SAP-C03",
@@ -3442,7 +4330,7 @@
           {
             "tipo": "leccion",
             "trainer": "english",
-            "minutos": 20
+            "minutos": 15
           },
           {
             "tipo": "leccion",
@@ -3450,7 +4338,7 @@
             "minutos": 15
           }
         ],
-        "2027-05-22": [
+        "2027-08-18": [
           {
             "tipo": "aws-simulacro",
             "cert": "SAP-C03",
@@ -3470,10 +4358,171 @@
           },
           {
             "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
             "trainer": "italian",
-            "minutos": 20
+            "minutos": 15
+          }
+        ],
+        "2027-08-20": [
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Margen antes del examen SAP-C03: ponte al día o repasa lo que dudes",
+            "detalle": "Holgura del plan: si vas al día, un repaso libre o descanso.",
+            "url": "../aws-trainer/index.html?cert=SAP-C03#catalogo",
+            "minutos": 120,
+            "margen": true,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-08-24": [
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Margen antes del examen SAP-C03: ponte al día o repasa lo que dudes",
+            "detalle": "Holgura del plan: si vas al día, un repaso libre o descanso.",
+            "url": "../aws-trainer/index.html?cert=SAP-C03#catalogo",
+            "minutos": 120,
+            "margen": true,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-08-25": [
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Margen antes del examen SAP-C03: ponte al día o repasa lo que dudes",
+            "detalle": "Holgura del plan: si vas al día, un repaso libre o descanso.",
+            "url": "../aws-trainer/index.html?cert=SAP-C03#catalogo",
+            "minutos": 120,
+            "margen": true,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-08-27": [
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Margen antes del examen SAP-C03: ponte al día o repasa lo que dudes",
+            "detalle": "Holgura del plan: si vas al día, un repaso libre o descanso.",
+            "url": "../aws-trainer/index.html?cert=SAP-C03#catalogo",
+            "minutos": 120,
+            "margen": true,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-08-31": [
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Margen antes del examen SAP-C03: ponte al día o repasa lo que dudes",
+            "detalle": "Holgura del plan: si vas al día, un repaso libre o descanso.",
+            "url": "../aws-trainer/index.html?cert=SAP-C03#catalogo",
+            "minutos": 120,
+            "margen": true,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-09-01": [
+          {
+            "tipo": "manual",
+            "trainer": "aws",
+            "texto": "Margen antes del examen SAP-C03: ponte al día o repasa lo que dudes",
+            "detalle": "Holgura del plan: si vas al día, un repaso libre o descanso.",
+            "url": "../aws-trainer/index.html?cert=SAP-C03#catalogo",
+            "minutos": 120,
+            "margen": true,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
+          }
+        ],
+        "2027-09-03": [
+          {
+            "tipo": "manual",
+            "trainer": "plan",
+            "texto": "Examen AWS Certified Solutions Architect – Professional (SAP-C03)",
+            "minutos": 180,
+            "examen": true,
+            "bloque": "SAP-C03"
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "english",
+            "minutos": 15
+          },
+          {
+            "tipo": "leccion",
+            "trainer": "italian",
+            "minutos": 15
           }
         ]
+      },
+      "libresSemana": {
+        "6": "Fin de semana",
+        "7": "Fin de semana"
       }
     }
   ]
