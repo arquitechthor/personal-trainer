@@ -44,7 +44,7 @@ HTML/CSS/JS, no build. Spanish UI. Created 2026-12-20 (plan in `../kopi-docs/mej
   "Hoy" and "Examen" jump there), the AIF-C01 syllabus by date (`#temario`), streak, progress per Trainer and the
   phases. Task types and how each is auto-detected are documented at its top.
 - It **reads sibling sites' data files** (same origin): `../ai-trainer/data/{rutas,nodos,certificaciones}.json`,
-  `../{english,italian}-trainer/data/lecciones.json` and `../aws-trainer/data/servicios.json`. If those change shape, update `plan.js`. Serve the parent
+  `../{english,italian}-trainer/data/lecciones.json`, `../aws-trainer/data/servicios.json` and `../tech-trainer/data/nodos.json` ("Mi progreso en cada Trainer": AWS = guides of the AIF-C01 route passed; Tech = published, evaluable non-AI fichas with their evaluation finished). If those change shape, update `plan.js`. Serve the parent
   folder to test (`python -m http.server 8765` in `kopi/`, open `/personal-trainer/`).
 - Styles: `styles.css` = the base of English/Italian Trainer (up to the "Tema" block, copied) + its own theme.
 

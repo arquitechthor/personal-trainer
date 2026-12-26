@@ -479,18 +479,25 @@
       tarjeta('ai', 'AI Trainer · ruta AIF-C01', barra(aif.filter(hechaAi).length, aif.length));
       tarjeta('ai', 'AI Trainer · toda la IA', barra(todo.filter(hechaAi).length, todo.length));
     }
-    const intentos = (leer('aws.simulacros', {}).intentos || []).filter((x) => x.cert === 'AIF-C01');
-    const mejor = intentos.reduce((m, x) => Math.max(m, x.n ? Math.round((x.aciertos / x.n) * 100) : 0), 0);
-    tarjeta('aws', 'AWS Trainer · simulacros AIF-C01', `<p class="cifra-grande">${intentos.length}</p><p class="cifra">${intentos.length ? `mejor resultado ${mejor} %` : 'ninguno todavía'}</p>`);
+    if (ext.ai) {
+      // Guías de AWS Trainer de la ruta AIF-C01 (los servicios de "aws" en rutas.json de AI Trainer), superadas allí.
+      const ruta = ext.ai.rutas.rutas.find((r) => r.id === 'AIF-C01');
+      const svs = [...new Set(Object.values((ruta && ruta.aws) || {}).flat())];
+      const prog = leer('aws.progreso', {});
+      if (svs.length) tarjeta('aws', 'AWS Trainer · ruta AIF-C01', barra(svs.filter((id) => prog[id] && prog[id].finalizado).length, svs.length));
+    }
     for (const k of ['english', 'italian']) {
       const ls = lecciones(k);
       if (!ls) continue;
       const p = progCurso(k);
       tarjeta(k, T[k].nombre, barra(ls.filter((l) => p[l.id] && p[l.id].superada).length, ls.length));
     }
-    const ia = ext.ai ? ext.ai.porId : new Map();
-    const tech = Object.keys(leidas()).filter((id) => !ia.has(id)).length;
-    tarjeta('tech', 'Tech Trainer', `<p class="cifra-grande">${tech}</p><p class="cifra">fichas leídas</p>`);
+    if (ext.tech) {
+      // Fichas publicadas y evaluables de Tech Trainer (sin las de IA, que viven en AI Trainer) con la evaluación terminada.
+      const fichas = ext.tech.filter((n) => n.estado === 'publicado' && !n.sitio && n.area !== 'ai' && n.evaluable);
+      const prog = progAi();
+      if (fichas.length) tarjeta('tech', 'Tech Trainer · fichas evaluadas', barra(fichas.filter((n) => prog[n.id] && prog[n.id].finalizado).length, fichas.length));
+    }
     const ses = leer('gym.sesiones', {}) || {};
     const mes = iso(new Date()).slice(0, 7);
     tarjeta('gym', 'Gym Trainer', `<p class="cifra-grande">${Object.keys(ses).filter((d) => d.startsWith(mes)).length}</p><p class="cifra">sesiones este mes</p>`);
@@ -517,18 +524,20 @@
 
   async function iniciar() {
     leerUrl();
-    const [p, rutas, nodos, certs, en, it, svs] = await Promise.all([
+    const [p, rutas, nodos, certs, en, it, svs, tech] = await Promise.all([
       json('data/plan.json'),
       json('../ai-trainer/data/rutas.json', true), json('../ai-trainer/data/nodos.json', true),
       json('../ai-trainer/data/certificaciones.json', true),
       json('../english-trainer/data/lecciones.json', true), json('../italian-trainer/data/lecciones.json', true),
       json('../aws-trainer/data/servicios.json', true),
+      json('../tech-trainer/data/nodos.json', true),
       K() ? K().listo : null,
     ]);
     plan = p;
     ext = {
       ai: rutas && nodos && certs ? { rutas, certs, porId: new Map(nodos.filter((n) => !n.sitio).map((n) => [n.id, n])) } : null,
       cursos: { english: en, italian: it },
+      tech: tech ? (Array.isArray(tech) ? tech : tech.nodos) : null,
       aws: svs ? new Map((Array.isArray(svs) ? svs : svs.servicios).map((x) => [x.id, x])) : null,
     };
     $('plan-nombre').textContent = plan.nombre;
