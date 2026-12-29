@@ -30,8 +30,8 @@ HTML/CSS/JS, no build. Spanish UI. Created 2026-12-20 (plan in `../kopi-docs/mej
   the route changes). Task types `ai-ficha` / `aws-servicio` carry the step `id`.
 - **The certifications after AIF-C01 are GENERATED** into the `constancia` phase by `scripts/plan_certs.py`
   (dry run prints sessions and exam date per cert; `--escribir`): from 2027-02-23 (`DESDE`), three 2-h sessions a
-  week on **Tue/Wed/Fri** (`DIAS_ESTUDIO`; the days without gym), in the order of `hitos` (CCAO-F, CCDV-F, CCAR-F,
-  DVA-C03, CLF-C02, SAP-C03). Per cert: new fichas/services, a grouped review of what earlier certs already covered,
+  week on **Tue/Wed/Fri** (`DIAS_ESTUDIO`; the days without gym), in the order of `ORDEN` (SAP-C03, CCAO-F, CCDV-F,
+  CCAR-F, DVA-C03, CLF-C02; user's decision 2026-12-29: SAP first, then the three Claude ones; `--escribir` also sorts `hitos`). Per cert: new fichas/services, a grouped review of what earlier certs already covered,
   domain practice and practice exams/simulacros that fit 2 h; then **a week of margin** (`MARGEN_SEMANAS`, two for
   SAP-C03; a "ponte al día" task on its study days), the **exam** on the next study day (written into the hito's
   `fecha`) and the next cert from the following study day (user's decision 2026-12-26: "fechas con holgura"). It

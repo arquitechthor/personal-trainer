@@ -1,7 +1,7 @@
 """Genera el estudio de las certificaciones siguientes al AIF-C01 en la fase "constancia" de data/plan.json.
 
-Orden (el de los hitos de plan.json): CCAO-F → CCDV-F → CCAR-F (AI Trainer) → DVA-C03 → CLF-C02 → SAP-C03
-(AWS Trainer). Desde DESDE, tres sesiones de MINUTOS_SESION por semana (DIAS_ESTUDIO), con "bloque" = código de
+Orden (ORDEN; con --escribir también ordena los hitos de plan.json): SAP-C03 (AWS Trainer) → CCAO-F → CCDV-F →
+CCAR-F (AI Trainer) → DVA-C03 → CLF-C02 (AWS Trainer). Desde DESDE, tres sesiones de MINUTOS_SESION por semana (DIAS_ESTUDIO), con "bloque" = código de
 la certificación. Tras la última sesión de cada una viene un margen (MARGEN_SEMANAS, con una tarea de "ponte al
 día" en sus días de estudio), luego el examen en el siguiente día de estudio, y la siguiente certificación empieza
 en el día de estudio después del examen. Las fechas de examen van a los hitos de plan.json. Cada certificación tiene, en este orden:
@@ -37,8 +37,10 @@ SEMANA = {str(d): [{'tipo': 'leccion', 'trainer': 'english', 'minutos': LECCION_
           + ([{'tipo': 'gym', 'texto': 'Entrenamiento', 'minutos': 30}] if d in (1, 4) else [])
           for d in range(1, 6)}
 LIBRES_SEMANA = {'6': 'Fin de semana', '7': 'Fin de semana'}
-ORDEN_AI = ['CCAO-F', 'CCDV-F', 'CCAR-F']
-ORDEN_AWS = ['DVA-C03', 'CLF-C02', 'SAP-C03']
+# Decisión del usuario, 2026-12-29: tras el AIF-C01, primero SAP-C03 y luego las tres de Claude.
+ORDEN = ['SAP-C03', 'CCAO-F', 'CCDV-F', 'CCAR-F', 'DVA-C03', 'CLF-C02']
+ORDEN_AI = [c for c in ORDEN if c.startswith('CC')]   # las de Claude, con AI Trainer
+ORDEN_AWS = [c for c in ORDEN if c not in ORDEN_AI]   # las de AWS, con AWS Trainer
 # Minutos por paso: ficha nueva, ficha ya vista (repaso); servicio nuevo y ya visto, según el nivel del examen.
 MIN_FICHA, MIN_FICHA_REPASO = 25, 10
 MIN_SERVICIO = {'DVA-C03': 20, 'CLF-C02': 10, 'SAP-C03': 25}
@@ -113,7 +115,7 @@ def certificaciones():
             pasos.append({'sesion': s})
         salida.append((codigo, pasos, url))
         vistos |= {s['id'] for s in de_cert}
-    return salida
+    return sorted(salida, key=lambda c: ORDEN.index(c[0]))
 
 
 def dias_estudio():
@@ -205,13 +207,14 @@ def main():
         fase.pop('progresion', None)
         fase['libresSemana'] = LIBRES_SEMANA
         fase['objetivo'] = ('Tres sesiones de dos horas por semana (martes, miércoles y viernes) para las siguientes '
-                            'certificaciones, en el orden de los hitos: CCAO-F, CCDV-F y CCAR-F con AI Trainer, y DVA-C03, '
-                            'CLF-C02 y SAP-C03 con AWS Trainer; cada sesión dice qué fichas o servicios tocan. Tras cada una, '
+                            'certificaciones, en el orden de los hitos: SAP-C03 con AWS Trainer, CCAO-F, CCDV-F y CCAR-F con AI '
+                            'Trainer, y DVA-C03 y CLF-C02 con AWS Trainer; cada sesión dice qué fichas o servicios tocan. Tras cada una, '
                             'una semana de margen (dos antes de SAP-C03) y el examen. De lunes a viernes, una lección de '
                             'inglés y una de italiano; entrenamiento los lunes y jueves. Fines de semana libres.')
         for h in plan['hitos']:
             if h['codigo'] in fechas_examen:
                 h['fecha'] = fechas_examen[h['codigo']].isoformat()
+        plan['hitos'].sort(key=lambda h: ORDEN.index(h['codigo']) if h['codigo'] in ORDEN else -1)  # AIF-C01, primero
         dias = {}
         for d, cert, tareas in sesiones:
             extra = [t for t in fase['semana'].get(str(d.isoweekday()), []) if t['tipo'] != 'ai-ruta']
