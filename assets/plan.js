@@ -396,12 +396,11 @@
     for (const h of plan.hitos || []) {
       const pasado = h.fecha && h.fecha < hoy;
       const faltan = h.fecha ? entre(hoy, h.fecha) : null;
-      const cuando = h.fecha
-        ? `${deIso(h.fecha).getDate()} ${MESES[deIso(h.fecha).getMonth()]}${faltan > 0 ? ` · en ${faltan} ${faltan === 1 ? 'día' : 'días'}` : faltan === 0 ? ' · hoy' : ''}`
-        : 'Sin fecha';
+      const cuando = h.fecha ? `${deIso(h.fecha).getDate()} ${MESES[deIso(h.fecha).getMonth()]}` : 'Sin fecha';
+      const plazo = faltan > 0 ? `en ${faltan} ${faltan === 1 ? 'día' : 'días'}` : faltan === 0 ? 'hoy' : '';
       nodos.push(`<li class="hito${h.fecha ? ' hito-fechado' : ''}${pasado ? ' hito-pasado' : ''}">
         <span class="hito-punto" aria-hidden="true"></span>
-        <span class="hito-fecha">${esc(cuando)}</span>
+        <span class="hito-fecha">${esc(cuando)}${plazo ? `<span class="hito-plazo">${esc(plazo)}</span>` : ''}</span>
         ${h.url ? `<a class="hito-cod" href="${esc(url(h.url))}">${esc(h.codigo)}</a>` : `<strong class="hito-cod">${esc(h.codigo)}</strong>`}
         <span class="hito-nombre">${esc(h.nombre)}</span></li>`);
     }

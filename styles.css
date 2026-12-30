@@ -329,4 +329,6 @@ a.hito-cod:hover { color: var(--acento-fuerte); }
 .hito-nombre { font-size: 13px; color: var(--texto-suave); line-height: 1.3; }
 .hito-conseguido::before { background: var(--ok); }
 .hito-conseguido .hito-fecha { color: var(--ok); }
-.hito-fecha { white-space: nowrap; }
+/* Dos líneas reservadas (fecha y días que faltan) para que los códigos queden alineados. */
+.hito-fecha { white-space: nowrap; line-height: 1.35; min-height: 2.7em; }
+.hito-plazo { display: block; }
